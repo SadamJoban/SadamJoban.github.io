@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url } from '../lib/url';
+import { resolveImage } from '../lib/images';
+import { personSchema, breadcrumbSchema, serviceSchema, faqSchema } from '../lib/schema';
+import faq from '../data/faq.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Expertise', path: '/meta-ads/' },
+  { name: 'Meta Ads', path: '/meta-ads/' },
+];
+const schema = [
+  personSchema(base),
+  serviceSchema({
+    name: 'Meta Ads Management',
+    description: 'Facebook and Instagram advertising: campaign structure, audience research, creative strategy, conversion tracking and reporting.',
+    path: '/meta-ads/',
+    base,
+  }),
+  breadcrumbSchema(crumbs, base),
+  faqSchema(faq.metaAds),
+];
+
+const platforms = [
+  {
+    icon: 'facebook',
+    title: 'Facebook advertising',
+    text: 'Lead generation, messages, traffic and conversion campaigns across Facebook placements. Strong for reaching buyers by location, interest and behaviour — particularly for local and B2B enquiries.',
+    tags: ['Lead forms', 'Page engagement', 'Messenger', 'Link ads'],
+  },
+  {
+    icon: 'instagram',
+    title: 'Instagram advertising',
+    text: 'Feed, Stories and Reels placements with visuals built for the format rather than cropped from another platform. Creative quality carries most of the performance here.',
+    tags: ['Reels ads', 'Stories', 'Feed', 'Carousel'],
+  },
+  {
+    icon: 'whatsapp',
+    title: 'WhatsApp business campaigns',
+    text: 'Click-to-message campaigns that route enquiries straight into WhatsApp, where a business can reply, share product images and close the order.',
+    tags: ['Click-to-WhatsApp', 'Quick replies', 'Product sharing'],
+  },
+];
+
+const strategy = [
+  { icon: 'target', title: 'Campaign structure', text: 'One objective per campaign, one audience hypothesis per ad set and one creative idea per ad. A flat structure keeps attribution readable and decisions explainable.' },
+  { icon: 'users', title: 'Audience research', text: 'Location, demographics, interests, behaviours and — most importantly — who the real buyer is. Written down as a hypothesis before any budget is spent.' },
+  { icon: 'image', title: 'Creative strategy', text: 'Image, video and copy produced as a set. Product visuals made with AI assistance, honest about what the product actually is, plus short-form video built from real footage.' },
+  { icon: 'activity', title: 'Campaign optimisation', text: 'A weekly review with one change per week. Creative fatigue, audience saturation and offer competitiveness are checked before any structural rebuild is considered.' },
+];
+
+const tracking = [
+  { title: 'Meta Pixel', text: 'Installed and verified on the website, with the events that matter for the business — lead, contact, purchase or message started.' },
+  { title: 'Conversion events', text: 'Actions mapped to the campaign objective so optimisation works toward a real outcome, not a proxy metric.' },
+  { title: 'Lead destination check', text: 'Forms and messaging endpoints tested on a real phone and a mobile connection before launch, because most lead-capture failures happen on mobile.' },
+  { title: 'Source marking', text: 'Every lead recorded with its source and period so that lead quality can be traced back to the campaign and creative set.' },
+  { title: 'Quality feedback loop', text: 'The salesperson\u2019s opinion of lead quality is treated as a primary metric, because a cheap lead that never converts is expensive.' },
+];
+
+const reporting = [
+  { label: 'What ran', text: 'Campaign, audience, creative set and spend for the period.' },
+  { label: 'What it produced', text: 'Enquiries, cost per enquiry and lead quality notes from the sales side.' },
+  { label: 'What changed', text: 'A log of the tests made, when, and what each one did.' },
+  { label: 'What is next', text: 'One recommended change for the coming week, with the reasoning.' },
+];
+
+const process = [
+  { step: '01', title: 'Discovery and account review', text: 'Understand the product, the buyer, the current enquiry process and any existing campaign history. If an ad account does not exist, setup is included.' },
+  { step: '02', title: 'Structure and tracking', text: 'Build the campaign structure and install tracking before launch. Leads are routed to a destination that someone actually checks.' },
+  { step: '03', title: 'Creative production', text: 'Produce the image, video and copy set for the campaign, including AI-assisted product visuals and edited short-form video.' },
+  { step: '04', title: 'Launch and learn', text: 'Go live, confirm delivery and tracking on day one, and let the campaign collect enough data before drawing conclusions.' },
+  { step: '05', title: 'Weekly optimisation', text: 'Review results, make one change per week, and log it. Over a month this creates both better performance and a written record of why.' },
+  { step: '06', title: 'Monthly review', text: 'Zoom out: cost per qualified enquiry trend, creative performance, audience limits and whether the offer still matches the market.' },
+];
+---
+
+<BaseLayout
+  title="Meta Ads Specialist — Facebook & Instagram Campaign Management"
+  description="Meta advertising by Sadam Husen Joban: Facebook and Instagram campaign strategy, audience research, creative production, WhatsApp lead campaigns and tracking."
+  type="website"
+  schema={schema}
+  breadcrumbs={crumbs}
+  image="social-ads"
+  imageAlt="Smartphone showing social media apps used for Meta advertising campaigns"
+  keywords={['Meta Ads specialist', 'Facebook ads', 'Instagram ads', 'Meta campaign management', 'WhatsApp ads', 'lead generation campaigns']}
+>
+  <PageHero
+    kicker="Expertise · Meta Ads"
+    title="Meta advertising built on"
+    accent="structure, creative and clean tracking."
+    lede="Facebook and Instagram campaigns for businesses that need enquiries, messages and orders — planned with a clear objective, produced with campaign-ready creative, and measured with tracking that can be trusted."
+    image="social-ads"
+    imageAlt="Smartphone showing social media apps used for Meta advertising campaigns"
+    meta={[
+      { label: 'Primary platform', value: 'Meta Ads Manager' },
+      { label: 'Focus', value: 'Lead generation' },
+      { label: 'Creative', value: 'Image · Video · Copy' },
+      { label: 'Reporting', value: 'Weekly rhythm' },
+    ]}
+    actions={[
+      { label: 'Discuss a campaign', href: '/contact/' },
+      { label: 'See related work', href: '/portfolio/', style: 'outline' },
+    ]}
+  />
+
+  <!-- Why Meta Ads -->
+  <section class="section" aria-labelledby="why-heading">
+    <div class="shell">
+      <div class="why-grid">
+        <div data-reveal="up">
+          <p class="kicker">Why Meta advertising</p>
+          <h2 id="why-heading" class="display-md" style="margin-top:1.1rem;">
+            Where buyers already <em class="serif-italic" style="color:var(--gold-ink);">spend their time.</em>
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            For most small and mid-sized businesses, Meta is the most practical paid channel available. The audience is
+            broad, the targeting is precise, the creative formats are visual, and a campaign can start producing
+            enquiries quickly — which makes it ideal for testing an offer before committing a larger budget.
+          </p>
+          <p class="prose-body" style="margin-top:1.1rem;">
+            It is also a channel where careless campaigns quietly waste money. Broad targeting with no clear objective,
+            creative that never changes, and tracking nobody verified will produce spend without results. The difference
+            is discipline, not budget size.
+          </p>
+          <div class="why-points ruled">
+            <div><strong>Reach</strong><span>Target by location, age, interest, behaviour and language.</span></div>
+            <div><strong>Speed</strong><span>First enquiries can arrive within days of launch.</span></div>
+            <div><strong>Visual formats</strong><span>Product video, reels, carousels and lead forms.</span></div>
+            <div><strong>Direct response</strong><span>WhatsApp, Messenger, lead forms and calls.</span></div>
+          </div>
+        </div>
+        <div class="why-visual" data-reveal="scale" style="--reveal-delay:120ms;">
+          <figure>
+            <img src={resolveImage('growth-chart').large} alt="Tablet showing a rising growth chart next to a notebook" width="800" height="500" loading="lazy" decoding="async" />
+            <figcaption>Campaign work is measured by enquiries, not impressions.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platforms -->
+  <section class="section section--alt" aria-labelledby="platforms-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Platforms"
+        number="01"
+        title="Facebook, Instagram"
+        accent="and WhatsApp."
+        lede="Each placement has its own logic. The creative, the offer and the destination should change with it."
+      />
+      <FeatureGrid items={platforms} columns={3} />
+    </div>
+  </section>
+
+  <!-- Strategy & optimisation -->
+  <section class="section" aria-labelledby="strategy-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Strategy and optimisation"
+        number="02"
+        title="The four decisions"
+        accent="behind every campaign."
+        lede="Structure, audience, creative and optimisation. Get these right in that order and the account becomes readable."
+      />
+      <FeatureGrid items={strategy} columns={2} />
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section section--dark grain" aria-labelledby="process-heading">
+    <div class="shell" style="position:relative;">
+      <SectionHead
+        kicker="Engagement process"
+        number="03"
+        title="How a campaign"
+        accent="goes from brief to report."
+        lede="A documented sequence, so you know what happens at each stage and what to expect from it."
+        tone="dark"
+      />
+      <div style="margin-top:clamp(2.5rem,5vw,3.5rem);max-width:60rem;">
+        <ProcessSteps steps={process} tone="dark" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracking -->
+  <section class="section" aria-labelledby="tracking-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Conversion tracking"
+        number="04"
+        title="Measurement before"
+        accent="spend."
+        lede="A campaign without verified tracking is not a campaign — it is a spend without a feedback loop."
+      />
+      <div class="track-grid ruled">
+        {tracking.map((item, i) => (
+          <article class="track-item" data-reveal="up" style={`--reveal-delay:${i * 55}ms;`}>
+            <span class="track-item__mark" aria-hidden="true"></span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Reporting -->
+  <section class="section section--alt" aria-labelledby="reporting-heading">
+    <div class="shell">
+      <div class="report-grid">
+        <div data-reveal="up">
+          <p class="kicker">Reporting and analytics</p>
+          <h2 id="reporting-heading" class="display-md" style="margin-top:1.1rem;">
+            Reports written for the person <em class="serif-italic" style="color:var(--gold-ink);">paying the bill.</em>
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            Ads Manager produces a lot of numbers. A report should turn those numbers into four answers, in plain
+            language, that a business owner can act on without opening a dashboard.
+          </p>
+          <p class="prose-body" style="margin-top:1.1rem;">
+            Where targets exist — a maximum acceptable cost per qualified enquiry, for example — performance is
+            reported against that target, not against a generic industry benchmark that may have nothing to do with
+            the business.
+          </p>
+          <a href={url('/performance-marketing/')} class="link-arrow" style="margin-top:1.75rem;">
+            See the measurement method
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+        <div class="report-list" data-reveal="up" style="--reveal-delay:120ms;">
+          {reporting.map((item, i) => (
+            <div class="report-row">
+              <span class="report-row__num num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.label}</h3>
+                <p>{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq.metaAds} title="Meta Ads questions, answered" lede="The questions that come up most often before a campaign begins." id="meta-faq" />
+
+  <CtaBand
+    kicker="Meta Ads"
+    title="Ready to run a campaign that can"
+    accent="actually be measured?"
+    text="Send a short description of the product, the target customer and what an enquiry is worth to you. I will come back with a structure and a first plan."
+    primaryLabel="Discuss your campaign"
+    secondaryLabel="See the portfolio"
+    secondaryHref="/portfolio/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  /* Four reasons, as four clearly separated cards. Previously these were
+     serif headings at body-copy size with no divider, so they dissolved into
+     the paragraph above them. */
+  .why-points {
+    margin-top: 2.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    --ruled-line: var(--rule);
+  }
+  @media (min-width: 560px) {
+    .why-points { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .why-points > div {
+    padding: 1.1rem 1.15rem 1.2rem;
+    background: var(--page-bg);
+  }
+  .why-points strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.55rem;
+    text-wrap: balance;
+  }
+  .why-points span {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--page-fg);
+  }
+  .why-visual figure { position: relative; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-lift-lg); }
+  .why-visual img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .why-visual figcaption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.75rem 1.1rem 0.9rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(244 241 234 / 0.9);
+    background: linear-gradient(to top, rgb(2 16 31 / 0.85), transparent);
+  }
+
+  .track-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    --cols: 1;
+  }
+  @media (min-width: 620px) { .track-grid { --cols: 2; } }
+  @media (min-width: 1020px) { .track-grid { --cols: 3; } }
+  .track-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: clamp(1.2rem, 2.2vw, 1.6rem);
+    background: var(--page-bg);
+  }
+  .track-item__mark {
+    flex: none;
+    width: 0.6rem; height: 0.6rem;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold));
+    box-shadow: 0 0 0 4px rgb(192 138 62 / 0.12);
+  }
+  .track-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .track-item p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); max-width: 44ch; }
+
+  .report-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .report-list { display: grid; gap: 0; }
+  .report-row {
+    display: flex;
+    gap: 1.1rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .report-row:last-child { border-bottom: 1px solid var(--rule); }
+  .report-row__num { font-size: 0.9375rem; color: var(--gold-ink); padding-top: 0.25rem; flex: none; }
+  .report-row h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  .report-row p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); max-width: 46ch; }
+
+  @media (max-width: 900px) {
+    .why-grid, .report-grid { grid-template-columns: minmax(0, 1fr); }
+    .why-visual { order: -1; }
+  }
+</style>

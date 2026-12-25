@@ -1,0 +1,81 @@
+{
+  "_about": "Central image registry. Change any image on the whole site from this one file: point 'small' / 'large' at a file in public/images/ (or a full https:// URL), and edit 'alt'. Logical keys are referenced from pages and from the JSON in src/data/.",
+  "logo": {
+    "small": "/images/logo-280.png",
+    "large": "/images/logo-640.png",
+    "tiny": "/images/logo-128.png",
+    "alt": "Sadam Husen Joban monogram",
+    "width": 640,
+    "height": 640
+  },
+  "portrait": {
+    "small": "/images/portrait-440.png",
+    "large": "/images/portrait-640.png",
+    "tiny": "/images/portrait-280.png",
+    "alt": "Sadam Husen Joban, Meta Ads specialist and performance marketer, in a navy suit",
+    "width": 640,
+    "height": 640
+  },
+  "og": {
+    "large": "/images/og-default.jpg",
+    "alt": "Sadam Husen Joban — Meta Ads Specialist, Performance Marketer and AI Specialist",
+    "width": 1200,
+    "height": 630
+  },
+  "social-ads": {
+    "small": "/images/social-ads-800.webp",
+    "large": "/images/social-ads-1400.webp",
+    "alt": "Smartphone showing social media apps used for Meta advertising campaigns",
+    "width": 800,
+    "height": 1000
+  },
+  "growth-chart": {
+    "small": "/images/growth-chart-800.webp",
+    "large": "/images/growth-chart-1400.webp",
+    "alt": "Tablet showing a rising growth chart next to a notebook",
+    "width": 800,
+    "height": 500
+  },
+  "performance-analytics": {
+    "small": "/images/performance-analytics-800.webp",
+    "large": "/images/performance-analytics-1400.webp",
+    "alt": "Analytics report printouts with charts on a desk",
+    "width": 800,
+    "height": 500
+  },
+  "digital-marketing": {
+    "small": "/images/digital-marketing-800.webp",
+    "large": "/images/digital-marketing-1400.webp",
+    "alt": "Laptop showing a marketing dashboard",
+    "width": 800,
+    "height": 500
+  },
+  "ai-network": {
+    "small": "/images/ai-network-800.webp",
+    "large": "/images/ai-network-1400.webp",
+    "alt": "Abstract network of connected nodes representing applied AI workflows",
+    "width": 800,
+    "height": 500
+  },
+  "automation-code": {
+    "small": "/images/automation-code-800.webp",
+    "large": "/images/automation-code-1400.webp",
+    "alt": "Code editor on a screen showing a browser automation script",
+    "width": 800,
+    "height": 500
+  },
+  "python-automation": {
+    "small": "/images/python-automation-800.webp",
+    "large": "/images/python-automation-1400.webp",
+    "alt": "A programming book beside a laptop used for media automation scripts",
+    "width": 800,
+    "height": 500
+  },
+  "insights-network": {
+    "small": "/images/insights-network-800.webp",
+    "large": "/images/insights-network-1400.webp",
+    "alt": "Abstract blue network of light trails representing digital growth",
+    "width": 800,
+    "height": 500
+  }
+}

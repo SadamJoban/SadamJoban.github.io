@@ -1,0 +1,457 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PortraitStage from '../components/PortraitStage.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+import { personSchema, breadcrumbSchema, profilePageSchema } from '../lib/schema';
+import site from '../data/site.json';
+import experience from '../data/experience.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about/' },
+];
+const schema = [personSchema(base), profilePageSchema('/about/', base), breadcrumbSchema(crumbs, base)];
+
+const philosophy = [
+  {
+    title: 'Clarity before activity',
+    text: 'A campaign that starts with a vague goal will be optimised toward a vague goal. Before launching anything I write down the objective, the audience and the definition of a good result.',
+  },
+  {
+    title: 'One variable at a time',
+    text: 'Testing several changes simultaneously makes it impossible to know which one worked. Change one thing, measure, decide. It is slower and it is the only way to build understanding.',
+  },
+  {
+    title: 'Honest measurement',
+    text: 'Numbers are reported as they are. A campaign with poor results that teaches something useful is better than a campaign that looks good because the metric was chosen badly.',
+  },
+  {
+    title: 'Systems over memory',
+    text: 'If a process lives in somebody\u2019s head, it breaks when that person is busy. Leads, orders and reports belong in a structured system that anyone can read.',
+  },
+];
+
+const approach = [
+  { step: '01', title: 'Understand the business', text: 'What is sold, who buys, how enquiries arrive and what the salesperson wants to receive. Marketing decisions that skip this step are guesses.' },
+  { step: '02', title: 'Define the objective', text: 'One measurable outcome per campaign, agreed before setup begins, with a cost ceiling derived from the business economics.' },
+  { step: '03', title: 'Build the structure', text: 'Campaign structure, audience hypotheses, tracking from day one, and a single destination for leads where someone actually looks.' },
+  { step: '04', title: 'Produce the creative', text: 'Image, video and copy produced together with AI-assisted workflows so the campaign has enough variety to learn from.' },
+  { step: '05', title: 'Review, decide, adjust', text: 'A weekly review with one decision. Changes are logged so the account history explains its own performance.' },
+];
+
+const interests = [
+  { title: 'AI experimentation', text: 'Testing new models, tools and open-source projects — usually in Google Colab — and judging them by whether they earn a place in a real workflow.' },
+  { title: 'Automation', text: 'Scripts that remove repetitive work: Apps Script, Python, JavaScript console tools and browser userscripts.' },
+  { title: 'Web development', text: 'Building business sites, portfolios and small web tools with an AI-assisted development workflow. This website is an example.' },
+  { title: 'Business operations', text: 'Understanding how production, dispatch, stock and documentation actually work in an industrial business — and where technology can help.' },
+  { title: 'Continuous learning', text: 'Reading, watching, and rebuilding concepts until they can be explained simply. The learning is practical, not academic.' },
+  { title: 'Beyond the screen', text: 'Travel, fitness and creative activities — the things that keep the mind fresh for the work.' },
+];
+---
+
+<BaseLayout
+  title={`About ${site.fullName} — Meta Ads & Marketing Specialist`}
+  description={`About ${site.fullName}: digital marketing and Meta Ads work from Gondal, Gujarat — career journey, working method, skills and principles.`}
+  type="profile"
+  schema={schema}
+  breadcrumbs={crumbs}
+  imageAlt={`${site.fullName} — professional portrait`}
+>
+  <PageHero
+    kicker="About"
+    title="Sadam Husen Joban"
+    accent="marketer, builder, AI practitioner."
+    lede="A performance-focused digital marketing professional from Gondal, Gujarat, combining Meta advertising, performance marketing and digital growth strategy with practical AI and automation expertise."
+    meta={[
+      { label: 'Based in', value: 'Gondal, Gujarat' },
+      { label: 'Primary role', value: 'Meta Ads & Performance' },
+      { label: 'Currently', value: 'Super Fabrication' },
+      { label: 'Languages', value: 'English · Hindi · Gujarati' },
+    ]}
+    actions={[
+      { label: 'Work with me', href: '/contact/' },
+      { label: 'See the work', href: '/portfolio/', style: 'outline' },
+    ]}
+  />
+
+  <!-- Introduction -->
+  <section class="section" aria-labelledby="intro-heading">
+    <div class="shell">
+      <div class="about-intro">
+        <div class="about-intro__portrait">
+          <PortraitStage size="compact" />
+          <p class="about-intro__caption">Sadam Husen Joban · “Mr. Capital”</p>
+        </div>
+        <div class="about-intro__copy" data-reveal="up">
+          <p class="kicker">Professional introduction</p>
+          <h2 id="intro-heading" class="display-md" style="margin-top:1rem;">
+            I work where marketing meets <em class="serif-italic" style="color:var(--gold-ink);">operations</em>.
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            My day job is inside a real business: I handle digital marketing, AI content, CRM and online business
+            operations at Super Fabrication, a fabrication company in Gondal. That means campaign work, content
+            production, customer conversations, lead follow-up and the spreadsheet systems that hold it all together.
+          </p>
+          <p class="prose-body" style="margin-top:1.1rem;">
+            Alongside that I take on independent projects — Meta advertising, social media management, AI creative
+            production, automation builds and demo websites. The combination is deliberate: campaigns teach me what
+            markets respond to, and operations teach me what businesses actually need.
+          </p>
+          <p class="prose-body" style="margin-top:1.1rem;">
+            I am self-taught in most of what I do. AI tools have been part of my working method since roughly 2019,
+            and automation — Google Sheets, Apps Script, Python, browser scripts — has been a persistent interest
+            because it is where the most obvious waste in a small business hides.
+          </p>
+          <div class="about-intro__chips">
+            {site.roles.map((role) => <span>{role}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional identity -->
+  <section class="section section--alt" aria-labelledby="identity-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Professional identity"
+        number="01"
+        title="What I do, stated plainly."
+        lede="Four roles describe the work accurately. The first two are the primary specialisms; the others support them."
+      />
+      <div class="identity-grid">
+        {[
+          { icon: 'target', title: 'Meta Ads Specialist', text: 'Setup and management of Facebook and Instagram campaigns — objectives, audiences, creatives, budgets, lead forms, WhatsApp routing and performance review.' },
+          { icon: 'trending-up', title: 'Performance Marketer', text: 'Growth planning, funnel mapping, conversion measurement and an optimisation method built on evidence rather than opinion.' },
+          { icon: 'megaphone', title: 'Digital Marketer', text: 'The wider craft: marketing strategy, social media management, content publishing, business listings, local SEO and lead handling.' },
+          { icon: 'sparkles', title: 'AI Specialist', text: 'Prompt engineering, AI visual and video production, AI-assisted copywriting and workflow design — practical AI applied to marketing output.' },
+        ].map((item, i) => (
+          <article class="identity-card panel card-lift" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <span class="identity-card__icon"><Icon name={item.icon} size={22} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Career journey -->
+  <section class="section" aria-labelledby="journey-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Career journey"
+        number="02"
+        title="How the experience"
+        accent="was built."
+        lede="A live business role, independent project work, and a learning track that started long before either."
+      />
+      <div class="journey">
+        {experience.timeline.map((item, i) => (
+          <article class="journey__item" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <div class="journey__side">
+              <p class="journey__period">{item.period}</p>
+              <p class="journey__company">{item.company}</p>
+            </div>
+            <div class="journey__body">
+              <h3>{item.role}</h3>
+              <p>{item.summary}</p>
+              <ul>
+                {item.skills.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a href={url('/experience/')} class="link-arrow" style="margin-top:2.5rem;">
+        Full experience and education record
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section section--dark grain" aria-labelledby="philosophy-heading">
+    <div class="shell" style="position:relative;">
+      <SectionHead
+        kicker="Professional philosophy"
+        number="03"
+        title="Four principles"
+        accent="I keep coming back to."
+        lede="These are not slogans. They are the rules that have repeatedly produced better decisions than the alternative."
+        tone="dark"
+      />
+      <div class="philo-grid">
+        {philosophy.map((item, i) => (
+          <article class="philo-card" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <span class="philo-card__num num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketing approach -->
+  <section class="section" aria-labelledby="approach-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Marketing approach"
+        number="04"
+        title="A five-step method,"
+        accent="used on every engagement."
+        lede="The steps are deliberately simple. What makes them work is that they are followed in order."
+      />
+      <ol class="approach">
+        {approach.map((item, i) => (
+          <li data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+            <span class="approach__num num">{item.step}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Interests / exploration -->
+  <section class="section section--alt" aria-labelledby="interests-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Technology & AI exploration"
+        number="05"
+        title="What I explore"
+        accent="between projects."
+        lede="Curiosity is part of the job. These are the areas where I keep experimenting, and where most of the practical skills came from."
+      />
+      <div class="interests-grid">
+        {interests.map((item, i) => (
+          <article class="interest" data-reveal="up" style={`--reveal-delay:${i * 50}ms;`}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section class="section" aria-labelledby="vision-heading">
+    <div class="shell">
+      <div class="vision panel-dark grain">
+        <div class="vision__glow" aria-hidden="true"></div>
+        <div class="vision__inner">
+          <p class="kicker" style="color:var(--color-gold-bright);">Professional vision</p>
+          <h2 id="vision-heading" class="display-md" style="margin-top:1.1rem;color:#f7f4ee;max-width:26ch;">
+            Growth that is measurable, systems that hold, <em class="serif-italic" style="color:var(--color-gold-bright);">work that is honest.</em>
+          </h2>
+          <p class="vision__text">
+            The direction is to keep building at the intersection of performance marketing and applied AI: campaigns
+            that are properly measured, creative production that is fast without being careless, and business systems
+            that make the numbers trustworthy in the first place.
+          </p>
+          <p class="vision__text">
+            For clients and collaborators, that means someone who can take a marketing goal and work the whole path to
+            it — the strategy, the ads, the creative, the tracking and the reporting — rather than handing over a
+            fragment and waiting for someone else to connect it.
+          </p>
+          <div class="vision__actions">
+            <a href={url('/contact/')} class="btn btn-gold">
+              Start a conversation
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <a href={url('/skills/')} class="btn btn-ghost-light">See all skills</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .about-intro__portrait { display: grid; justify-items: center; gap: 1.5rem; }
+  .about-intro__caption {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+  .about-intro__chips { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .about-intro__chips span {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  .identity-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+  }
+  .identity-card { padding: 1.6rem; }
+  .identity-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    margin-bottom: 1.2rem;
+  }
+  .identity-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.15;
+    margin-bottom: 0.55rem;
+  }
+  .identity-card p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); }
+
+  .journey { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: 0; }
+  .journey__item {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.58fr);
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-block: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-top: 1px solid var(--rule);
+  }
+  .journey__item:last-child { border-bottom: 1px solid var(--rule); }
+  .journey__period {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .journey__company { margin-top: 0.4rem; font-size: 0.8125rem; color: var(--muted); }
+  .journey__body h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  .journey__body p { font-size: 0.9375rem; line-height: 1.68; color: var(--muted); max-width: 62ch; }
+  .journey__body ul { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .journey__body li {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  .philo-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .philo-card {
+    border-top: 1px solid rgb(232 178 104 / 0.3);
+    padding-top: 1.35rem;
+  }
+  .philo-card__num { font-size: 0.9375rem; color: var(--color-gold-bright); }
+  .philo-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: #f7f4ee;
+    margin: 0.7rem 0 0.55rem;
+  }
+  .philo-card p { font-size: 0.875rem; line-height: 1.65; color: rgb(244 241 234 / 0.68); }
+
+  .approach {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    gap: 0;
+    list-style: none;
+    padding: 0;
+  }
+  .approach li {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    padding-block: clamp(1.25rem, 2.2vw, 1.85rem);
+    border-top: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .approach li:last-child { border-bottom: 1px solid var(--rule); }
+  .approach__num { font-size: 1.25rem; color: var(--gold-ink); padding-top: 0.2rem; flex: none; }
+  .approach h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+  }
+  .approach p { font-size: 0.9375rem; line-height: 1.65; color: var(--muted); max-width: 60ch; }
+
+  .interests-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem 2rem;
+  }
+  .interest { border-left: 1px solid var(--rule); padding-left: 1.15rem; }
+  .interest h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+  }
+  .interest p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); }
+
+  .vision { position: relative; overflow: hidden; padding: clamp(2rem, 5vw, 4rem); }
+  .vision__glow {
+    position: absolute;
+    width: 34rem;
+    height: 34rem;
+    right: -10rem;
+    top: -14rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgb(232 178 104 / 0.22), transparent 66%);
+  }
+  .vision__inner { position: relative; max-width: 46rem; }
+  .vision__text {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgb(244 241 234 / 0.72);
+    max-width: 58ch;
+  }
+  .vision__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  @media (max-width: 900px) {
+    .about-intro { grid-template-columns: minmax(0, 1fr); }
+    .about-intro__portrait { justify-items: start; }
+    .journey__item { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  }
+</style>

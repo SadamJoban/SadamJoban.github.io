@@ -1,0 +1,63 @@
+{
+  "primary": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about/" },
+    {
+      "label": "Expertise",
+      "href": "/skills/",
+      "children": [
+        { "label": "Meta Ads", "href": "/meta-ads/", "description": "Facebook and Instagram campaign strategy, structure and optimisation." },
+        { "label": "Performance Marketing", "href": "/performance-marketing/", "description": "Growth planning, funnels, measurement and optimisation methodology." },
+        { "label": "Digital Marketing", "href": "/digital-marketing/", "description": "Broader marketing strategy, social media, lead generation and analytics." },
+        { "label": "AI Specialist", "href": "/ai-specialist/", "description": "Practical AI workflows, prompt engineering and marketing applications." },
+        { "label": "Skills & Expertise", "href": "/skills/", "description": "A complete map of capabilities, tools and platforms." }
+      ]
+    },
+    { "label": "Portfolio", "href": "/portfolio/" },
+    { "label": "Experience", "href": "/experience/" },
+    { "label": "Presence", "href": "/digital-presence/" },
+    { "label": "Insights", "href": "/insights/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footer": [
+    {
+      "title": "Expertise",
+      "links": [
+        { "label": "Meta Ads", "href": "/meta-ads/" },
+        { "label": "Performance Marketing", "href": "/performance-marketing/" },
+        { "label": "Digital Marketing", "href": "/digital-marketing/" },
+        { "label": "AI Specialist", "href": "/ai-specialist/" },
+        { "label": "Skills & Expertise", "href": "/skills/" }
+      ]
+    },
+    {
+      "title": "Profile",
+      "links": [
+        { "label": "About Sadam Husen Joban", "href": "/about/" },
+        { "label": "Experience", "href": "/experience/" },
+        { "label": "Portfolio", "href": "/portfolio/" },
+        { "label": "Insights & Articles", "href": "/insights/" },
+        { "label": "Digital Presence", "href": "/digital-presence/" }
+      ]
+    },
+    {
+      "title": "Connect",
+      "links": [
+        { "label": "Contact", "href": "/contact/" },
+        { "label": "Professional FAQ", "href": "/faq/" },
+        { "label": "Brand & Identity", "href": "/brand/" },
+        { "label": "GitHub", "href": "https://github.com/SadamJoban", "external": true },
+        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/sadam-joban/", "external": true }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms & Conditions", "href": "/terms/" },
+        { "label": "Disclaimer", "href": "/disclaimer/" },
+        { "label": "Sitemap", "href": "/sitemap/" }
+      ]
+    }
+  ]
+}

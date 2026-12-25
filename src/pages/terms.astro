@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Terms & Conditions', path: '/terms/' },
+];
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base)];
+const updated = '19 December 2026';
+---
+
+<BaseLayout
+  title="Terms & Conditions"
+  description={`Terms and conditions for using the website of ${site.fullName}, including content use, intellectual property, external links and limitation of liability.`}
+  schema={schema}
+  breadcrumbs={crumbs}
+>
+  <LegalPage
+    kicker="Legal"
+    title="Terms & Conditions"
+    lede="By using this website you agree to the terms below. They are written to be readable, not to be a trap."
+    updated={updated}
+  >
+    <h2>Use of this website</h2>
+    <p>
+      This website is provided by {site.fullName} for information about his professional work, services, projects and
+      background. You may browse it, link to it and quote short extracts with attribution.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>
+      All original written content, design, layout, code, icons and graphics on this site belong to {site.fullName}
+      unless credited otherwise. The professional photograph is supplied by the site owner and may not be reused
+      elsewhere without permission.
+    </p>
+    <p>
+      Brand names, platform names and logos referenced on this site — including Meta, Google, LinkedIn, GitHub and
+      others — remain the property of their respective owners and are used for identification purposes only.
+    </p>
+
+    <h2>What you may not do</h2>
+    <ul>
+      <li>Copy substantial portions of the content for publication as your own work.</li>
+      <li>Use the personal name, portrait or identity on this site to misrepresent affiliation or endorsement.</li>
+      <li>Scrape, mirror or republish the site in a way that misattributes authorship.</li>
+      <li>Attempt to disrupt or misuse the site or its hosting infrastructure.</li>
+    </ul>
+
+    <h2>Professional services</h2>
+    <p>
+      Information on this site describes capabilities and past work. It is not an offer, quotation or contractual
+      commitment. Any engagement is governed by a separate written agreement covering scope, deliverables, timelines
+      and fees.
+    </p>
+
+    <h2>Accuracy of information</h2>
+    <p>
+      Content is written carefully and based on documented records. Even so, details such as availability, tools,
+      platform features and service descriptions can change. Nothing on this site should be relied on as a guarantee of
+      a specific outcome.
+    </p>
+
+    <h2>External links</h2>
+    <p>
+      Links to external websites and profiles are provided for convenience. {site.fullName} does not control those
+      sites and is not responsible for their content, availability, security or privacy practices.
+    </p>
+
+    <h2>Limitation of liability</h2>
+    <p>
+      This website is provided on an "as is" basis. To the extent permitted by law, {site.fullName} is not liable for
+      any loss arising from use of, or reliance on, the information published here.
+    </p>
+
+    <h2>Governing law</h2>
+    <p>
+      These terms are governed by the laws of India, with jurisdiction in the courts of Gujarat.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>

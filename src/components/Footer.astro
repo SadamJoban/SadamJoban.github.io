@@ -1,0 +1,93 @@
+---
+import { url } from '../lib/url';
+import nav from '../data/navigation.json';
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+import social from '../data/social-links.json';
+import { resolveImage } from '../lib/images';
+
+const year = new Date().getFullYear();
+const featuredSocials = social.groups
+  .flatMap((g) => g.links)
+  .filter((l) => (l as { featured?: boolean }).featured && (l as { url?: string | null }).url)
+  .slice(0, 6);
+---
+
+<footer class="site-footer grain no-print">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="shell shell-wide" style="position:relative;">
+    <div class="grid gap-12 lg:grid-cols-[1.15fr_2fr] lg:gap-16">
+      <!-- Brand block -->
+      <div>
+        <a href={url('/')} class="brand" style="color:inherit;" aria-label={`${site.fullName} — home`}>
+          <span class="brand__mark" aria-hidden="true">
+            <img src={resolveImage('logo').small} alt="" width="64" height="64" loading="lazy" decoding="async" />
+          </span>
+          <span class="brand__text">
+            <span class="brand__name" style="color:#f4f1ea;">{site.fullName}</span>
+            <span class="brand__role" style="color:var(--color-gold-bright);">{site.alias}</span>
+          </span>
+        </a>
+        <p style="margin-top:1.4rem;max-width:34ch;color:rgb(233 228 217 / 0.68);font-size:0.9375rem;line-height:1.65;">
+          {site.positioning}
+        </p>
+        <div style="margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+          {featuredSocials.map((link) => (
+            <a
+              href={link.url as string}
+              target="_blank"
+              rel="noopener noreferrer me"
+              aria-label={`${link.name} profile`}
+              class="icon-btn"
+              style="border-color:rgb(232 178 104 / 0.28);color:var(--color-gold-pale);"
+            >
+              <Icon name={link.icon} />
+            </a>
+          ))}
+        </div>
+        <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:0.35rem;font-size:0.875rem;">
+          <a href={`mailto:${site.email}`} class="footer-link" style="color:var(--color-gold-pale);">{site.email}</a>
+          <a href={`tel:${site.phone}`} class="footer-link">{site.phoneDisplay}</a>
+          <span style="color:rgb(233 228 217 / 0.55);font-size:0.8125rem;">
+            {site.location.city}, {site.location.region}, {site.location.country}
+          </span>
+        </div>
+      </div>
+
+      <!-- Link columns -->
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+        {nav.footer.map((col) => (
+          <nav aria-label={col.title}>
+            <p class="footer-col-title">{col.title}</p>
+            <ul role="list" style="display:grid;gap:0.05rem;">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={'external' in link && link.external ? (link.href as string) : url(link.href)}
+                    class="footer-link"
+                    {...('external' in link && link.external ? { target: '_blank', rel: 'noopener noreferrer me' } : {})}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {site.fullName}. All rights reserved.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:0.5rem 1.1rem;">
+          <span>{site.tagline}</span>
+          <span aria-hidden="true" style="opacity:0.4;">·</span>
+          <a href={url('/sitemap/')} style="transition:color .2s;">Sitemap</a>
+          <span aria-hidden="true" style="opacity:0.4;">·</span>
+          <a href={url('/privacy-policy/')} style="transition:color .2s;">Privacy</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

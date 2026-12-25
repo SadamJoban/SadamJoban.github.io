@@ -1,0 +1,37 @@
+{
+  "name": "Sadam Husen Joban — Meta Ads Specialist, Performance Marketer & AI Specialist",
+  "short_name": "Sadam Joban",
+  "description": "Personal brand authority website of Sadam Husen Joban — Meta Ads, performance marketing, digital marketing and applied AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041A31",
+  "theme_color": "#041A31",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

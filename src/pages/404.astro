@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+import site from '../data/site.json';
+
+const links = [
+  { label: 'Home', href: '/', note: 'Start from the beginning' },
+  { label: 'Meta Ads', href: '/meta-ads/', note: 'Facebook and Instagram campaigns' },
+  { label: 'Performance Marketing', href: '/performance-marketing/', note: 'Growth planning and measurement' },
+  { label: 'Portfolio', href: '/portfolio/', note: 'Projects and case studies' },
+  { label: 'Insights', href: '/insights/', note: 'Articles and guides' },
+  { label: 'Digital Presence', href: '/digital-presence/', note: 'Every verified profile' },
+  { label: 'Contact', href: '/contact/', note: 'Email, WhatsApp, scheduling' },
+];
+---
+
+<BaseLayout
+  title="Page Not Found — 404"
+  description="The page you are looking for does not exist. Use the links below to find your way around the Sadam Husen Joban website."
+  noindex
+>
+  <section class="nf">
+    <div class="nf__bg" aria-hidden="true"></div>
+    <div class="shell" style="position:relative;">
+      <div class="nf__inner">
+        <p class="kicker">Error 404</p>
+        <h1 class="display-xl nf__code" aria-hidden="true">404</h1>
+        <h2 class="display-md nf__title">This page has moved on <em class="serif-italic" style="color:var(--gold-ink);">or never existed.</em></h2>
+        <p class="lede" style="margin-top:1.25rem;">
+          The address may have been mistyped, or the page may have been replaced. Here are the places people usually
+          want to go.
+        </p>
+
+        <div class="nf__links ruled">
+          {links.map((l) => (
+            <a href={url(l.href)} class="nf-link">
+              <span class="nf-link__label">{l.label}</span>
+              <span class="nf-link__note">{l.note}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+          ))}
+        </div>
+
+        <div class="nf__actions">
+          <a href={url('/')} class="btn btn-primary">
+            Back to the homepage
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+          <a href={url('/sitemap/')} class="btn btn-outline">View the sitemap</a>
+        </div>
+
+        <p class="nf__contact">
+          Still stuck? Email <a href={`mailto:${site.email}`}>{site.email}</a> and I will point you to the right page.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 78vh;
+    display: grid;
+    align-items: center;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+    overflow: hidden;
+  }
+  .nf__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(52% 62% at 82% 10%, rgb(192 138 62 / 0.16), transparent 62%),
+      radial-gradient(46% 56% at 6% 96%, rgb(10 41 71 / 0.08), transparent 60%);
+  }
+  .nf__inner { max-width: 56rem; }
+  .nf__code {
+    margin-top: 1.25rem;
+    font-size: clamp(5rem, 18vw, 12rem);
+    line-height: 0.82;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(192 138 62 / 0.55);
+    letter-spacing: -0.04em;
+  }
+  .nf__title { margin-top: 1.5rem; max-width: 24ch; }
+  .nf__links {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    --cols: 1;
+  }
+  @media (min-width: 620px) { .nf__links { --cols: 2; } }
+  @media (min-width: 1020px) { .nf__links { --cols: 4; } }
+  .nf-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+    background: var(--page-bg);
+    transition: background-color 0.35s ease;
+  }
+  .nf-link:hover { background: var(--surface); }
+  .nf-link__label {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.15;
+    transition: color 0.25s ease;
+  }
+  .nf-link:hover .nf-link__label { color: var(--gold-ink); }
+  .nf-link__note { grid-column: 1; font-size: 0.75rem; color: var(--muted); }
+  .nf-link svg { grid-column: 2; grid-row: 1 / span 2; width: 1rem; height: 1rem; color: var(--gold-ink); transition: transform 0.3s var(--ease-out-expo); }
+  .nf-link:hover svg { transform: translateX(4px); }
+  .nf__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .nf__contact { margin-top: 1.75rem; font-size: 0.875rem; color: var(--muted); }
+  .nf__contact a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+</style>

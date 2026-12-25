@@ -1,0 +1,79 @@
+---
+/**
+ * ProcessSteps — numbered process list used to document methodology.
+ */
+interface Step {
+  step: string;
+  title: string;
+  text: string;
+  detail?: string;
+}
+interface Props {
+  steps: Step[];
+  title?: string;
+  tone?: 'light' | 'dark';
+}
+const { steps, title, tone = 'light' } = Astro.props;
+---
+
+<div class:list={['process', `tone-${tone}`]}>
+  {title && <h3 class="process__title">{title}</h3>}
+  <ol class="process__list">
+    {steps.map((s, i) => (
+      <li data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+        <span class="process__num num">{s.step}</span>
+        <div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          {s.detail && <p class="process__detail">{s.detail}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .process__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+  }
+  .process__list { list-style: none; padding: 0; display: grid; gap: 0; }
+  .process__list > li {
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2rem);
+    padding-block: clamp(1.15rem, 2vw, 1.6rem);
+    border-top: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .process__list > li:last-child { border-bottom: 1px solid var(--rule); }
+  .process__num {
+    font-size: 1.05rem;
+    color: var(--gold-ink);
+    flex: none;
+    padding-top: 0.15rem;
+  }
+  .process__list h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .process__list p {
+    font-size: 0.9375rem;
+    line-height: 1.66;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  .process__detail {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem !important;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  .tone-dark .process__list > li { border-color: rgb(232 178 104 / 0.2); }
+  .tone-dark .process__list h3 { color: #f7f4ee; }
+  .tone-dark .process__list p { color: rgb(244 241 234 / 0.68); }
+  .tone-dark .process__num { color: var(--color-gold-bright); }
+</style>

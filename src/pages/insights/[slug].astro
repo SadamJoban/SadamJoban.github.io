@@ -1,0 +1,347 @@
+---
+import { getCollection, render } from 'astro:content';
+import { resolveImage } from '../../lib/images';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import { url, formatDate, isoDate } from '../../lib/url';
+import { personSchema, breadcrumbSchema, articleSchema } from '../../lib/schema';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('insights', ({ data }) => !data.draft);
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, all: articles },
+  }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const wordCount = (entry.body || '').split(/\s+/).filter(Boolean).length;
+const base = import.meta.env.BASE_URL || '/';
+
+const related = all
+  .filter((a) => a.id !== entry.id)
+  .sort((a, b) => {
+    const sameA = a.data.category === entry.data.category ? 0 : 1;
+    const sameB = b.data.category === entry.data.category ? 0 : 1;
+    return sameA - sameB || b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+  })
+  .slice(0, 2);
+
+const path = `/insights/${entry.id}/`;
+
+/* Related service pages: map the article's tags to the expertise pages so every
+   article links back into the service content and search engines can read the
+   topical relationship. Keywords are matched loosely on purpose. */
+const SERVICE_LINKS = [
+  { label: 'Meta Ads', href: '/meta-ads/', match: /\b(meta|facebook|instagram|ads|advertising|campaign)\b/i },
+  { label: 'Performance Marketing', href: '/performance-marketing/', match: /\b(performance|funnel|measurement|report|reporting|conversion|analytics)\b/i },
+  { label: 'Digital Marketing', href: '/digital-marketing/', match: /\b(digital marketing|social media|content|brand|lead generation)\b/i },
+  { label: 'AI Specialist', href: '/ai-specialist/', match: /\b(ai|prompt|prompts|prompt engineering|generative|automation|chatgpt|llm)\b/i },
+];
+const articleText = `${entry.data.category} ${(entry.data.tags ?? []).join(' ')}`;
+const relatedServices = SERVICE_LINKS.filter((sv) => sv.match.test(articleText)).slice(0, 3);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Insights', path: '/insights/' },
+  { name: entry.data.title, path },
+];
+
+const schema = [
+  personSchema(base),
+  articleSchema({
+    title: entry.data.title,
+    description: entry.data.description,
+    path,
+    datePublished: isoDate(entry.data.publishDate),
+    dateModified: entry.data.updatedDate ? isoDate(entry.data.updatedDate) : isoDate(entry.data.publishDate),
+    image: entry.data.image,
+    imageAlt: entry.data.imageAlt,
+    base,
+    wordCount,
+    keywords: entry.data.tags,
+    section: entry.data.category,
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+---
+
+<BaseLayout
+  title={entry.data.seoTitle || entry.data.title}
+  description={entry.data.description}
+  type="article"
+  schema={schema}
+  breadcrumbs={crumbs}
+  image={entry.data.image}
+  imageAlt={entry.data.imageAlt ?? entry.data.title}
+  publishedTime={entry.data.publishDate.toISOString()}
+  modifiedTime={(entry.data.updatedDate ?? entry.data.publishDate).toISOString()}
+  keywords={entry.data.tags}
+>
+  <article>
+    <header class="article-head">
+      <div class="shell" style="max-width:60rem;">
+        <p class="article-head__eyebrow">
+          <a href={url('/insights/')}>Insights</a>
+          <span aria-hidden="true">/</span>
+          <span>{entry.data.category}</span>
+        </p>
+        <h1 class="article-head__title">{entry.data.title}</h1>
+        <p class="article-head__desc">{entry.data.description}</p>
+        <div class="article-head__meta">
+          <div class="author">
+            <img src={resolveImage('portrait').small} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <div>
+              <strong>{site.fullName}</strong>
+              <span>{site.primaryRole}</span>
+            </div>
+          </div>
+          <div class="article-head__dates">
+            <time datetime={isoDate(entry.data.publishDate)}>{formatDate(entry.data.publishDate)}</time>
+            {entry.data.readingTime && <><span aria-hidden="true">·</span><span>{entry.data.readingTime}</span></>}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {entry.data.image && (
+      <div class="shell" style="max-width:60rem;">
+        <figure class="article-cover" data-reveal="scale">
+          <img src={resolveImage(entry.data.image).large} alt={entry.data.imageAlt ?? resolveImage(entry.data.image).alt ?? entry.data.title} width="1400" height="875" loading="eager" decoding="async" fetchpriority="high" />
+        </figure>
+      </div>
+    )}
+
+    <div class="shell" style="max-width:60rem;">
+      <div class="article-body">
+        <div class="article-prose">
+          <Content />
+        </div>
+
+        <aside class="article-aside">
+          <div class="aside-card">
+            <p class="aside-card__title">Written by</p>
+            <div class="author author--lg">
+              <img src={resolveImage('portrait').small} alt={`${site.fullName} portrait`} width="56" height="56" loading="lazy" decoding="async" />
+              <div>
+                <strong>{site.fullName}</strong>
+                <span>{site.primaryRole} · {site.location.city}, {site.location.region}</span>
+              </div>
+            </div>
+            <p class="aside-card__text">
+              I write about the work: Meta advertising, performance marketing and the AI and automation tools that
+              support them.
+            </p>
+            <a href={url('/about/')} class="link-arrow">About me</a>
+          </div>
+
+          <div class="aside-card">
+            <p class="aside-card__title">Tags</p>
+            <div class="tag-list">
+              {entry.data.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          </div>
+
+          {relatedServices.length > 0 && (
+            <div class="aside-card">
+              <p class="aside-card__title">Related work</p>
+              <ul class="aside-links">
+                {relatedServices.map((sv) => (
+                  <li><a href={url(sv.href)}>{sv.label}<span class="aside-links__arrow" aria-hidden="true">→</span></a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="aside-card aside-card--cta">
+            <p class="aside-card__title">Work together</p>
+            <p class="aside-card__text">
+              Need this applied to your own campaigns or systems? Send a short brief and I will reply with a plan.
+            </p>
+            <a href={url('/contact/')} class="btn btn-primary" style="margin-top:1rem;width:100%;">Start a conversation</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section related" aria-labelledby="related-heading">
+      <div class="shell">
+        <div class="related__head">
+          <p class="kicker">Continue reading</p>
+          <h2 id="related-heading" class="display-sm" style="margin-top:0.85rem;">Related articles</h2>
+        </div>
+        <div class="related__grid">
+          {related.map((article, i) => (
+            <InsightCard
+              title={article.data.title}
+              description={article.data.description}
+              category={article.data.category}
+              href={url(`/insights/${article.id}/`)}
+              publishDate={article.data.publishDate}
+              index={i}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .article-head {
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem));
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .article-head__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .article-head__eyebrow a { transition: color 0.25s ease; }
+  .article-head__eyebrow a:hover { color: var(--color-gold); }
+  .article-head__eyebrow span[aria-hidden] { opacity: 0.5; }
+  .article-head__title {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+    line-height: 1.0;
+    letter-spacing: -0.022em;
+    max-width: 24ch;
+  }
+  .article-head__desc {
+    margin-top: 1.4rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .article-head__meta {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .author { display: flex; align-items: center; gap: 0.85rem; }
+  .author img { border-radius: 999px; flex: none; }
+  .author strong { display: block; font-size: 0.875rem; font-weight: 600; }
+  .author span { display: block; font-size: 0.75rem; color: var(--muted); }
+  .article-head__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .article-head__dates span[aria-hidden] { opacity: 0.5; }
+
+  .article-cover {
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lift);
+  }
+  .article-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .article-body {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .article-prose { min-width: 0; }
+
+  .article-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .aside-card {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+    padding: 1.35rem;
+  }
+  .aside-links {
+    display: grid;
+    gap: 0;
+    margin-top: 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .aside-links li + li { border-top: 1px solid var(--rule); }
+  .aside-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--page-fg);
+    transition: color 0.25s ease, gap 0.3s var(--ease-out-expo);
+  }
+  .aside-links a:hover { color: var(--gold-ink); }
+  .aside-links__arrow {
+    font-size: 0.8125rem;
+    color: var(--gold-ink);
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+  .aside-links a:hover .aside-links__arrow { transform: translateX(3px); }
+  .aside-card__title {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 1rem;
+  }
+  .aside-card__text {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 0.9rem;
+  }
+  .author--lg strong { font-size: 0.9375rem; }
+  .author--lg span { font-size: 0.75rem; line-height: 1.45; }
+  .aside-card .link-arrow { margin-top: 1rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag-list span {
+    font-size: 0.6875rem;
+    padding: 0.26rem 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .aside-card--cta { background: var(--surface-2); }
+
+  .related { background: var(--surface-2); border-top: 1px solid var(--rule); }
+  .related__head { margin-bottom: 1rem; }
+  .related__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  @media (max-width: 960px) {
+    .article-body { grid-template-columns: minmax(0, 1fr); }
+    .article-aside { position: static; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  }
+</style>

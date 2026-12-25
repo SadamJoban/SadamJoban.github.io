@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveImage } from '../../lib/images';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import { url, formatDate, isoDate } from '../../lib/url';
+import { personSchema, breadcrumbSchema, collectionPageSchema } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Insights', path: '/insights/' },
+];
+const articles = (await getCollection('insights', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+
+const schema = [
+  personSchema(base),
+  collectionPageSchema({
+    name: 'Insights and Articles by Sadam Husen Joban',
+    description: 'Practical articles on Meta advertising, performance marketing, digital marketing, AI tools and automation.',
+    path: '/insights/',
+    base,
+    items: articles.map((a) => ({ name: a.data.title, url: `${base}insights/${a.id}/` })),
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+
+const featured = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a.id !== featured?.id);
+
+const categories = Array.from(new Set(articles.map((a) => a.data.category)));
+---
+
+<BaseLayout
+  title="Insights — Meta Ads, Performance Marketing & AI Notes"
+  description="Practical writing by Sadam Husen Joban on Meta advertising, performance marketing, digital marketing, AI tools, prompt engineering and business automation."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Meta Ads articles', 'performance marketing blog', 'digital marketing insights', 'AI tools articles', 'prompt engineering guide']}
+>
+  <PageHero
+    kicker="Insights & Articles"
+    title="Notes from"
+    accent="the actual work."
+    lede="Practical explanations written the way I would give them to a client in a strategy call: what a thing is, why it matters, and how to use it without wasting money. No recycled listicles, no theory without application."
+    meta={[
+      { label: 'Articles', value: `${articles.length} published` },
+      { label: 'Topics', value: `${categories.length} categories` },
+      { label: 'Cadence', value: 'Ongoing' },
+    ]}
+    actions={[
+      { label: 'Subscribe via RSS', href: '/insights/rss.xml', style: 'outline' },
+      { label: 'Work with me', href: '/contact/' },
+    ]}
+  />
+
+  <!-- Featured article -->
+  {featured && (
+    <section class="section" aria-labelledby="featured-article-heading">
+      <div class="shell">
+        <article class="featured-article" data-reveal="up">
+          <a href={url(`/insights/${featured.id}/`)} class="featured-article__link">
+            <div class="featured-article__media">
+              <img
+                src={resolveImage(featured.data.image ?? 'digital-marketing').large}
+                alt={featured.data.imageAlt ?? resolveImage(featured.data.image).alt ?? featured.data.title}
+                width="800"
+                height="500"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="featured-article__body">
+              <p class="featured-article__eyebrow">
+                <span>Featured</span>
+                <span aria-hidden="true">·</span>
+                <span>{featured.data.category}</span>
+              </p>
+              <h2 id="featured-article-heading" class="display-md">{featured.data.title}</h2>
+              <p class="featured-article__desc">{featured.data.description}</p>
+              <div class="featured-article__meta">
+                <time datetime={isoDate(featured.data.publishDate)}>{formatDate(featured.data.publishDate)}</time>
+                {featured.data.readingTime && <><span aria-hidden="true">·</span><span>{featured.data.readingTime}</span></>}
+              </div>
+              <span class="link-arrow">
+                Read the article
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+  )}
+
+  <!-- All articles -->
+  <section class="section" style="padding-top:0;" aria-labelledby="all-articles-heading">
+    <div class="shell">
+      <div class="articles-head">
+        <div>
+          <p class="kicker">All articles</p>
+          <h2 id="all-articles-heading" class="display-sm" style="margin-top:0.85rem;">Browse the archive</h2>
+        </div>
+        <ul class="cat-list" aria-label="Article categories">
+          {categories.map((cat) => <li>{cat}</li>)}
+        </ul>
+      </div>
+
+      <div class="articles-grid">
+        {rest.map((article, i) => (
+          <InsightCard
+            title={article.data.title}
+            description={article.data.description}
+            category={article.data.category}
+            href={url(`/insights/${article.id}/`)}
+            publishDate={article.data.publishDate}
+            readingTime={article.data.readingTime}
+            index={i}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Insights"
+    title="Have a question I have not"
+    accent="written about yet?"
+    text="If there is a campaign, tool or workflow you want explained properly, ask. Good questions make good articles."
+    primaryLabel="Ask a question"
+    secondaryLabel="See digital presence"
+    secondaryHref="/digital-presence/"
+  />
+</BaseLayout>
+
+<style>
+  .featured-article {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 0.4s ease, box-shadow 0.5s var(--ease-out-expo);
+  }
+  .featured-article:hover { border-color: rgb(192 138 62 / 0.45); box-shadow: var(--shadow-lift-lg); }
+  .featured-article__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .featured-article__media { overflow: hidden; min-height: 100%; }
+  .featured-article__media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .featured-article:hover .featured-article__media img { transform: scale(1.04); }
+  .featured-article__body {
+    padding: clamp(1.6rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .featured-article__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 1rem;
+  }
+  .featured-article__eyebrow span[aria-hidden] { opacity: 0.5; }
+  .featured-article__body h2 { margin-bottom: 1rem; max-width: 22ch; }
+  .featured-article__desc {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--muted);
+    max-width: 50ch;
+    margin-bottom: 1.5rem;
+  }
+  .featured-article__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .articles-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cat-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cat-list li {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .articles-grid {
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  @media (max-width: 860px) {
+    .featured-article__link { grid-template-columns: minmax(0, 1fr); }
+    .featured-article__media img { aspect-ratio: 16 / 9; }
+  }
+</style>

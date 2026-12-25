@@ -1,0 +1,52 @@
+---
+/**
+ * SectionHead — the standard editorial section header used across every page.
+ */
+interface Props {
+  kicker?: string;
+  title: string;
+  accent?: string;
+  lede?: string;
+  align?: 'left' | 'center';
+  tone?: 'dark' | 'light';
+  number?: string;
+  class?: string;
+}
+const { kicker, title, accent, lede, align = 'left', tone = 'light', number, class: className = '' } = Astro.props;
+---
+
+<header
+  class:list={['section-head', `is-${align}`, `tone-${tone}`, className]}
+  data-reveal="up"
+>
+  {(kicker || number) && (
+    <p class="kicker" style="display:flex;align-items:center;gap:0.75rem;">
+      {number && <span class="num" style="font-size:0.8125rem;color:var(--gold-ink);letter-spacing:0.05em;">{number}</span>}
+      {number && <span aria-hidden="true" style="width:1.5rem;height:1px;background:currentColor;opacity:0.6;"></span>}
+      {kicker}
+    </p>
+  )}
+  <h2 class="display-md section-head__title">
+    {title}
+    {accent && <><br /><em class="serif-italic" style="color:var(--gold-ink);">{accent}</em></>}
+  </h2>
+  {lede && <p class="lede section-head__lede">{lede}</p>}
+  <slot />
+</header>
+
+<style>
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 54rem;
+  }
+  .section-head.is-center {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .section-head__title { max-width: 30ch; }
+  .section-head.is-center .section-head__title { max-width: 26ch; }
+  .section-head__lede { max-width: 58ch; }
+</style>

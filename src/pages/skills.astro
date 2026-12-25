@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { personSchema, breadcrumbSchema, collectionPageSchema } from '../lib/schema';
+import skills from '../data/skills.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Skills & Expertise', path: '/skills/' },
+];
+const schema = [
+  personSchema(base),
+  collectionPageSchema({
+    name: 'Skills and Expertise — Sadam Husen Joban',
+    description: 'A complete map of skills and expertise across Meta Ads, performance marketing, digital marketing, AI tools, automation and analytics.',
+    path: '/skills/',
+    base,
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+
+---
+
+<BaseLayout
+  title="Skills & Expertise — Meta Ads, AI & Automation"
+  description="Capabilities of Sadam Husen Joban: Meta Ads, performance marketing, digital marketing, AI tools, prompt engineering, automation and analytics."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Sadam Joban skills', 'Meta Ads skills', 'performance marketing skills', 'AI tools expertise', 'automation skills']}
+>
+  <PageHero
+    kicker="Skills & Expertise"
+    title="A complete map of"
+    accent="what I can actually do."
+    lede="Eleven capability areas, each with the specific skills inside it. Every item listed here is a working capability — something used on a real task, not a topic I have read about."
+    meta={[
+      { label: 'Capability areas', value: `${skills.categories.length} areas` },
+      { label: 'Core specialisations', value: '4 primary' },
+      { label: 'Platforms & tools', value: '50+' },
+      { label: 'Languages', value: 'EN · HI · GU' },
+    ]}
+    actions={[
+      { label: 'Discuss a requirement', href: '/contact/' },
+      { label: 'See the projects', href: '/portfolio/', style: 'outline' },
+    ]}
+  />
+
+  <!-- Legend / levels -->
+  <section class="section section-tight" aria-labelledby="legend-heading">
+    <div class="shell">
+      <div class="legend" data-reveal="up">
+        <div>
+          <p class="kicker">How to read this page</p>
+          <h2 id="legend-heading" class="display-sm" style="margin-top:0.85rem;max-width:38ch;">
+            Levels are stated honestly.
+          </h2>
+        </div>
+        <p class="prose-body" style="max-width:44ch;">
+          Each area is labelled by the level of experience behind it. <strong>Primary specialisation</strong> means
+          ongoing, hands-on work. <strong>Hands-on</strong> means practical use in projects. <strong>Working knowledge</strong>
+          means used and understood, but not the main focus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill categories -->
+  <section class="section" aria-labelledby="skills-heading" style="padding-top:0;">
+    <div class="shell">
+      <div class="skill-index" data-reveal="fade">
+        {skills.categories.map((cat, i) => (
+          <a href={`#${cat.id}`} class="skill-index__item">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            {cat.name}
+          </a>
+        ))}
+      </div>
+
+      <div class="skills-list">
+        {skills.categories.map((cat, i) => (
+          <article class="skill-block" id={cat.id} data-reveal="up">
+            <header class="skill-block__head">
+              <div class="skill-block__title-row">
+                <span class="skill-block__icon"><Icon name={cat.icon} size={22} /></span>
+                <div>
+                  <p class="skill-block__num num">Area {String(i + 1).padStart(2, '0')}</p>
+                  <h3>{cat.name}</h3>
+                </div>
+                <span class="skill-block__level">{cat.levelLabel}</span>
+              </div>
+              <p class="skill-block__summary">{cat.summary}</p>
+            </header>
+            <ul class="skill-block__grid ruled">
+              {cat.skills.map((s) => (
+                <li class="skill-cell"><span aria-hidden="true" class="skill-dot"></span>{s}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="section section--alt" aria-labelledby="tools-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Tools & platforms"
+        number="02"
+        title="The working toolkit."
+        lede="Software and platforms used regularly across advertising, AI, creative production, workspace automation and commerce."
+      />
+      <div class="tools-grid ruled">
+        {skills.toolGroups.map((group, i) => (
+          <article class="tool-group" data-reveal="up" style={`--reveal-delay:${i * 55}ms;`}>
+            <h3>{group.title}</h3>
+            <div class="tool-pills">
+              {group.items.map((item) => <span>{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Skills & expertise"
+    title="Need a capability"
+    accent="from that list?"
+    text="Tell me which part of the list your project needs — a campaign, a system, a workflow, or a set of creatives — and I will tell you honestly whether I am the right person for it."
+    primaryLabel="Get in touch"
+    secondaryLabel="Read the insights"
+    secondaryHref="/insights/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+
+  .legend {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .skill-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.55rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .skill-index__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .skill-index__item .num { font-size: 0.6875rem; color: var(--gold-ink); }
+  .skill-index__item:hover { border-color: var(--color-gold); color: var(--gold-ink); transform: translateY(-1px); }
+
+  .skills-list { display: grid; gap: 0; }
+  .skill-block {
+    padding-block: clamp(2rem, 3.6vw, 2.85rem);
+    border-top: 1px solid var(--rule);
+  }
+  .skill-block:last-child { border-bottom: 1px solid var(--rule); }
+  .skill-block__head { margin-bottom: 1.75rem; }
+  .skill-block__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .skill-block__icon {
+    width: 3rem; height: 3rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    background: var(--surface);
+  }
+  .skill-block__num {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .skill-block__title-row h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.05;
+  }
+  .skill-block__level {
+    margin-left: auto;
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgb(192 138 62 / 0.35);
+    color: var(--gold-ink);
+    white-space: nowrap;
+  }
+  .skill-block__summary {
+    margin-top: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+  /* Skill lines as a hairline grid: each capability gets its own cell with a
+     divider, so a long list reads as scannable rows instead of one block. */
+  .skill-block__grid {
+    --cols: 1;
+    --ruled-bg: transparent;
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 560px) { .skill-block__grid { --cols: 2; } }
+  @media (min-width: 1040px) { .skill-block__grid { --cols: 3; } }
+  .skill-cell {
+    position: relative;
+    padding: 0.85rem 1.1rem 0.85rem 1.35rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--page-fg);
+    background: var(--page-bg);
+  }
+  .skill-dot {
+    position: absolute;
+    left: 0.35rem;
+    top: 1.5rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  .tools-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    --cols: 1;
+  }
+  @media (min-width: 640px) { .tools-grid { --cols: 2; } }
+  @media (min-width: 1040px) { .tools-grid { --cols: 3; } }
+  .tool-group { background: var(--page-bg); padding: 1.6rem; }
+  .tool-group h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .tool-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tool-pills span {
+    font-size: 0.75rem;
+    padding: 0.32rem 0.62rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  .tool-pills span:hover { border-color: var(--color-gold); color: var(--gold-ink); }
+
+  @media (max-width: 900px) {
+    .legend { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .skill-block__level { margin-left: 0; }
+  }
+</style>

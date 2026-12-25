@@ -1,0 +1,353 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url } from '../lib/url';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+import site from '../data/site.json';
+import { resolveImage } from '../lib/images';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Brand & Identity', path: '/brand/' },
+];
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base)];
+
+const palette = [
+  { name: 'Ink', hex: site.identity.palette.ink, use: 'Primary brand navy — text, dark sections, the portrait backdrop.' },
+  { name: 'Ink Deep', hex: site.identity.palette.inkDeep, use: 'Deepest background for gradient sections and footer.' },
+  { name: 'Ink Soft', hex: site.identity.palette.inkSoft, use: 'Elevated dark surface for panels and cards.' },
+  { name: 'Gold', hex: site.identity.palette.gold, use: 'Primary accent — rules, icons, highlights, the portrait ring.' },
+  { name: 'Gold Bright', hex: site.identity.palette.goldBright, use: 'Highlight accent on dark surfaces, gradient top stop.' },
+  { name: 'Gold Pale', hex: site.identity.palette.goldPale, use: 'Light gold for secondary text on navy.' },
+  { name: 'Paper', hex: site.identity.palette.paper, use: 'Primary light background.' },
+  { name: 'Paper Warm', hex: site.identity.palette.paperWarm, use: 'Alternate section background.' },
+  { name: 'Slate', hex: site.identity.palette.slate, use: 'Muted body text on light backgrounds.' },
+];
+
+const voice = [
+  { title: 'Confident, not loud', text: 'State what is true and what has been done. No superlatives, no invented numbers, no "industry-leading".' },
+  { title: 'Specific', text: 'Name the method, the tool and the metric. "One campaign, one objective, one change per week" instead of "data-driven strategies".' },
+  { title: 'Honest about limits', text: 'Say what a tool does badly and what has not been done yet. Accuracy is more persuasive than exaggeration.' },
+  { title: 'Plain English', text: 'Write for a business owner, not for a marketing conference. If a sentence needs a second reading, rewrite it.' },
+];
+---
+
+<BaseLayout
+  title="Brand & Identity — The Visual System of Sadam Husen Joban"
+  description="The brand identity behind the Sadam Husen Joban website: colour palette, typography, logo mark, voice and the professional positioning the design supports."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Sadam Joban brand', 'personal brand identity', 'brand palette', 'personal brand system']}
+>
+  <PageHero
+    kicker="Brand & Identity"
+    title="The system behind"
+    accent="the presentation."
+    lede="Every colour, typeface and word on this site is a deliberate choice. This page documents the identity system — palette, typography, mark and voice — so the same language can be applied consistently anywhere else the name appears."
+  />
+
+  <!-- Mark -->
+  <section class="section" aria-labelledby="mark-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="The mark"
+        number="01"
+        title="A monogram and a"
+        accent="signature."
+        lede="The identity uses two devices. The SHJ monogram sits inside a gold ring — a reference to the circular portrait frame used throughout the site. The signature reads “Mr. Capital”, the professional alias used across freelancing platforms."
+      />
+      <div class="mark-grid">
+        <div class="mark-card panel" data-reveal="up">
+          <div class="mark-card__stage">
+            <img class="monogram" src={resolveImage('logo').large} alt="" width="80" height="80" loading="lazy" decoding="async" />
+          </div>
+          <p class="mark-card__label">Monogram</p>
+          <p class="mark-card__note">Gold gradient on navy. Used as favicon, navigation brand and social avatar.</p>
+        </div>
+        <div class="mark-card panel" data-reveal="up" style="--reveal-delay:90ms;">
+          <div class="mark-card__stage mark-card__stage--type">
+            <span class="wordmark">{site.fullName}</span>
+          </div>
+          <p class="mark-card__label">Wordmark</p>
+          <p class="mark-card__note">Instrument Serif, tight tracking. Always written in full — the canonical spelling of the name.</p>
+        </div>
+        <div class="mark-card panel" data-reveal="up" style="--reveal-delay:180ms;">
+          <div class="mark-card__stage mark-card__stage--sig">
+            <span class="signature">Mr. Capital</span>
+          </div>
+          <p class="mark-card__label">Signature</p>
+          <p class="mark-card__note">Instrument Serif italic. Used as a secondary mark on documents and profile graphics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Palette -->
+  <section class="section section--alt" aria-labelledby="palette-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Colour palette"
+        number="02"
+        title="Navy, gold"
+        accent="and warm paper."
+        lede="The palette comes from the official resume artwork: deep navy for authority, warm gold for attention and premium signalling, and a warm neutral paper for long-form reading."
+      />
+      <div class="palette ruled">
+        {palette.map((c, i) => (
+          <article class="swatch" data-reveal="up" style={`--reveal-delay:${i * 45}ms;`}>
+            <div class="swatch__chip" style={`background:${c.hex};`} aria-hidden="true"></div>
+            <div class="swatch__body">
+              <p class="swatch__name">{c.name}</p>
+              <p class="swatch__hex">{c.hex}</p>
+              <p class="swatch__use">{c.use}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography -->
+  <section class="section" aria-labelledby="type-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Typography"
+        number="03"
+        title="A display serif paired"
+        accent="with a geometric sans."
+        lede="Instrument Serif carries headlines — it lends editorial authority without feeling corporate. Plus Jakarta Sans handles body copy and interface text: clean, legible and slightly characterful."
+      />
+      <div class="type-grid">
+        <div class="type-card panel" data-reveal="up">
+          <p class="type-card__eyebrow">Display · Instrument Serif</p>
+          <p class="type-card__display">Performance marketing built on data.</p>
+          <p class="type-card__display type-card__display--italic">Creative built with AI.</p>
+          <p class="type-card__meta">Used for h1–h3, statistics and pull quotes. Weight 400 only — the typeface is designed to carry its own contrast.</p>
+        </div>
+        <div class="type-card panel" data-reveal="up" style="--reveal-delay:90ms;">
+          <p class="type-card__eyebrow">Interface · Plus Jakarta Sans</p>
+          <p class="type-card__sans type-card__sans--lg">Body copy, navigation and captions</p>
+          <p class="type-card__sans">
+            Set at 400–800 weight with a slightly opened tracking on small caps labels. Body copy runs at 16px with a
+            1.65 line height for comfortable reading on mobile.
+          </p>
+          <p class="type-card__meta">Used for paragraphs, buttons, labels, tables and all interface text.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voice -->
+  <section class="section section--dark grain" aria-labelledby="voice-heading">
+    <div class="shell" style="position:relative;">
+      <SectionHead
+        kicker="Voice"
+        number="04"
+        title="How the brand"
+        accent="speaks."
+        lede="The written voice is the part of an identity that is hardest to fake. These are the four rules the copy on this site follows."
+        tone="dark"
+      />
+      <div class="voice-grid">
+        {voice.map((v, i) => (
+          <article class="voice-card" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <span class="voice-card__num num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Identity rules -->
+  <section class="section" aria-labelledby="rules-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Identity rules"
+        number="05"
+        title="How the name"
+        accent="is used."
+        lede="Consistent naming is what allows search engines and answer engines to associate every profile, project and article with the same person."
+      />
+      <div class="rules panel" data-reveal="up">
+        {[
+          { k: 'Canonical name', v: 'Sadam Husen Joban — always in this spelling and order on this site.' },
+          { k: 'Short form', v: 'Sadam Joban is used in natural sentences and keyword contexts.' },
+          { k: 'Educational documents', v: 'The name printed on academic certificates is preserved as issued and not altered.' },
+          { k: 'Alias', v: '“Mr. Capital” is a secondary professional alias used on freelance marketplaces.' },
+          { k: 'Portrait', v: 'Only the real supplied photograph is used. It is never replaced with a generated likeness.' },
+          { k: 'Claims', v: 'No awards, clients, certifications or results are stated unless documented in the source records.' },
+        ].map((rule) => (
+          <div class="rules__row">
+            <p class="rules__k">{rule.k}</p>
+            <p class="rules__v">{rule.v}</p>
+          </div>
+        ))}
+      </div>
+      <p class="prose-body" style="margin-top:1.75rem;">
+        For media, interview or collaboration enquiries relating to this brand identity, use the
+        <a href={url('/contact/')} style="color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;">contact page</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Brand & identity"
+    title="Want this level of craft"
+    accent="on your own presence?"
+    text="A personal brand site, business website or campaign system built with the same attention to typography, hierarchy and performance."
+    primaryLabel="Start a conversation"
+    secondaryLabel="See the portfolio"
+    secondaryHref="/portfolio/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+
+  .mark-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+  .mark-card { padding: 1.35rem; display: flex; flex-direction: column; }
+  .mark-card__stage {
+    aspect-ratio: 16 / 10;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: linear-gradient(155deg, #0a2947, #041a31 55%, #02101f);
+    margin-bottom: 1.2rem;
+  }
+  .mark-card__stage--type, .mark-card__stage--sig { background: linear-gradient(155deg, #fdfbf6, #efe9dd); }
+  .monogram {
+    display: block;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 999px;
+    object-fit: cover;
+    background: linear-gradient(150deg, #e8b268, #c08a3e 55%, #7b5526);
+    box-shadow: 0 12px 30px -12px rgb(192 138 62 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    color: #041a31;
+    letter-spacing: -0.02em;
+    text-align: center;
+    padding-inline: 1rem;
+  }
+  .signature {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    color: #041a31;
+  }
+  .mark-card__label {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.4rem;
+  }
+  .mark-card__note { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+
+  .palette {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    --cols: 1;
+  }
+  @media (min-width: 560px) { .palette { --cols: 2; } }
+  @media (min-width: 960px) { .palette { --cols: 3; } }
+  .swatch { background: var(--page-bg); padding: 1.1rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .swatch__chip {
+    width: 3.4rem;
+    height: 3.4rem;
+    flex: none;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgb(4 26 49 / 0.12);
+  }
+  .swatch__name { font-size: 0.8125rem; font-weight: 700; }
+  .swatch__hex {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    color: var(--gold-ink);
+    margin: 0.15rem 0 0.45rem;
+  }
+  .swatch__use { font-size: 0.75rem; line-height: 1.5; color: var(--muted); }
+
+  .type-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.25rem;
+  }
+  .type-card { padding: clamp(1.5rem, 2.6vw, 2rem); }
+  .type-card__eyebrow {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 1.25rem;
+  }
+  .type-card__display {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .type-card__display--italic { font-style: italic; color: var(--gold-ink); margin-top: 0.25rem; }
+  .type-card__sans--lg { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .type-card__sans { font-size: 0.9375rem; line-height: 1.68; color: var(--muted); }
+  .type-card__meta {
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .voice-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .voice-card { border-top: 1px solid rgb(232 178 104 / 0.3); padding-top: 1.35rem; }
+  .voice-card__num { font-size: 0.9375rem; color: var(--color-gold-bright); }
+  .voice-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: #f7f4ee;
+    margin: 0.7rem 0 0.55rem;
+  }
+  .voice-card p { font-size: 0.875rem; line-height: 1.65; color: rgb(244 241 234 / 0.68); }
+
+  .rules { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+  .rules__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.35fr) minmax(0, 1.65fr);
+    gap: 1.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+  .rules__row:first-child { border-top: 0; }
+  .rules__k { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-ink); }
+  .rules__v { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .rules__row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  }
+</style>

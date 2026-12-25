@@ -1,0 +1,89 @@
+---
+title: 'From Repetitive Task to Custom Tool: A Tampermonkey Workflow for Lead and Tracking Tasks'
+seoTitle: 'A Tampermonkey Workflow for Lead Tasks'
+description: 'How repetitive browser work — tracking shipments, copying leads, chasing enquiries — became small custom tools, and what makes those builds reliable.'
+publishDate: 2026-08-24
+category: 'Automation'
+tags: ['Tampermonkey', 'JavaScript', 'Browser Automation', 'Lead Management']
+readingTime: '7 min read'
+featured: false
+image: 'insights-network'
+imageAlt: 'Abstract blue network of light trails representing digital growth'
+---
+
+Most of the repetitive work in a small business is not a "system problem". It is a person, opening a website, typing one number, waiting, reading the result, then typing the next number. Twenty of those, twice a day, every day.
+
+Browser userscripts are a practical answer. They add a small layer of custom functionality to a website from the browser itself, without needing the platform's permission or an API. This is how I build them, with a couple of real examples.
+
+## The pattern of a useful userscript
+
+Every useful tool I have built follows the same three-part shape:
+
+1. **Notice a repetitive operation** — the same sequence of clicks, typing and reading, done many times.
+2. **Add an interface for the batch** — a small panel or button on the page that accepts multiple inputs at once.
+3. **Return an organised result** — all outputs in a structured form rather than one by one.
+
+The third step is what people miss. Automating the clicking is only half the job; the value comes from the output being *organised* — a table, a formatted list, a copyable block — not just faster.
+
+## Example: bulk shipment tracking
+
+A logistics tracking page expects one LR number at a time. Enter, wait, read status, repeat. That is exactly the pattern above.
+
+The userscript approach:
+
+- Read the page's tracking endpoint or form structure from the browser's network tab.
+- Add a panel with a textarea for multiple numbers.
+- Loop through the numbers, request each status in order, and store the results.
+- Render one table: LR number, current status, last update.
+- Add a button to copy the entire result.
+
+The result is a single pass that collects many statuses at once and displays them together. In the tested workflow behind my own version, twenty-plus records were collected in roughly five seconds.
+
+Notice what the script is *not* doing: it is not inventing data, not accessing anything beyond the same endpoint the page itself uses, and not hammering the server — it waits for each response before issuing the next. Polite automation is what keeps a tool working.
+
+## Example: keeping a working view clean
+
+Another pattern is filtering rather than batching. A lead dashboard shows all leads — but the person working it cares about the ones that just arrived.
+
+A small toggle injected into the page can hide records older than a set threshold, leaving only the current batch visible. The tool does not change any data; it changes what the user sees. That is a small, safe, highly effective intervention because it removes the moment of hesitation that causes a lead to be missed.
+
+The same pattern works for different thresholds, different platforms and different definitions of "current" — the structure is reusable.
+
+## What makes a userscript reliable
+
+A handful of practices separate a script that works for months from one that breaks in a week:
+
+- **Target by structure and content, not fragile class names.** Styling classes change constantly. Attribute-based or text-based selection survives redesigns better.
+- **Fail loudly on the page, not silently.** Show a message when the expected element is missing. Silent failure means a tool that appears to work and produces nothing.
+- **Never auto-submit anything destructive.** Read, extract, organise. Actions that send money, messages or irreversible writes should stay human.
+- **Respect rate limits.** Sequential requests with a small pause. Batch requests to the platform's endpoints are fragile and rude.
+- **Keep the interface small.** One panel, one button, one result area. A userscript is a tool, not a product.
+- **Document the assumptions.** Which page, which version, what it depends on — so future you can fix it in two minutes rather than twenty.
+
+## The bigger idea: automation as a habit
+
+The tools themselves are less interesting than the habit behind them. Once you start noticing repetitive operations, they become visible everywhere:
+
+| Repetitive task | Typical automation route |
+| --- | --- |
+| Copying enquiries from a dashboard | Browser script exporting to spreadsheet-ready rows |
+| Tracking many records one at a time | Batch userscript |
+| Building prospect lists manually | Category search + structured extraction |
+| Reporting from spreadsheets | Google Apps Script reports |
+| Repeated video trimming | Python processing scripts |
+
+None of these requires a software team. Each requires someone who understands the work and can write or assemble a small script.
+
+That combination — understanding the operational process, then building the smallest tool that fixes it — is where the real productivity gain sits. It is also the part that translates directly into marketing: once leads are captured cleanly, campaign reporting becomes possible; once reporting is possible, optimisation becomes real.
+
+## When not to build a tool
+
+Three situations where a custom userscript is the wrong answer:
+
+- **When an official integration exists.** If a platform provides an API or native integration, use it. Custom scripts break when pages change; an API is a contract.
+- **When the task happens once.** Building takes longer than doing.
+- **When the data is sensitive and the platform forbids it.** Automation should work with the same data the user can already access, in the same spirit. Anything that crosses that line is not automation — it is a compliance problem.
+
+The measure of a good automation is modest: it removes a repetitive task, it stays out of the way, and the person using it trusts it. That is what I aim for in each build.
+
+For the wider picture of the automation work I do, see the [skills page](/skills/), and the [portfolio](/portfolio/) shows the lead and CRM systems built in a live business.

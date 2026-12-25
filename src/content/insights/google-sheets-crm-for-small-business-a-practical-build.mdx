@@ -1,0 +1,115 @@
+---
+title: 'Building a Google Sheets CRM for a Small Business: A Practical Walkthrough'
+seoTitle: 'A Google Sheets CRM for a Small Business'
+description: 'How a custom Google Sheets CRM was designed for an industrial fabrication business — the sheet structure, the Apps Script automation and the mistakes to avoid.'
+publishDate: 2026-09-22
+category: 'Automation'
+tags: ['Google Sheets', 'Google Apps Script', 'CRM', 'Business Automation']
+readingTime: '8 min read'
+featured: false
+image: 'automation-code'
+imageAlt: 'Code editor on a screen representing workflow automation scripts'
+---
+
+Not every business needs a paid CRM. A small industrial business with a few hundred enquiries a month needs something else: a system that matches how the work actually flows, that anyone in the office can use, and that costs nothing to run.
+
+A custom Google Sheets system built with Apps Script can cover that role well. This is how the one I maintain was designed, and the design decisions that made it survive daily use.
+
+## Start with the flow, not the spreadsheet
+
+The first mistake in building any CRM is opening a blank spreadsheet. Columns are an output. The input is the operational flow.
+
+For a fabrication business the flow is:
+
+1. Enquiry arrives (phone, WhatsApp, IndiaMART, marketplace, walk-in).
+2. Requirement is clarified — size, material, quantity, drawing.
+3. Quotation is prepared and discussed.
+4. Order is confirmed.
+5. Production is scheduled and tracked.
+6. Dispatch is arranged and documents prepared.
+7. Stock and material are adjusted.
+
+Each step has a different question attached. Enquiries need a follow-up date. Orders need a production status. Dispatch needs a transporter and an LR number. Stock needs opening and closing quantities. When the design started from these questions, the sheet structure wrote itself.
+
+## Structure: separate layers, linked by ID
+
+The system uses a small number of sheets, each doing one job:
+
+| Sheet | Purpose | Key columns |
+| --- | --- | --- |
+| Leads | Every enquiry, in one row, forever | Lead ID, date, source, requirement, status, next follow-up |
+| Orders | Confirmed work only | Order ID, lead ID, product, quantity, value, status |
+| Production | Work in progress | Order ID, stage, start, expected completion, notes |
+| Dispatch | Shipment records | Order ID, dispatch date, transporter, LR number, weight |
+| Stock | Material and finished goods | Item, opening, inward, outward, balance |
+| Dashboard | Read-only answers | Counts, statuses, totals |
+
+The important decision is the **ID link**. Every lead becomes a Lead ID. Every confirmed lead becomes an Order ID that references the Lead ID. Production, dispatch and stock rows reference the Order ID. This means any record can be traced forward and backward through the business — which is exactly what "where is this order?" actually asks.
+
+The second important decision: **statuses are a fixed list**, enforced through data validation. Free-text statuses ("pending", "waiting", "in process", "half done") make reporting impossible. A fixed list makes dashboards possible and reporting honest.
+
+## Automation: where Apps Script earns its place
+
+The automation should remove typing, not add features. The workflows worth automating in a system like this:
+
+- **Duplicate detection** — comparing a new entry against existing rows before it becomes a duplicate record, rather than cleaning up duplicates later.
+- **Status stamping** — recording who changed a status and when, without the user filling in extra columns.
+- **Follow-up reminders** — highlighting leads whose next follow-up date has passed.
+- **Report generation** — building daily and weekly summaries from the lead, order and dispatch sheets into the dashboard.
+- **Number sequences** — generating the next Lead ID and Order ID automatically so nobody invents one.
+- **Menu actions** — a custom menu item for common tasks (create quotation row, mark dispatched, export list) so the user does not need to touch rows directly.
+
+A simple example of the pattern, kept to the point:
+
+```javascript
+function assignNextId(sheetName, column, prefix) {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(sheetName);
+  const lastRow = sheet.getLastRow();
+  const existing = lastRow > 1
+    ? sheet.getRange(2, column, lastRow - 1, 1).getValues().flat().filter(String)
+    : [];
+  const numbers = existing
+    .map((v) => parseInt(String(v).replace(prefix, ''), 10))
+    .filter((n) => !Number.isNaN(n));
+  const next = (numbers.length ? Math.max(...numbers) : 0) + 1;
+  return prefix + String(next).padStart(4, '0');
+}
+```
+
+The pattern is deliberately boring: read the column, find the highest number, add one, pad it. It is the kind of code that keeps working when somebody changes a layout, because it depends only on the column and prefix.
+
+## What not to automate
+
+Two places where automation makes a system fragile:
+
+**1. Cross-sheet lookups that rewrite history.** If a production status automatically overwrites the order status, an error in one sheet corrupts the other. I keep derived values in the dashboard (which is read-only and recalculated) and keep recording sheets append-only.
+
+**2. Anything that deletes rows automatically.** Automation can flag duplicates. A human should decide. Deletion is irreversible, and a false positive in a CRM is expensive.
+
+The rule I use: **automation may write new values into a dashboard or a note column, but should never erase a record.** Everything else follows from that.
+
+## The dashboard is the reason the system gets used
+
+Nobody in a busy workshop opens a spreadsheet to admire their data. They open it because they have a question: how many enquiries came in this week, what is the status of order 1042, what is out of stock.
+
+The dashboard sheet answers those directly — with formulas and counts, not charts nobody reads:
+
+- Enquiries by period and source.
+- Open leads needing a follow-up today.
+- Orders currently in production, by stage.
+- Dispatches this week.
+- Items below a stock threshold.
+
+Because it is read-only, no one can damage it while searching. Because it is formula-driven, it is always current. Because it answers the exact questions the staff ask, they use it.
+
+## What this kind of system is good at — and where it stops
+
+A Sheets CRM is excellent for small operational volumes, single-location businesses, systems that need to be built in days rather than months, and teams already familiar with spreadsheets. It stops being right when there are many concurrent users, complex permissions, multi-branch access requirements, or a need for an audit trail at audit standard.
+
+Being clear about the ceiling is part of designing well. For a business that reaches that ceiling, the right move is a proper database-backed system — not a more elaborate spreadsheet.
+
+## The result
+
+The fabrication CRM now holds leads, orders, production, dispatch and stock in one linked structure with automated IDs, duplicate detection and a dashboard. The workflow that used to live in memory, phone notes and scattered files is now readable in one place — and that is what made it useful, not the automation.
+
+If you would like a system like this designed around your own workflow, see the [skills page](/skills/) for the automation work I do, or [get in touch](/contact/) with a description of your process.

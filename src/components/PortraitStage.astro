@@ -1,0 +1,50 @@
+---
+/**
+ * PortraitStage — the signature circular portrait composition.
+ * The supplied profile photograph is placed inside a gold ring with
+ * animated orbit rings, an arc sweep and soft lighting behind it.
+ */
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  size?: 'hero' | 'compact';
+  class?: string;
+  priority?: boolean;
+}
+const { size = 'hero', class: className = '', priority = false } = Astro.props;
+const loading = priority ? 'eager' : 'lazy';
+const img = resolveImage('portrait');
+const dims = size === 'hero' ? 'clamp(220px, 58vw, 400px)' : 'clamp(160px, 34vw, 260px)';
+---
+
+<div class:list={['portrait-stage', className]} style={`width:${dims};`}>
+  <div class="portrait-glow" aria-hidden="true"></div>
+  <div class="portrait-ring portrait-ring--dashed" aria-hidden="true"></div>
+  <div class="portrait-ring portrait-ring--outer" aria-hidden="true"></div>
+  <div class="portrait-ring" aria-hidden="true"></div>
+  <div class="portrait-arc" aria-hidden="true"></div>
+
+  <figure class="portrait-frame" style="width:100%;aspect-ratio:1/1;">
+    <img
+      src={img.large}
+      srcset={`${img.small} 440w, ${img.large} 640w`}
+      sizes={size === 'hero' ? '(max-width: 768px) 58vw, 400px' : '(max-width: 768px) 34vw, 260px'}
+      alt={img.alt}
+      width="640"
+      height="640"
+      loading={loading}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  </figure>
+</div>
+
+<style>
+  .portrait-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    flex: none;
+  }
+</style>

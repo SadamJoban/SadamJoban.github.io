@@ -1,0 +1,188 @@
+{
+  "timeline": [
+    {
+      "id": "super-fabrication",
+      "period": "November 2025 — Present",
+      "start": "2025-11",
+      "end": null,
+      "type": "current",
+      "role": "Digital Marketing, AI Content, CRM & Online Business Operations",
+      "company": "Super Fabrication",
+      "location": "Gondal, Gujarat, India",
+      "summary": "Managing the digital side of an industrial fabrication business: paid campaigns, content, customer communication, lead flow and the CRM that keeps production, orders, dispatch and stock visible in one place.",
+      "responsibilities": [
+        "Designed and maintained a custom Google Sheets CRM system for daily business operations.",
+        "Handled daily data entry, status updates and workflow management across production, orders, dispatch and stock.",
+        "Created and published content for Instagram, Facebook and YouTube.",
+        "Shot and edited company videos for marketing and branding use.",
+        "Generated AI-based images and campaign creatives for social media promotions.",
+        "Supported Meta Ads and Google Ads campaign execution, creative preparation and performance review.",
+        "Managed customer interactions including comments, messages and product queries.",
+        "Communicated with international clients using AI-assisted professional messaging.",
+        "Organised and tracked leads, order confirmations, dispatch records and inventory movement."
+      ],
+      "outcomes": [
+        {
+          "label": "Structured CRM",
+          "text": "Replaced scattered records with a structured, multi-layer Google Sheets CRM covering production, orders, dispatch and stock."
+        },
+        {
+          "label": "Consistent publishing",
+          "text": "Established a repeatable content routine across Instagram, Facebook and YouTube."
+        },
+        {
+          "label": "Faster response",
+          "text": "Improved the response system for customer handling and engagement across chat and social channels."
+        },
+        {
+          "label": "Wider visibility",
+          "text": "Supported lead generation and business visibility through directory listings, profile optimisation and digital campaigns."
+        }
+      ],
+      "skills": [
+        "Meta Ads",
+        "Google Sheets CRM",
+        "AI Content",
+        "Video Editing",
+        "Lead Management",
+        "Customer Communication",
+        "Directory & Local SEO"
+      ]
+    },
+    {
+      "id": "freelance-digital",
+      "period": "Ongoing — independent project work",
+      "start": null,
+      "end": null,
+      "type": "ongoing",
+      "role": "Freelance Digital Marketing, Creative & Automation Work",
+      "company": "Independent Practice",
+      "location": "Remote — India and international clients",
+      "summary": "Independent project work across Meta advertising campaigns, social media account management, AI-generated creative production, business profile setup and custom automation builds.",
+      "responsibilities": [
+        "Set up and managed paid Meta campaigns for lead generation and WhatsApp enquiries.",
+        "Created and managed social media accounts and publishing workflows for small businesses.",
+        "Built business profiles and listings across marketplaces, directories and business platforms.",
+        "Produced AI-generated product visuals, ad creatives and promotional video edits.",
+        "Developed Google Sheets based CRM dashboards and Apps Script automation for local businesses.",
+        "Built browser automation userscripts for tracking, lead collection and data extraction workflows.",
+        "Created and sold digital assets through freelance and digital product marketplaces."
+      ],
+      "outcomes": [
+        {
+          "label": "Client campaigns",
+          "text": "Planned, built and reviewed paid campaigns for lead generation and product promotion across local business categories."
+        },
+        {
+          "label": "Automation builds",
+          "text": "Delivered custom userscripts and Apps Script workflows that reduced repetitive manual data work."
+        },
+        {
+          "label": "Creative output",
+          "text": "Produced AI-assisted visual and video content for social campaigns and product listings."
+        }
+      ],
+      "skills": [
+        "Meta Ads",
+        "Social Media Management",
+        "AI Creative",
+        "Google Apps Script",
+        "Browser Automation",
+        "Business Listings"
+      ]
+    },
+    {
+      "id": "self-learning",
+      "period": "Since 2019 — continuous",
+      "start": null,
+      "end": null,
+      "type": "foundation",
+      "role": "Self-Directed Learning: AI Tools, Automation & Web Technologies",
+      "company": "Independent Study",
+      "location": "Gondal, Gujarat",
+      "summary": "A continuous, self-driven learning track covering AI tools, prompt engineering, Python and JavaScript automation, web development fundamentals, Linux and technical research.",
+      "responsibilities": [
+        "Explored generative AI tools and prompt engineering workflows since 2019.",
+        "Learned Python scripting for media processing, file automation and spreadsheet workflows.",
+        "Learned HTML, CSS and JavaScript through AI-assisted development and practical builds.",
+        "Practised browser automation with developer tools, console scripts and Tampermonkey.",
+        "Studied Google Apps Script for spreadsheet automation and reporting.",
+        "Researched Linux fundamentals, command-line workflows and cybersecurity concepts.",
+        "Tested websites and applications from an exploratory quality-assurance perspective."
+      ],
+      "outcomes": [
+        {
+          "label": "Prompt engineering",
+          "text": "Developed reusable master prompts for text, image, video, document and web development tasks."
+        },
+        {
+          "label": "Technical foundation",
+          "text": "Built a working understanding of AI-assisted development, automation and deployment workflows."
+        }
+      ],
+      "skills": [
+        "Prompt Engineering",
+        "Python",
+        "JavaScript",
+        "Google Apps Script",
+        "Linux",
+        "AI Research"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "nios-12",
+      "qualification": "Senior Secondary (12th Standard)",
+      "board": "National Institute of Open Schooling (NIOS)",
+      "year": "October 2025 examination · Certificate dated 08 January 2026",
+      "result": "PASS — 373 / 600 (all six subjects). Best-five marks 329 / 500.",
+      "subjects": [
+        "English",
+        "Data Entry Operations",
+        "Mathematics",
+        "Physics",
+        "Chemistry",
+        "Gujarati"
+      ],
+      "notes": "Official marksheet prints total 373 and result PASS. All-subject calculated percentage is 62.17%; best-five calculated percentage is 65.80%. Both figures are retained separately because the official aggregate is presented as total marks and result."
+    },
+    {
+      "id": "ssc",
+      "qualification": "Secondary School Certificate (10th Standard)",
+      "board": "Gujarat Secondary and Higher Secondary Education Board",
+      "school": "Avantika Madhyamik Shala, Gondal, Gujarat",
+      "year": "March 2023",
+      "result": "87.50% — 525 / 600 marks · Official percentile rank 98.01 PR · Grade A2",
+      "subjects": [
+        "Gujarati First Language",
+        "Social Science",
+        "Science",
+        "English Second Language",
+        "Sanskrit Second Language",
+        "Basic Mathematics"
+      ],
+      "notes": "Percentile rank (98.01 PR) is a percentile, not a percentage."
+    },
+    {
+      "id": "ccc",
+      "qualification": "CCC — Certificate Course on Computer Concept",
+      "board": "Jadeshwar Institute Information Technology Pvt. Ltd. · Training centre: R.J. Education, Gondal",
+      "year": "Certified 16 April 2022",
+      "result": "78 / 100 — Grade A+",
+      "subjects": [
+        "Computer Fundamentals",
+        "DOS",
+        "Windows",
+        "Notepad",
+        "WordPad",
+        "Paint",
+        "Word Processing",
+        "Spreadsheets",
+        "Presentations",
+        "Internet",
+        "English Typing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Work"
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing & Campaigns"
+    },
+    {
+      "id": "automation",
+      "label": "Automation & CRM"
+    },
+    {
+      "id": "ai",
+      "label": "AI & Creative"
+    },
+    {
+      "id": "web",
+      "label": "Web & Development"
+    }
+  ],
+  "projects": [
+    {
+      "id": "vrl-tracking",
+      "title": "VRL Logistics Tracking Automation",
+      "category": "automation",
+      "categoryLabel": "Automation",
+      "year": "Practitioner project",
+      "role": "Automation developer",
+      "status": "Built and tested in a real workflow",
+      "image": "automation-code",
+      "summary": "A Tampermonkey userscript that adds a bulk-tracking interface to the VRL Logistics website, replacing one-by-one LR number checks with a single organised pass.",
+      "objective": "Daily shipment tracking required entering each LR number individually and reading statuses one at a time — slow, repetitive and easy to get wrong.",
+      "approach": [
+        "Studied the tracking page structure and the requests behind a single lookup.",
+        "Wrote a userscript that injects a custom panel with a multi-record input area.",
+        "Batch-processed lookups and rendered statuses in a single organised table.",
+        "Added result formatting so statuses could be scanned quickly rather than read one by one."
+      ],
+      "outcome": "In the tested workflow, statuses for 20+ records were collected in approximately five seconds and displayed together, materially reducing repeated manual tracking work.",
+      "tags": [
+        "Tampermonkey",
+        "JavaScript",
+        "Logistics",
+        "Browser Automation"
+      ],
+      "highlights": [
+        "Injects a native-feeling interface",
+        "Batch lookup for 20+ records",
+        "Tested on live tracking pages"
+      ],
+      "featured": true,
+      "metric": {
+        "value": "20+",
+        "label": "records processed in one pass"
+      }
+    },
+    {
+      "id": "custom-crm",
+      "title": "Custom Google Sheets CRM for a Fabrication Business",
+      "category": "automation",
+      "categoryLabel": "CRM & Business Systems",
+      "year": "In daily use",
+      "role": "Systems designer and caretaker",
+      "status": "Running in daily operations",
+      "image": "performance-analytics",
+      "summary": "A multi-layer Google Sheets CRM built for an industrial fabrication business, covering production, orders, dispatch and stock in one connected system.",
+      "objective": "The business ran on scattered files and memory. There was no single view of what was in production, what had been ordered, what had shipped and what was left in stock.",
+      "approach": [
+        "Mapped the real operational flow: enquiry → order → production → dispatch → stock movement.",
+        "Designed structured sheets with linked records instead of free-form rows.",
+        "Added Apps Script automation for data entry support, duplicate detection and reporting.",
+        "Built summary dashboards so a status question could be answered in seconds."
+      ],
+      "outcome": "A single structured system replaced fragmented records, improving workflow efficiency and making order, production, dispatch and stock status visible without asking around.",
+      "tags": [
+        "Google Sheets",
+        "Google Apps Script",
+        "CRM",
+        "Data Management"
+      ],
+      "highlights": [
+        "Production, order, dispatch and stock layers",
+        "Automated duplicate handling",
+        "Dashboard summaries"
+      ],
+      "featured": true,
+      "metric": {
+        "value": "4",
+        "label": "core operational layers unified"
+      }
+    },
+    {
+      "id": "indiamart-leads",
+      "title": "IndiaMART Lead Capture & Automation Workflow",
+      "category": "automation",
+      "categoryLabel": "Lead Systems",
+      "year": "Practitioner project",
+      "role": "Automation developer",
+      "status": "Built and used for lead handling",
+      "image": "digital-marketing",
+      "summary": "A browser-based workflow that pulls accessible IndiaMART lead information into structured, spreadsheet-ready data, plus a userscript that filters old leads out of the working view.",
+      "objective": "Leads arrived through a seller dashboard that was awkward to work from. Recent enquiries were buried alongside older ones, and collecting lead details meant manual copying.",
+      "approach": [
+        "Used developer tools and console scripts to read accessible lead information.",
+        "Exported collected records into Excel-compatible files for follow-up.",
+        "Built a Tampermonkey userscript with a custom toggle that hides leads older than five minutes.",
+        "Connected the output to a Google Sheets based follow-up structure."
+      ],
+      "outcome": "Lead data moved from screen-by-screen copying into organised files, and the working view was narrowed to recent enquiries so response time stayed short.",
+      "tags": [
+        "JavaScript",
+        "Tampermonkey",
+        "IndiaMART",
+        "Lead Management"
+      ],
+      "highlights": [
+        "Spreadsheet-ready exports",
+        "Custom toggle for recent leads",
+        "Works with existing dashboard"
+      ],
+      "featured": true,
+      "metric": {
+        "value": "5 min",
+        "label": "recent-lead working view"
+      }
+    },
+    {
+      "id": "whatsapp-extractor",
+      "title": "WhatsApp Web Lead Extractor",
+      "category": "automation",
+      "categoryLabel": "Lead Systems",
+      "year": "Practitioner project",
+      "role": "Automation developer",
+      "status": "Built for high-volume enquiry accounts",
+      "image": "social-ads",
+      "summary": "A custom WhatsApp Web extractor that organises accessible message and contact information day-wise and date-wise for bulk lead follow-up.",
+      "objective": "Business WhatsApp accounts receive a high volume of enquiries. Copying contact numbers one at a time was slow and led to missed follow-ups.",
+      "approach": [
+        "Identified the accessible message and contact information available in WhatsApp Web.",
+        "Built the extractor to organise data day-wise and date-wise.",
+        "Added bulk collection and copying of contact numbers.",
+        "Prepared output for import into Google Sheets for follow-up tracking."
+      ],
+      "outcome": "Enquiry contacts could be collected in bulk and moved into a follow-up sheet instead of being copied manually one by one.",
+      "tags": [
+        "Tampermonkey",
+        "WhatsApp Web",
+        "Data Extraction",
+        "Google Sheets"
+      ],
+      "highlights": [
+        "Day-wise and date-wise grouping",
+        "Bulk number collection",
+        "Sheet-ready output"
+      ],
+      "featured": false
+    },
+    {
+      "id": "google-maps-extractor",
+      "title": "Google Maps Business Data Extractor",
+      "category": "automation",
+      "categoryLabel": "Lead Research",
+      "year": "Practitioner project",
+      "role": "Automation developer",
+      "status": "Built for prospect research",
+      "image": "insights-network",
+      "summary": "A custom tool that searches a business category on Google Maps, gathers available contact details and organises results for prospect lists.",
+      "objective": "Building prospect lists for local outreach meant opening listings one by one and copying contact details by hand.",
+      "approach": [
+        "Defined category-based search terms for the target business type.",
+        "Collected available business phone numbers and details from accessible listing data.",
+        "Grouped and formatted results so multiple records could be copied together.",
+        "Prepared structured output for CRM-style lists."
+      ],
+      "outcome": "Business research and prospect list creation became a repeatable process rather than a manual copying task.",
+      "tags": [
+        "JavaScript",
+        "Google Maps",
+        "Lead Research",
+        "Data Organisation"
+      ],
+      "highlights": [
+        "Category-based search",
+        "Bulk contact collection",
+        "Prospect list output"
+      ],
+      "featured": false
+    },
+    {
+      "id": "meta-lead-campaigns",
+      "title": "Meta Lead Generation Campaign Support",
+      "category": "marketing",
+      "categoryLabel": "Meta Ads",
+      "year": "Current role",
+      "role": "Campaign management and creative",
+      "status": "Ongoing campaign support",
+      "image": "social-ads",
+      "summary": "Facebook and Instagram lead campaigns for a fabrication business, with AI-assisted creatives, WhatsApp enquiry routing and structured follow-up.",
+      "objective": "A local industrial business needed a dependable flow of qualified product enquiries instead of relying on word of mouth and directory listings alone.",
+      "approach": [
+        "Clarified the campaign objective around enquiries, not reach.",
+        "Built audiences around location, product interest and business demographics.",
+        "Produced ad creatives using AI-generated visuals and edited company video.",
+        "Routed responses into WhatsApp and a structured lead sheet for follow-up.",
+        "Reviewed creative and audience performance and adjusted where evidence suggested it."
+      ],
+      "outcome": "Paid campaigns, organic content and directory presence were brought into one enquiry workflow with a measurable follow-up structure.",
+      "tags": [
+        "Meta Ads",
+        "Lead Generation",
+        "WhatsApp Business",
+        "Creative Strategy"
+      ],
+      "highlights": [
+        "Objective-led campaign structure",
+        "AI-assisted creative production",
+        "Enquiry routing to WhatsApp"
+      ],
+      "featured": true
+    },
+    {
+      "id": "social-growth-system",
+      "title": "Multi-Platform Social Content System",
+      "category": "marketing",
+      "categoryLabel": "Digital Marketing",
+      "year": "Current role",
+      "role": "Content and account management",
+      "status": "Running as a weekly routine",
+      "image": "digital-marketing",
+      "summary": "A repeatable content production and publishing system across Instagram, Facebook and YouTube, combining shot footage, edited video and AI-generated creative.",
+      "objective": "The business needed consistent, professional-looking content without a full production team or agency.",
+      "approach": [
+        "Shot product and workshop video and edited it into short-form and long-form content.",
+        "Generated AI-based images and promotional creatives for campaign support.",
+        "Standardised captions, hashtags and publishing cadence per platform.",
+        "Handled comments and messages as part of the publishing routine.",
+        "Optimised business listings and Google Business Profile alongside content."
+      ],
+      "outcome": "A steady publishing rhythm replaced irregular posting, giving the business a consistent and more credible online presence.",
+      "tags": [
+        "Social Media",
+        "Video Editing",
+        "AI Creative",
+        "Content Strategy"
+      ],
+      "highlights": [
+        "Publishing cadence established",
+        "Original video production",
+        "Cross-platform consistency"
+      ],
+      "featured": false
+    },
+    {
+      "id": "ai-creative-pipeline",
+      "title": "AI Creative Production Pipeline",
+      "category": "ai",
+      "categoryLabel": "AI & Creative",
+      "year": "Ongoing practice",
+      "role": "Prompt engineer and producer",
+      "status": "Used in live marketing work",
+      "image": "ai-network",
+      "summary": "A structured AI production workflow that turns a brief into usable ad creatives, product visuals, captions and edited video using master prompts and careful quality control.",
+      "objective": "Producing campaign creative quickly, without stock-photo compromise, while keeping results usable and on-brand.",
+      "approach": [
+        "Built reusable master prompts for image, video, copy and document tasks.",
+        "Generated product and campaign visuals with controlled composition and lighting.",
+        "Edited and cleaned generated assets: background removal, object replacement, restoration.",
+        "Kept industrial product images realistic — preserving structure, dimensions and material texture.",
+        "Combined AI output with manual video editing for finished content."
+      ],
+      "outcome": "Creative production became a documented, repeatable process instead of one-off experimentation, with output that could go straight into campaigns.",
+      "tags": [
+        "Prompt Engineering",
+        "AI Image",
+        "AI Video",
+        "Product Visuals"
+      ],
+      "highlights": [
+        "Reusable master prompts",
+        "Realistic industrial product visuals",
+        "Batch creative production"
+      ],
+      "featured": true,
+      "metric": {
+        "value": "5",
+        "label": "prompt categories standardised"
+      }
+    },
+    {
+      "id": "product-image-enhancement",
+      "title": "Industrial Product Image Enhancement",
+      "category": "ai",
+      "categoryLabel": "AI Image Editing",
+      "year": "Ongoing practice",
+      "role": "Image editor",
+      "status": "Applied to real product photos",
+      "image": "growth-chart",
+      "summary": "AI-assisted cleaning and enhancement of industrial product photography — metal moulds, components and machinery — improving presentation without altering what the product actually is.",
+      "objective": "Product photos had rust, dirt, and dull lighting that undersold the product, but any edit had to preserve the real structure and finish a buyer relies on.",
+      "approach": [
+        "Removed backgrounds and distracting objects while keeping edges clean.",
+        "Reduced visible rust and surface dirt while preserving original appearance.",
+        "Corrected lighting and clarity for catalogue and listing use.",
+        "Rejected edits that introduced artificial textures or unrealistic surfaces."
+      ],
+      "outcome": "Cleaner, more professional product visuals suitable for catalogues and marketplace listings, with mechanical accuracy intact.",
+      "tags": [
+        "AI Image Editing",
+        "Product Photography",
+        "Restoration",
+        "E-commerce"
+      ],
+      "highlights": [
+        "Structure-preserving enhancement",
+        "Catalogue-ready output",
+        "No artificial textures"
+      ],
+      "featured": false
+    },
+    {
+      "id": "student-attendance-app",
+      "title": "Student Attendance Management Web App",
+      "category": "web",
+      "categoryLabel": "Web Development",
+      "year": "Experimental project",
+      "role": "Developer (AI-assisted)",
+      "status": "Local development and testing",
+      "image": "automation-code",
+      "summary": "An experimental web application for managing student information and attendance records, built with Firebase and Google authentication.",
+      "objective": "Explore whether a simple, structured attendance system could replace paper registers for a small institution.",
+      "approach": [
+        "Planned the data model for students, classes and attendance records.",
+        "Built a structured web interface for entry and review.",
+        "Integrated Firebase for storage and Google authentication for access control.",
+        "Tested locally and refined the interface through iterative development."
+      ],
+      "outcome": "A working proof-of-concept covering student management and attendance tracking; further development would depend on an institution's specific requirements.",
+      "tags": [
+        "Firebase",
+        "Google Auth",
+        "Web App",
+        "AI-Assisted Development"
+      ],
+      "highlights": [
+        "Role-based access via Google login",
+        "Structured attendance records",
+        "AI-assisted build process"
+      ],
+      "featured": false
+    },
+    {
+      "id": "portfolio-sample",
+      "title": "Personal Brand Website & Resume Sites",
+      "category": "web",
+      "categoryLabel": "Web Development",
+      "year": "Ongoing",
+      "role": "Designer and builder",
+      "status": "Demo and personal builds",
+      "image": "python-automation",
+      "summary": "Demo websites, portfolio sites and landing pages built with an AI-assisted development workflow, including this website.",
+      "objective": "Give professionals and small businesses a credible web presence without the cost and delay of a traditional agency build.",
+      "approach": [
+        "Defined page structure around what visitors and search engines need to know.",
+        "Implemented responsive layouts from mobile upward.",
+        "Used AI-assisted coding for build, debugging and iterative refinement.",
+        "Applied structured content, metadata and performance basics."
+      ],
+      "outcome": "A repeatable process for shipping clean, fast portfolio and landing-page builds.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "AI-Assisted Development"
+      ],
+      "highlights": [
+        "Mobile-first layouts",
+        "Structured content",
+        "Fast static delivery"
+      ],
+      "featured": false
+    }
+  ]
+}

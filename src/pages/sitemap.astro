@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url, formatDate } from '../lib/url';
+import { personSchema, breadcrumbSchema, websiteSchema, profilePageSchema } from '../lib/schema';
+import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Sitemap', path: '/sitemap/' },
+];
+const schema = [
+  personSchema(base),
+  websiteSchema(base),
+  profilePageSchema('/sitemap/', base),
+  breadcrumbSchema(crumbs, base),
+];
+
+const articles = (await getCollection('insights', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+
+const groups = [
+  {
+    title: 'Main pages',
+    links: [
+      { label: 'Home', href: '/', note: 'Overview of services, work and background' },
+      { label: 'About', href: '/about/', note: 'Professional identity, journey, philosophy and vision' },
+      { label: 'Portfolio', href: '/portfolio/', note: 'Featured projects and full case studies' },
+      { label: 'Experience', href: '/experience/', note: 'Career timeline, education and responsibilities' },
+      { label: 'Skills & Expertise', href: '/skills/', note: 'Complete capability map and tool stack' },
+      { label: 'Digital Presence', href: '/digital-presence/', note: 'Directory of every verified profile' },
+      { label: 'Insights & Articles', href: '/insights/', note: 'Practical writing on marketing, AI and automation' },
+      { label: 'Contact', href: '/contact/', note: 'Email, WhatsApp and scheduling' },
+    ],
+  },
+  {
+    title: 'Expertise',
+    links: [
+      { label: 'Meta Ads', href: '/meta-ads/', note: 'Facebook, Instagram and WhatsApp campaign work' },
+      { label: 'Performance Marketing', href: '/performance-marketing/', note: 'Growth planning, funnels and measurement' },
+      { label: 'Digital Marketing', href: '/digital-marketing/', note: 'Strategy, social media and lead generation' },
+      { label: 'AI Specialist', href: '/ai-specialist/', note: 'Prompt engineering and applied AI workflows' },
+    ],
+  },
+  {
+    title: 'Information',
+    links: [
+      { label: 'Professional FAQ', href: '/faq/', note: 'Common questions answered directly' },
+      { label: 'Brand & Identity', href: '/brand/', note: 'Palette, typography, mark and voice' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/privacy-policy/', note: 'What data is collected and how it is used' },
+      { label: 'Terms & Conditions', href: '/terms/', note: 'Terms for using this website' },
+      { label: 'Disclaimer', href: '/disclaimer/', note: 'How the information should be read' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Sitemap — Every Page on This Website"
+  description="A human-readable sitemap of the Sadam Husen Joban website: main pages, expertise, articles and legal pages, plus the XML sitemap for search engines."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Sadam Joban sitemap', 'website pages']}
+>
+  <section class="section sm-page" aria-labelledby="sitemap-heading">
+    <div class="shell">
+      <header class="sm-head" data-reveal="up">
+        <p class="kicker">Sitemap</p>
+        <h1 class="display-lg" style="margin-top:1.1rem;">
+          Every page, <em class="serif-italic" style="color:var(--gold-ink);">in one place.</em>
+        </h1>
+        <p class="lede" style="margin-top:1.25rem;">
+          A readable index of everything on this site. For search engines, the XML version is available at
+          sitemap-index.xml.
+        </p>
+      </header>
+
+      <div class="sm-groups">
+        {groups.map((group, gi) => (
+          <section class="sm-group" aria-labelledby={`sm-${gi}`} data-reveal="up" style={`--reveal-delay:${gi * 60}ms;`}>
+            <h2 id={`sm-${gi}`} class="display-sm">{group.title}</h2>
+            <ul class="sm-list">
+              {group.links.map((link) => (
+                <li>
+                  <a href={url(link.href)} class="sm-link">
+                    <span class="sm-link__label">{link.label}</span>
+                    <span class="sm-link__href">{link.href}</span>
+                    <span class="sm-link__note">{link.note}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <section class="sm-group" aria-labelledby="sm-articles" data-reveal="up">
+          <h2 id="sm-articles" class="display-sm">Articles</h2>
+          <ul class="sm-list">
+            {articles.map((a) => (
+              <li>
+                <a href={url(`/insights/${a.id}/`)} class="sm-link">
+                  <span class="sm-link__label">{a.data.title}</span>
+                  <span class="sm-link__href">/insights/{a.id}/</span>
+                  <span class="sm-link__note">{a.data.category} · {formatDate(a.data.publishDate)}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div class="sm-machine" data-reveal="up">
+        <p class="kicker">For search engines</p>
+        <div class="sm-machine__links">
+          <a href={url('/sitemap-index.xml')}>XML sitemap index</a>
+          <a href={url('/robots.txt')}>robots.txt</a>
+          <a href={url('/insights/rss.xml')}>RSS feed</a>
+          <a href={url('/site.webmanifest')}>Web manifest</a>
+        </div>
+        <p class="sm-machine__note">
+          {site.fullName} · {site.tagline} · {site.location.city}, {site.location.region}, {site.location.country}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sm-page { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)); }
+  .sm-head { max-width: 44rem; }
+  .sm-groups { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .sm-group h2 { margin-bottom: 1.25rem; }
+  .sm-list { list-style: none; padding: 0; display: grid; gap: 0; }
+  .sm-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+    grid-template-areas: 'label href arrow' 'note note note';
+    gap: 0.35rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-top: 1px solid var(--rule);
+    transition: background-color 0.3s ease, padding-left 0.35s var(--ease-out-expo);
+  }
+  .sm-list li:last-child .sm-link { border-bottom: 1px solid var(--rule); }
+  .sm-link:hover { padding-left: 0.5rem; background: var(--surface); }
+  .sm-link__label {
+    grid-area: label;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.2;
+    transition: color 0.25s ease;
+  }
+  .sm-link:hover .sm-link__label { color: var(--gold-ink); }
+  .sm-link__href {
+    grid-area: href;
+    min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .sm-link { min-width: 0; }
+  .sm-list li { min-width: 0; }
+  .sm-link__note { grid-area: note; font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+  .sm-link svg { grid-area: arrow; width: 1rem; height: 1rem; color: var(--gold-ink); transition: transform 0.3s var(--ease-out-expo); }
+  .sm-link:hover svg { transform: translateX(4px); }
+
+  .sm-machine {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(1.35rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+  }
+  .sm-machine__links { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .sm-machine__links a {
+    font-size: 0.875rem;
+    color: var(--gold-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .sm-machine__links a:hover { color: var(--color-gold); }
+  .sm-machine__note { margin-top: 1.1rem; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.02em; }
+
+  @media (max-width: 620px) {
+    .sm-link { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label arrow' 'href href' 'note note'; }
+  }
+</style>

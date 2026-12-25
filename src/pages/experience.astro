@@ -1,0 +1,478 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+import experience from '../data/experience.json';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Experience', path: '/experience/' },
+];
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base)];
+---
+
+<BaseLayout
+  title="Experience & Education — Career Timeline of Sadam Husen Joban"
+  description="Experience and education of Sadam Husen Joban: digital marketing and operations at Super Fabrication, independent projects, NIOS, Gujarat SSC and CCC."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Sadam Joban experience', 'Sadam Joban education', 'digital marketing experience', 'Super Fabrication']}
+>
+  <PageHero
+    kicker="Experience"
+    title="The record,"
+    accent="in order."
+    lede="A live role inside an operating business, independent project work across marketing and automation, and a self-directed learning track behind both. Education figures are stated exactly as they appear on official documents."
+    meta={[
+      { label: 'Current role', value: 'Super Fabrication' },
+      { label: 'Since', value: 'November 2025' },
+      { label: 'Location', value: 'Gondal, Gujarat' },
+      { label: 'Education', value: 'NIOS · SSC · CCC' },
+    ]}
+    actions={[
+      { label: 'Download resume', href: 'https://drive.google.com/drive/folders/1LR4nURFIz_cCPnsT-MRkX13wkYRR5kgp?usp=sharing', style: 'outline', external: true },
+      { label: 'Get in touch', href: '/contact/' },
+    ]}
+  />
+
+  <!-- Timeline -->
+  <section class="section" aria-labelledby="timeline-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Professional timeline"
+        number="01"
+        title="Three tracks,"
+        accent="running in parallel."
+        lede="A primary role in a real business, independent client and project work, and continuous technical learning."
+      />
+
+      <div class="exp-list">
+        {experience.timeline.map((item, i) => (
+          <article class="exp-item" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <header class="exp-item__head">
+              <div>
+                <p class="exp-item__period">{item.period}</p>
+                <h3 class="exp-item__role">{item.role}</h3>
+                <p class="exp-item__org">{item.company} · {item.location}</p>
+              </div>
+              <span class:list={['exp-item__badge', { 'is-current': item.type === 'current' }]}>
+                {item.type === 'current' ? 'Current' : item.type === 'ongoing' ? 'Ongoing' : 'Foundation'}
+              </span>
+            </header>
+
+            <p class="exp-item__summary">{item.summary}</p>
+
+            <div class="exp-item__grid">
+              <div>
+                <p class="exp-label">Responsibilities</p>
+                <ul class="exp-bullets">
+                  {item.responsibilities.map((r) => <li>{r}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="exp-label">Documented outcomes</p>
+                <ul class="exp-outcomes">
+                  {item.outcomes.map((o) => (
+                    <li>
+                      <strong>{o.label}</strong>
+                      <span>{o.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="exp-item__tags">
+              {item.skills.map((s) => <span>{s}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section section--alt" aria-labelledby="education-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Education"
+        number="02"
+        title="Academic record,"
+        accent="stated precisely."
+        lede="Marks, percentages and percentile ranks are given exactly as printed on the official documents. Where a figure is a calculation rather than an official aggregate, it is labelled as such."
+      />
+
+      <div class="edu-list">
+        {experience.education.map((edu, i) => (
+          <article class="edu-item" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <div class="edu-item__head">
+              <span class="edu-item__icon"><Icon name="graduation" size={20} /></span>
+              <div>
+                <h3>{edu.qualification}</h3>
+                <p class="edu-item__board">{edu.board}</p>
+                {edu.school && <p class="edu-item__board">{edu.school}</p>}
+              </div>
+              <p class="edu-item__year">{edu.year}</p>
+            </div>
+            <p class="edu-item__result">{edu.result}</p>
+            <div class="edu-item__subjects">
+              {edu.subjects.map((s) => <span>{s}</span>)}
+            </div>
+            {edu.notes && <p class="edu-item__notes">{edu.notes}</p>}
+          </article>
+        ))}
+      </div>
+
+      <p class="edu-disclaimer">
+        Additional documents on record include the Gujarat SSC Statement of Marks and Certificate (March 2023), the CCC
+        Certificate and Marksheet, Character and Trial Certificates from Avantika Madhyamik Shala, and the NIOS Senior
+        Secondary Marks Statement-cum-Certificate (October 2025). Certificate identification numbers and enrolment
+        numbers are kept private.
+      </p>
+    </div>
+  </section>
+
+  <!-- Responsibilities at a glance -->
+  <section class="section" aria-labelledby="responsibilities-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Relevant responsibilities"
+        number="03"
+        title="What the current role"
+        accent="actually involves."
+        lede="The day-to-day scope at Super Fabrication, grouped by function."
+      />
+      <div class="resp-grid">
+        {[
+          { icon: 'target', title: 'Campaign execution', items: ['Meta Ads campaign support', 'Google Ads campaign support', 'Creative preparation', 'Performance review'] },
+          { icon: 'image', title: 'Content production', items: ['Instagram, Facebook and YouTube publishing', 'Company video shooting and editing', 'AI-generated images and creatives', 'Captions and promotional copy'] },
+          { icon: 'message', title: 'Customer communication', items: ['Comments and message handling', 'WhatsApp enquiry responses', 'International client messaging', 'Product query support'] },
+          { icon: 'workflow', title: 'Systems and data', items: ['Custom Google Sheets CRM', 'Production, order and dispatch tracking', 'Stock and inventory records', 'Lead organisation and follow-up'] },
+          { icon: 'map-pin', title: 'Online presence', items: ['Business listing management', 'Directory presence', 'Profile optimisation', 'Local visibility improvements'] },
+          { icon: 'briefcase', title: 'Operations support', items: ['Order confirmation coordination', 'Dispatch and transport coordination', 'Export documentation support', 'Marketplace order handling'] },
+        ].map((group, i) => (
+          <article class="resp-card" data-reveal="up" style={`--reveal-delay:${i * 55}ms;`}>
+            <div class="resp-card__head">
+              <span class="resp-card__icon"><Icon name={group.icon} size={20} /></span>
+              <h3>{group.title}</h3>
+            </div>
+            <ul>
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages & availability -->
+  <section class="section section--alt" aria-labelledby="languages-heading">
+    <div class="shell">
+      <div class="lang-grid">
+        <div data-reveal="up">
+          <p class="kicker">Languages</p>
+          <h2 id="languages-heading" class="display-md" style="margin-top:1rem;">
+            Communication in three <em class="serif-italic" style="color:var(--gold-ink);">languages.</em>
+          </h2>
+          <div class="lang-list">
+            {site.languages.map((lang) => (
+              <div class="lang-row">
+                <strong>{lang.name}</strong>
+                <span>{lang.level}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div data-reveal="up" style="--reveal-delay:120ms;">
+          <p class="kicker">Availability</p>
+          <h2 class="display-md" style="margin-top:1rem;">
+            How I <em class="serif-italic" style="color:var(--gold-ink);">work.</em>
+          </h2>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            {site.availability.status}. {site.availability.workingStyle}. Engagements are scoped around a clear outcome,
+            with a written plan and a reporting rhythm agreed at the start.
+          </p>
+          <ul class="avail-list">
+            {site.availability.engagementTypes.map((e) => (
+              <li><Icon name="check" size={13} /> {e}</li>
+            ))}
+          </ul>
+          <a href={url('/contact/')} class="link-arrow" style="margin-top:1.75rem;">
+            Start a conversation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Experience"
+    title="Looking for someone who understands"
+    accent="both marketing and operations?"
+    text="The unusual part of this profile is the combination: campaign work, creative production, and the business systems that make both measurable."
+    primaryLabel="Get in touch"
+    secondaryLabel="See the portfolio"
+    secondaryHref="/portfolio/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+
+  .exp-list { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; gap: 0; }
+  .exp-item {
+    padding-block: clamp(2rem, 3.6vw, 2.85rem);
+    border-top: 1px solid var(--rule);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--rule); }
+  .exp-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+  }
+  .exp-item__period {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.6rem;
+  }
+  .exp-item__role {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+    line-height: 1.08;
+    max-width: 26ch;
+    margin-bottom: 0.5rem;
+  }
+  .exp-item__org { font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.02em; }
+  .exp-item__badge {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .exp-item__badge.is-current {
+    border-color: rgb(192 138 62 / 0.5);
+    color: var(--gold-ink);
+    background: rgb(192 138 62 / 0.08);
+  }
+  .exp-item__summary {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--muted);
+    max-width: 68ch;
+    margin-bottom: 1.75rem;
+  }
+  .exp-item__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .exp-label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-bullets { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .exp-bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.58;
+    color: var(--muted);
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 4px; height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+  .exp-outcomes { display: grid; gap: 1rem; }
+  .exp-outcomes strong {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.2rem;
+  }
+  .exp-outcomes span { font-size: 0.8125rem; line-height: 1.58; color: var(--muted); }
+  .exp-item__tags {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .exp-item__tags span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  .edu-list { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .edu-item {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--page-bg);
+    padding: clamp(1.4rem, 2.6vw, 2rem);
+    min-width: 0;
+  }
+  .edu-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .edu-item__icon {
+    width: 2.75rem; height: 2.75rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+  }
+  .edu-item__head > div { flex: 1; min-width: 12rem; }
+  .edu-item h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.14;
+    margin-bottom: 0.3rem;
+  }
+  .edu-item__board { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+  .edu-item__year {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    padding-top: 0.3rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .edu-item__result {
+    margin-top: 1.1rem;
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--color-gold);
+    background: var(--surface-2);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--page-fg);
+  }
+  .edu-item__subjects {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .edu-item__subjects span {
+    font-size: 0.6875rem;
+    padding: 0.26rem 0.55rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .edu-item__notes {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .edu-disclaimer {
+    margin-top: 2rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 72ch;
+  }
+
+  .resp-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.75rem 2.5rem;
+  }
+  .resp-card { border-top: 1px solid var(--rule); padding-top: 1.35rem; }
+  .resp-card__head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+  .resp-card__icon {
+    width: 2.5rem; height: 2.5rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+  }
+  .resp-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+  .resp-card ul { display: grid; gap: 0.45rem; }
+  .resp-card li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .resp-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 4px; height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .lang-list { margin-top: 1.75rem; }
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  .lang-row:last-child { border-bottom: 1px solid var(--rule); }
+  .lang-row strong { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; }
+  .lang-row span { font-size: 0.8125rem; color: var(--muted); align-self: center; }
+  .avail-list { margin-top: 1.5rem; display: grid; gap: 0.6rem; }
+  .avail-list li { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.875rem; color: var(--page-fg); line-height: 1.5; }
+  .avail-list :global(.icon) { color: var(--color-gold); margin-top: 0.2rem; }
+
+  @media (max-width: 900px) {
+    .lang-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

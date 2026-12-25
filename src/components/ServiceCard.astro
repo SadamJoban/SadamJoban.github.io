@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  number: string;
+  title: string;
+  kicker?: string;
+  tagline: string;
+  href: string;
+  icon?: string;
+  index?: number;
+}
+const { number, title, kicker, tagline, href, icon = 'target', index = 0 } = Astro.props;
+---
+
+<article class="svc-card panel card-lift" data-reveal="up" style={`--reveal-delay:${index * 70}ms;`}>
+  <div class="svc-card__top">
+    <span class="svc-card__num num">{number}</span>
+    <span class="svc-card__icon"><Icon name={icon} size={22} /></span>
+  </div>
+  {kicker && <p class="svc-card__kicker">{kicker}</p>}
+  <h3 class="svc-card__title">{title}</h3>
+  <p class="svc-card__text">{tagline}</p>
+  <a href={url(href)} class="link-arrow svc-card__link" aria-label={`Explore ${title}`}>
+    Explore
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+  </a>
+</article>
+
+<style>
+  .svc-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .svc-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 100% 0%, rgb(192 138 62 / 0.12), transparent 58%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-expo);
+    z-index: -1;
+  }
+  .svc-card:hover::before { opacity: 1; }
+  .svc-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.6rem;
+  }
+  .svc-card__num {
+    font-size: 1.5rem;
+    color: var(--gold-ink);
+    opacity: 0.85;
+  }
+  .svc-card__icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease, background-color 0.4s ease;
+  }
+  .svc-card:hover .svc-card__icon {
+    transform: translateY(-2px) rotate(-6deg);
+    border-color: var(--color-gold);
+    background: rgb(192 138 62 / 0.1);
+  }
+  .svc-card__kicker {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .svc-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.1;
+    margin-bottom: 0.7rem;
+  }
+  .svc-card__text {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    margin-bottom: 1.6rem;
+    flex: 1;
+  }
+  .svc-card__link { align-self: flex-start; }
+</style>

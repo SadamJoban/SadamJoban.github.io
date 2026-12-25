@@ -1,0 +1,387 @@
+{
+  "note": "Every URL below is a profile supplied by Sadam Husen Joban. Do not add accounts that are not listed here.",
+  "groups": [
+    {
+      "id": "professional",
+      "title": "Professional & Career Networks",
+      "description": "Career profiles, professional identity and direct-hire presence.",
+      "links": [
+        {
+          "name": "LinkedIn",
+          "url": "https://www.linkedin.com/in/sadam-joban/",
+          "icon": "linkedin",
+          "handle": "in/sadam-joban",
+          "description": "Professional profile covering digital marketing, Meta Ads, AI tools and business automation work.",
+          "category": "Professional Network",
+          "featured": true
+        },
+        {
+          "name": "Wellfound",
+          "url": "https://wellfound.com/u/sadamjoban",
+          "icon": "wellfound",
+          "handle": "u/sadamjoban",
+          "description": "Startup-focused professional profile for remote roles and growth-stage collaborations.",
+          "category": "Startup Network"
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "title": "Development & Technical Platforms",
+      "description": "Code, repositories, notebooks and AI development profiles.",
+      "links": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/SadamJoban",
+          "icon": "github",
+          "handle": "SadamJoban",
+          "description": "Repositories, experiments and AI-assisted web and automation projects.",
+          "category": "Code Hosting",
+          "featured": true
+        },
+        {
+          "name": "GitHub Profile README",
+          "url": "https://github.com/SadamJoban/MyProfile/blob/main/README.md",
+          "icon": "github",
+          "handle": "SadamJoban/MyProfile",
+          "description": "Extended written profile describing skills, tools and working approach.",
+          "category": "Profile"
+        },
+        {
+          "name": "GitLab",
+          "url": "https://gitlab.com/sadamjoban",
+          "icon": "gitlab",
+          "handle": "sadamjoban",
+          "description": "Secondary code hosting profile for experiments and version-controlled projects.",
+          "category": "Code Hosting"
+        },
+        {
+          "name": "Stack Overflow",
+          "url": "https://stackoverflow.com/users/28039685/sadam-joban",
+          "icon": "stackoverflow",
+          "handle": "users/28039685/sadam-joban",
+          "description": "Developer Q&A profile used while learning and debugging development work.",
+          "category": "Developer Community"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/SadamJoban",
+          "icon": "huggingface",
+          "handle": "SadamJoban",
+          "description": "AI and machine learning platform profile used for model and notebook exploration.",
+          "category": "AI Platform"
+        },
+        {
+          "name": "Google for Developers",
+          "url": "https://me.developers.google.com/u/105019348255959688798",
+          "icon": "google",
+          "handle": "Developer profile",
+          "description": "Google developer profile connected to workspace automation and Apps Script work.",
+          "category": "Developer Platform"
+        },
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/users/SadamJoban",
+          "icon": "microsoft",
+          "handle": "users/SadamJoban",
+          "description": "Learning profile for Microsoft technologies and documentation-based study.",
+          "category": "Learning Platform"
+        },
+        {
+          "name": "AWS Profile",
+          "url": "https://profile.aws.amazon.com/#/profile/details",
+          "icon": "aws",
+          "handle": "AWS profile",
+          "description": "Amazon Web Services profile used for cloud fundamentals learning.",
+          "category": "Cloud Platform"
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "title": "Competitive Programming & Data Practice",
+      "description": "Problem solving, logic practice and data science notebooks.",
+      "links": [
+        {
+          "name": "HackerRank",
+          "url": "https://www.hackerrank.com/profile/SadamJoban",
+          "icon": "hackerrank",
+          "handle": "SadamJoban",
+          "description": "Practice profile for programming fundamentals and problem solving.",
+          "category": "Coding Practice"
+        },
+        {
+          "name": "HackerEarth",
+          "url": "https://www.hackerearth.com/@SadamJoban/",
+          "icon": "hackerearth",
+          "handle": "@SadamJoban",
+          "description": "Competitive programming and challenge profile.",
+          "category": "Coding Practice"
+        },
+        {
+          "name": "CodeChef",
+          "url": "https://www.codechef.com/users/sadamjoban",
+          "icon": "codechef",
+          "handle": "sadamjoban",
+          "description": "Algorithmic problem-solving profile.",
+          "category": "Coding Practice"
+        },
+        {
+          "name": "SPOJ",
+          "url": "https://www.spoj.com/users/sadamjoban/",
+          "icon": "spoj",
+          "handle": "sadamjoban",
+          "description": "Classic online judge profile used for logic practice.",
+          "category": "Coding Practice"
+        },
+        {
+          "name": "Kaggle",
+          "url": "https://www.kaggle.com/capital82",
+          "icon": "kaggle",
+          "handle": "capital82",
+          "description": "Data science profile used for datasets, notebooks and AI experiments.",
+          "category": "Data Science"
+        }
+      ]
+    },
+    {
+      "id": "freelance",
+      "title": "Freelance & Service Marketplaces",
+      "description": "Verified marketplace profiles where clients can review work and start a project.",
+      "links": [
+        {
+          "name": "Fiverr",
+          "url": "https://www.fiverr.com/sellers/capital82382",
+          "icon": "fiverr",
+          "handle": "capital82382",
+          "description": "Freelance seller profile for digital marketing, creative and AI service gigs.",
+          "category": "Marketplace",
+          "featured": true
+        },
+        {
+          "name": "Upwork",
+          "url": "https://www.upwork.com/freelancers/~016860617b5ba8b2f9?mp_source=share",
+          "icon": "upwork",
+          "handle": "Freelancer profile",
+          "description": "Freelance profile for performance marketing, AI content and automation projects.",
+          "category": "Marketplace",
+          "featured": true
+        },
+        {
+          "name": "Freelancer",
+          "url": "https://www.freelancer.com/u/mrcapital82382?sb=t",
+          "icon": "freelancer",
+          "handle": "mrcapital82382",
+          "description": "Bidding profile for marketing, web and automation tasks.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "PeoplePerHour",
+          "url": "https://pph.me/sadamjoban",
+          "icon": "peopleperhour",
+          "handle": "sadamjoban",
+          "description": "Freelance profile for hourly and fixed-scope digital projects.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "Guru",
+          "url": "https://www.guru.com/freelancers/sadam-joban",
+          "icon": "guru",
+          "handle": "sadam-joban",
+          "description": "Freelancer directory profile for remote digital service work.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "Truelancer",
+          "url": "https://www.truelancer.com/freelancer/sadamjoban",
+          "icon": "truelancer",
+          "handle": "sadamjoban",
+          "description": "Freelance profile focused on Indian and international client projects.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "Workana",
+          "url": "https://www.workana.com/freelancer/6add1ba71e0bf473014145b288968991",
+          "icon": "workana",
+          "handle": "Freelancer profile",
+          "description": "Latin American freelance marketplace profile for digital services.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "Contra",
+          "url": "https://contra.com/sadamjoban",
+          "icon": "contra",
+          "handle": "sadamjoban",
+          "description": "Commission-free freelance profile for design, marketing and no-code work.",
+          "category": "Marketplace"
+        },
+        {
+          "name": "Calendly",
+          "url": "https://calendly.com/sadamjoban",
+          "icon": "calendly",
+          "handle": "sadamjoban",
+          "description": "Direct scheduling link for calls and project discussions.",
+          "category": "Scheduling"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "title": "Social Media & Community",
+      "description": "Daily publishing, conversations and community presence.",
+      "links": [
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/sadam.joban",
+          "icon": "instagram",
+          "handle": "@sadam.joban",
+          "description": "Creative work, reels, AI visuals and marketing content.",
+          "category": "Social Media",
+          "featured": true
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/sadamjoban19",
+          "icon": "facebook",
+          "handle": "sadamjoban19",
+          "description": "Personal and business updates across the Meta ecosystem.",
+          "category": "Social Media"
+        },
+        {
+          "name": "Threads",
+          "url": "https://www.threads.com/@sadam.joban",
+          "icon": "threads",
+          "handle": "@sadam.joban",
+          "description": "Short-form thoughts on marketing, AI and digital work.",
+          "category": "Social Media"
+        },
+        {
+          "name": "X (Twitter)",
+          "url": "https://x.com/SadamJoban",
+          "icon": "x",
+          "handle": "@SadamJoban",
+          "description": "Professional updates, opinions and technology observations.",
+          "category": "Social Media"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=45PYByEASZE",
+          "icon": "youtube",
+          "handle": "Featured video",
+          "description": "Published video work demonstrating content and creative production.",
+          "category": "Video Platform"
+        },
+        {
+          "name": "Pinterest",
+          "url": "https://www.pinterest.com/SadamJoban19",
+          "icon": "pinterest",
+          "handle": "SadamJoban19",
+          "description": "Visual collections, design ideas and creative references.",
+          "category": "Visual Discovery"
+        },
+        {
+          "name": "Reddit",
+          "url": "https://www.reddit.com/user/mr_capital_/",
+          "icon": "reddit",
+          "handle": "u/mr_capital_",
+          "description": "Community discussions on marketing, AI and technology.",
+          "category": "Community"
+        },
+        {
+          "name": "Quora",
+          "url": "https://www.quora.com/profile/Sadam-Joban-1",
+          "icon": "quora",
+          "handle": "Sadam-Joban-1",
+          "description": "Answers and questions on digital marketing and AI topics.",
+          "category": "Knowledge Community"
+        },
+        {
+          "name": "Discord",
+          "url": null,
+          "icon": "discord",
+          "handle": "sadamjoban",
+          "description": "Community username used across AI, development and marketing servers.",
+          "category": "Community",
+          "note": "Username only — no public profile URL supplied."
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "title": "Design & Creative Portfolios",
+      "description": "Visual work, design files and creative showcases.",
+      "links": [
+        {
+          "name": "Behance",
+          "url": "https://www.behance.net/sadamjoban",
+          "icon": "behance",
+          "handle": "sadamjoban",
+          "description": "Creative portfolio for design, branding and visual projects.",
+          "category": "Creative Portfolio"
+        },
+        {
+          "name": "Dribbble",
+          "url": "https://dribbble.com/sadam-joban",
+          "icon": "dribbble",
+          "handle": "sadam-joban",
+          "description": "Design shots, interface experiments and visual concepts.",
+          "category": "Creative Portfolio"
+        },
+        {
+          "name": "Figma",
+          "url": "https://www.figma.com/@sadamjoban",
+          "icon": "figma",
+          "handle": "@sadamjoban",
+          "description": "Design files, layouts and AI-assisted interface concepts.",
+          "category": "Design Tool"
+        }
+      ]
+    },
+    {
+      "id": "publishing",
+      "title": "Writing & Publishing",
+      "description": "Long-form writing and knowledge sharing.",
+      "links": [
+        {
+          "name": "Medium",
+          "url": "https://www.medium.com/@sadamjoban",
+          "icon": "medium",
+          "handle": "@sadamjoban",
+          "description": "Articles on Meta Ads, AI tools and practical digital marketing workflows.",
+          "category": "Writing"
+        },
+        {
+          "name": "Medium Subdomain",
+          "url": "https://www.sadamjoban.medium.com",
+          "icon": "medium",
+          "handle": "sadamjoban.medium.com",
+          "description": "Alternate Medium address for the same publishing profile.",
+          "category": "Writing"
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Resume & Document Links",
+      "description": "Shared documents and professional records.",
+      "links": [
+        {
+          "name": "Resume Folder (Google Drive)",
+          "url": "https://drive.google.com/drive/folders/1LR4nURFIz_cCPnsT-MRkX13wkYRR5kgp?usp=sharing",
+          "icon": "googledrive",
+          "handle": "Google Drive",
+          "description": "Shared folder containing resume documents and professional records.",
+          "category": "Document"
+        },
+        {
+          "name": "ATS-Friendly Resume (Google Docs)",
+          "url": "https://docs.google.com/document/d/1hKlSKRbWicw8V86cMfSZJrbWW1sjMdmYtZXjOlm9hps/edit?usp=sharing",
+          "icon": "googledocs",
+          "handle": "Google Docs",
+          "description": "Applicant-tracking-system formatted resume document.",
+          "category": "Document"
+        }
+      ]
+    }
+  ]
+}

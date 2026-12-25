@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+import { personSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+import site from '../data/site.json';
+import social from '../data/social-links.json';
+import faq from '../data/faq.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact/' },
+];
+const schema = [
+  personSchema(base),
+  breadcrumbSchema(crumbs, base),
+  faqSchema(faq.working.slice(0, 3)),
+];
+
+const allLinks = social.groups.flatMap((g) => g.links as any[]);
+const quickLinks = allLinks.filter((l) => l.url && l.featured);
+
+const channels = [
+  {
+    icon: 'gmail',
+    label: 'Email',
+    value: site.email,
+    href: `mailto:${site.email}`,
+    note: 'Best for project briefs, quotes and detailed questions.',
+    primary: true,
+  },
+  {
+    icon: 'whatsapp',
+    label: 'WhatsApp',
+    value: site.phoneDisplay,
+    href: `https://wa.me/${site.whatsapp}`,
+    note: 'Quick questions and product enquiry conversations.',
+    external: true,
+  },
+  {
+    icon: 'calendly',
+    label: 'Schedule a call',
+    value: 'calendly.com/sadamjoban',
+    href: 'https://calendly.com/sadamjoban',
+    note: 'Pick a slot that works for you.',
+    external: true,
+  },
+];
+
+const whatToInclude = [
+  { title: 'What the business does', text: 'The product or service, and who buys it. One or two sentences is enough to start.' },
+  { title: 'The goal', text: 'More enquiries, a working campaign, a lead system, a set of creatives — whatever the actual outcome is.' },
+  { title: 'What exists already', text: 'Ad accounts, website, social profiles, CRM or spreadsheets. This determines where the work begins.' },
+  { title: 'Timeline and budget range', text: 'Even a rough idea helps me tell you honestly what is realistic.' },
+];
+---
+
+<BaseLayout
+  title="Contact — Work with Sadam Husen Joban"
+  description="Contact Sadam Husen Joban for Meta Ads campaigns, performance marketing, AI creative and automation work. Email, WhatsApp or book a call."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['contact Sadam Joban', 'hire Meta Ads specialist', 'digital marketing freelancer Gujarat', 'AI specialist contact']}
+>
+  <PageHero
+    kicker="Contact"
+    title="Let's talk about"
+    accent="what you're building."
+    lede="Whether you need Meta campaigns managed, a lead system built, or creative produced at volume — describe the situation in a paragraph and I will reply with an honest view of what I would do, and whether I am the right person to do it."
+    meta={[
+      { label: 'Based in', value: 'Gondal, Gujarat' },
+      { label: 'Timezone', value: 'IST (UTC+5:30)' },
+      { label: 'Response', value: 'Usually within 1–2 days' },
+      { label: 'Languages', value: 'EN · HI · GU' },
+    ]}
+  />
+
+  <!-- Contact channels -->
+  <section class="section" aria-labelledby="channels-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Ways to reach me"
+        number="01"
+        title="Three direct"
+        accent="channels."
+        lede="Pick whichever suits the conversation. There is no contact form here — a direct message reaches me faster and lets you give context."
+      />
+
+      <div class="chan-grid">
+        {channels.map((c, i) => (
+          <a
+            href={c.href}
+            class:list={['chan-card', { 'is-primary': c.primary }]}
+            data-reveal="up"
+            style={`--reveal-delay:${i * 70}ms;`}
+            {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <span class="chan-card__icon"><Icon name={c.icon} size={24} /></span>
+            <span class="chan-card__label">{c.label}</span>
+            <span class="chan-card__value">{c.value}</span>
+            <span class="chan-card__note">{c.note}</span>
+            <span class="chan-card__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="copy-row" data-reveal="up">
+        <button type="button" class="copy-btn" data-copy={site.email}>
+          <Icon name="gmail" size={16} />
+          Copy email address
+        </button>
+        <button type="button" class="copy-btn" data-copy={site.phoneDisplay}>
+          <Icon name="whatsapp" size={16} />
+          Copy phone number
+        </button>
+        <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What to include -->
+  <section class="section section--alt" aria-labelledby="brief-heading">
+    <div class="shell">
+      <div class="brief-grid">
+        <div data-reveal="up">
+          <p class="kicker">Before you write</p>
+          <h2 id="brief-heading" class="display-md" style="margin-top:1.1rem;">
+            Four things that make a <em class="serif-italic" style="color:var(--gold-ink);">useful first message.</em>
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            You do not need a formal brief. But a message that covers these four points usually gets a much more
+            specific reply than "are you available?".
+          </p>
+        </div>
+        <ol class="brief-list" data-reveal="up" style="--reveal-delay:120ms;">
+          {whatToInclude.map((item, i) => (
+            <li>
+              <span class="brief-list__num num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collaboration -->
+  <section class="section" aria-labelledby="collab-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Professional collaboration"
+        number="02"
+        title="How engagements"
+        accent="usually work."
+        lede="A clear structure from the start — for both sides."
+      />
+      <div class="collab-grid">
+        {[
+          { icon: 'message', title: 'Discovery conversation', text: 'A short call or message exchange to understand the business, the goal and the constraints. No obligation at this stage.' },
+          { icon: 'file-text', title: 'Written plan', text: 'Scope, deliverables, timeline and the metric the work will be judged on. Agreed before anything begins.' },
+          { icon: 'settings', title: 'Execution', text: 'The work itself, with a reporting rhythm agreed upfront — weekly for campaigns, milestone-based for builds.' },
+          { icon: 'refresh', title: 'Review and adjust', text: 'Results reviewed together, and the plan adjusted on evidence. Long-term engagements continue only when they are producing.' },
+        ].map((item, i) => (
+          <article class="collab-card panel card-lift" data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+            <span class="collab-card__icon"><Icon name={item.icon} size={20} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="avail-note" data-reveal="up">
+        <span class="avail-note__dot" aria-hidden="true"></span>
+        <p>
+          <strong>{site.availability.status}.</strong> {site.availability.workingStyle}. Typical engagements include
+          {site.availability.engagementTypes.map((e, i) => (
+            <> {e.toLowerCase()}{i < site.availability.engagementTypes.length - 1 ? ',' : '.'}</>
+          ))}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elsewhere -->
+  <section class="section section--dark grain" aria-labelledby="elsewhere-heading">
+    <div class="shell" style="position:relative;">
+      <div class="split-head">
+        <SectionHead
+          kicker="Elsewhere"
+          number="03"
+          title="Or find me on"
+          accent="the platform you prefer."
+          lede="The full directory lists every verified profile. These are the most commonly used ones."
+          tone="dark"
+        />
+        <a href={url('/digital-presence/')} class="link-arrow split-head__link" style="color:var(--color-gold-bright);">
+          Open the full directory
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="else-grid ruled">
+        {quickLinks.map((link, i) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer me" class="else-card" data-reveal="up" style={`--reveal-delay:${i * 50}ms;`}>
+            <span class="else-card__icon"><Icon name={link.icon} size={20} /></span>
+            <span class="else-card__body">
+              <strong>{link.name}</strong>
+              <small>{link.handle}</small>
+            </span>
+            <svg class="else-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Working FAQ -->
+  <section class="section" aria-labelledby="contact-faq-heading">
+    <div class="shell">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal="up">
+          <p class="kicker">Questions</p>
+          <h2 id="contact-faq-heading" class="display-md" style="margin-top:1rem;">Working together</h2>
+          <p class="lede" style="margin-top:1.1rem;">The practical questions that come up before an engagement begins.</p>
+          <a href={url('/faq/')} class="link-arrow" style="margin-top:1.5rem;">
+            Full professional FAQ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+        <div data-reveal="up">
+          {faq.working.map((item) => (
+            <details class="faq">
+              <summary>
+                <span>{item.q}</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </summary>
+              <div class="faq-body"><p>{item.a}</p></div>
+            </details>
+          ))}
+          <div style="border-top:1px solid var(--rule);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Copy-to-clipboard with graceful fallback for the contact details.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(value);
+        if (status) status.textContent = `Copied: ${value}`;
+      } catch {
+        if (status) status.textContent = value;
+      }
+      btn.classList.add('is-copied');
+      setTimeout(() => btn.classList.remove('is-copied'), 1600);
+    });
+  });
+</script>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+  .split-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+  .split-head__link { margin-bottom: 0.35rem; }
+
+  .chan-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+  }
+  .chan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.65rem;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease, box-shadow 0.5s var(--ease-out-expo);
+  }
+  .chan-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 100% 0%, rgb(192 138 62 / 0.13), transparent 58%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-expo);
+  }
+  .chan-card:hover { transform: translateY(-4px); border-color: rgb(192 138 62 / 0.5); box-shadow: var(--shadow-lift); }
+  .chan-card:hover::before { opacity: 1; }
+  .chan-card.is-primary { background: linear-gradient(155deg, #0a2947, #041a31); color: #f7f4ee; border-color: rgb(232 178 104 / 0.28); }
+  .chan-card__icon {
+    width: 2.9rem; height: 2.9rem;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    margin-bottom: 0.85rem;
+    transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease;
+  }
+  .chan-card.is-primary .chan-card__icon { border-color: rgb(232 178 104 / 0.35); color: var(--color-gold-bright); }
+  .chan-card:hover .chan-card__icon { transform: translateY(-2px) rotate(-5deg); }
+  .chan-card__label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .chan-card.is-primary .chan-card__label { color: var(--color-gold-bright); }
+  .chan-card__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    line-height: 1.15;
+    word-break: break-word;
+  }
+  .chan-card__note { font-size: 0.8125rem; line-height: 1.55; color: var(--muted); margin-top: 0.35rem; }
+  .chan-card.is-primary .chan-card__note { color: rgb(244 241 234 / 0.68); }
+  .chan-card__arrow { position: absolute; right: 1.35rem; top: 1.75rem; width: 1.1rem; height: 1.1rem; color: var(--gold-ink); transition: transform 0.35s var(--ease-out-expo); }
+  .chan-card.is-primary .chan-card__arrow { color: var(--color-gold-bright); }
+  .chan-card:hover .chan-card__arrow { transform: translateX(4px); }
+
+  .copy-row {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--page-fg);
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .copy-btn:hover { border-color: var(--color-gold); color: var(--gold-ink); background: rgb(192 138 62 / 0.06); }
+  .copy-btn.is-copied { border-color: var(--color-gold); background: rgb(192 138 62 / 0.12); color: var(--gold-ink); }
+  .copy-status { font-size: 0.75rem; color: var(--muted); }
+
+  .brief-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .brief-list { list-style: none; padding: 0; display: grid; gap: 0; }
+  .brief-list li {
+    display: flex;
+    gap: 1.1rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .brief-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .brief-list__num { font-size: 0.9375rem; color: var(--gold-ink); padding-top: 0.25rem; flex: none; }
+  .brief-list h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; margin-bottom: 0.35rem; }
+  .brief-list p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); max-width: 46ch; }
+
+  .collab-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+  .collab-card { padding: 1.6rem; }
+  .collab-card__icon {
+    width: 2.6rem; height: 2.6rem;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    margin-bottom: 1.15rem;
+  }
+  .collab-card h3 { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; margin-bottom: 0.5rem; }
+  .collab-card p { font-size: 0.875rem; line-height: 1.62; color: var(--muted); }
+
+  .avail-note {
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+  .avail-note__dot {
+    flex: none;
+    width: 0.55rem; height: 0.55rem;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(192 138 62 / 0.16);
+  }
+  .avail-note p { font-size: 0.875rem; line-height: 1.65; color: var(--muted); max-width: 70ch; }
+  .avail-note strong { color: var(--page-fg); }
+
+  .else-grid {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    --cols: 1;
+    --ruled-bg: #041a31;
+    --ruled-line: rgb(232 178 104 / 0.22);
+  }
+  @media (min-width: 620px) { .else-grid { --cols: 2; } }
+  @media (min-width: 980px) { .else-grid { --cols: 3; } }
+  .else-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.2rem 1.3rem;
+    background: #041a31;
+    transition: background-color 0.35s ease;
+  }
+  .else-card:hover { background: #0a2947; }
+  .else-card__icon {
+    width: 2.5rem; height: 2.5rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid rgb(232 178 104 / 0.28);
+    color: var(--color-gold-bright);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .else-card:hover .else-card__icon { transform: translateY(-2px); }
+  .else-card__body { flex: 1; min-width: 0; display: grid; gap: 0.05rem; }
+  .else-card__body strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; color: #f7f4ee; }
+  .else-card__body small { font-size: 0.6875rem; color: rgb(244 241 234 / 0.55); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .else-card__arrow { width: 1rem; height: 1rem; color: var(--color-gold-bright); transition: transform 0.3s var(--ease-out-expo); }
+  .else-card:hover .else-card__arrow { transform: translate(3px, -3px); }
+
+  @media (max-width: 900px) {
+    .brief-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

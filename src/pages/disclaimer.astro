@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Disclaimer', path: '/disclaimer/' },
+];
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base)];
+const updated = '19 December 2026';
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description={`Disclaimer for the website of ${site.fullName}: how professional information, results, tools and external links should be interpreted.`}
+  schema={schema}
+  breadcrumbs={crumbs}
+>
+  <LegalPage
+    kicker="Legal"
+    title="Disclaimer"
+    lede="A short, honest statement about how the information on this site should be read."
+    updated={updated}
+  >
+    <h2>Personal website</h2>
+    <p>
+      This is the personal website of {site.fullName}. It presents his professional identity, capabilities, projects
+      and background. It represents his own views and work, not the official position of any employer, client or
+      platform mentioned.
+    </p>
+
+    <h2>No guarantee of results</h2>
+    <p>
+      Marketing outcomes depend on many factors outside a marketer's control — the product, the market, pricing, the
+      offer, competition and budget. Nothing on this site promises, guarantees or predicts a specific level of
+      performance, spend efficiency or return for any future engagement.
+    </p>
+
+    <h2>Project descriptions</h2>
+    <p>
+      Project entries describe objectives, methods and outcomes in good faith based on the actual work. Where a figure
+      is stated — for example records processed in a tracking workflow — it reflects a tested use of that tool and not
+      a guaranteed repeatable performance.
+    </p>
+
+    <h2>Academic information</h2>
+    <p>
+      Marks, percentages and percentile ranks are presented exactly as recorded on official documents. Where a figure
+      is a calculation rather than an officially printed aggregate — such as the NIOS best-five percentage — it is
+      labelled as a calculated figure.
+    </p>
+
+    <h2>Tools and platforms</h2>
+    <p>
+      Mentions of AI tools, advertising platforms, software or marketplaces describe tools used in practice. They are
+      not endorsements, and availability, pricing and features of those tools can change at any time.
+    </p>
+
+    <h2>No professional advice</h2>
+    <p>
+      Articles and guides on this site are educational explanations based on practical experience. They are not legal,
+      financial, tax or regulatory advice and should not be treated as a substitute for advice from a qualified
+      professional in those fields.
+    </p>
+
+    <h2>External links</h2>
+    <p>
+      External profiles and links are provided for verification and convenience. Content on those platforms is governed
+      by their own policies and terms.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      If you notice anything on this site that appears inaccurate or out of date, please write to
+      <a href={`mailto:${site.email}`}>{site.email}</a> — corrections are made promptly.
+    </p>
+  </LegalPage>
+</BaseLayout>

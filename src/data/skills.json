@@ -1,0 +1,243 @@
+{
+  "categories": [
+    {
+      "id": "meta-ads",
+      "name": "Meta Ads & Paid Social",
+      "icon": "target",
+      "level": "core",
+      "levelLabel": "Primary specialisation",
+      "summary": "Hands-on setup and management of Facebook and Instagram advertising for lead generation, WhatsApp enquiries and product promotion.",
+      "skills": [
+        "Meta Business Suite and Ads Manager",
+        "Campaign objective selection and structure",
+        "Audience research: location, age, demographics, interests, behaviours",
+        "Lead generation campaigns and instant forms",
+        "WhatsApp click-to-message campaigns",
+        "Image-based and video-based ad creatives",
+        "Budget, schedule and bid management",
+        "Creative testing and iteration",
+        "Meta Pixel and conversion events",
+        "Campaign performance review and adjustment",
+        "Ad copywriting and offer framing",
+        "Reporting and insight extraction"
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "Performance Marketing",
+      "icon": "trending-up",
+      "level": "core",
+      "levelLabel": "Primary specialisation",
+      "summary": "Growth planning, funnel design and measurement discipline across paid channels.",
+      "skills": [
+        "Performance strategy and growth planning",
+        "Funnel design and stage mapping",
+        "Conversion rate optimisation",
+        "Campaign measurement frameworks",
+        "A/B testing approach",
+        "Audience segmentation",
+        "Landing page feedback",
+        "Lead quality assessment",
+        "Reporting rhythm and KPI definition",
+        "Budget planning and channel allocation"
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "name": "Digital Marketing",
+      "icon": "megaphone",
+      "level": "core",
+      "levelLabel": "Broader profession",
+      "summary": "The wider marketing system: strategy, social media, listings, local visibility and lead management.",
+      "skills": [
+        "Digital marketing strategy",
+        "Social media account management",
+        "Content publishing across Instagram, Facebook, YouTube, X and Pinterest",
+        "Google Business Profile optimisation",
+        "Business listing creation and directory presence",
+        "Local SEO setup",
+        "Lead generation and lead qualification",
+        "Brand positioning and online reputation",
+        "Copywriting for captions, ads and product descriptions",
+        "Marketing analytics and reporting"
+      ]
+    },
+    {
+      "id": "advertising-platforms",
+      "name": "Advertising Platforms",
+      "icon": "layout",
+      "level": "working",
+      "levelLabel": "Working knowledge",
+      "summary": "Platform knowledge across the main paid channels beyond Meta.",
+      "skills": [
+        "Google Ads campaign understanding and optimisation support",
+        "YouTube ads support and video campaign exposure",
+        "Snapchat ads setup knowledge",
+        "X (Twitter) ads setup knowledge",
+        "Amazon and marketplace advertising basics",
+        "Campaign structure and targeting options per platform",
+        "Creative requirements per placement"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI & Prompt Engineering",
+      "icon": "sparkles",
+      "level": "core",
+      "levelLabel": "Primary specialisation",
+      "summary": "Practical, production-oriented use of generative AI for marketing, creative and content work.",
+      "skills": [
+        "Master prompt development",
+        "Prompt engineering for text, image, video, document and code",
+        "AI image generation for products, ads and brand visuals",
+        "AI image editing, background removal and restoration",
+        "Product photo cleaning and enhancement",
+        "AI video generation: text-to-video and image-to-video",
+        "AI voice generation and audio processing",
+        "AI copywriting: blogs, scripts, captions, ad copy",
+        "AI-assisted document and PDF creation",
+        "AI workflow design for repeatable output"
+      ]
+    },
+    {
+      "id": "ai-tools",
+      "name": "AI Tools & Research",
+      "icon": "flask",
+      "level": "core",
+      "levelLabel": "Active practice",
+      "summary": "Deliberate testing of new AI tools and open-source projects, focused on practical business usefulness.",
+      "skills": [
+        "ChatGPT, Gemini and Claude for production work",
+        "Midjourney and Stable Diffusion for visual generation",
+        "Runway and related video generation tools",
+        "Google Colab for Python notebooks and open-source projects",
+        "Hugging Face models and notebooks",
+        "AI agents and coding assistants",
+        "Image upscaling and enhancement models",
+        "3D generation workflows from images",
+        "Evaluating tools for cost, limits and real usefulness"
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "Creative Production & Video Editing",
+      "icon": "video",
+      "level": "core",
+      "levelLabel": "Hands-on",
+      "summary": "Short-form and long-form video editing plus design work for marketing content.",
+      "skills": [
+        "Reel editing and cinematic short-form content",
+        "YouTube long-format editing and business explainer videos",
+        "Captions, transitions, effects, overlays",
+        "CapCut (PC and mobile), Alight Motion, VN, InShot",
+        "AI voice and human voice based editing workflows",
+        "Canva and Figma for layouts and brand graphics",
+        "Posters, brochures, catalogues and presentations",
+        "Thumbnail and creative concept design"
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "Automation & Scripting",
+      "icon": "workflow",
+      "level": "core",
+      "levelLabel": "Hands-on",
+      "summary": "Custom automation built to remove repetitive work from daily operations.",
+      "skills": [
+        "Google Apps Script automation",
+        "Google Sheets CRM and ERP-style systems",
+        "Automated reporting and dashboards",
+        "Duplicate detection and data cleaning workflows",
+        "API and platform integration with Sheets",
+        "JavaScript console scripts",
+        "Tampermonkey userscript development",
+        "Browser automation and data extraction",
+        "Python scripting for media and file automation",
+        "Windows file and system automation utilities"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web Development",
+      "icon": "code",
+      "level": "working",
+      "levelLabel": "AI-assisted development",
+      "summary": "AI-assisted web development: business sites, portfolio sites, landing pages and small web tools.",
+      "skills": [
+        "HTML, CSS and JavaScript",
+        "Responsive and mobile-first layouts",
+        "Landing page and portfolio site builds",
+        "Business websites and product pages",
+        "Small web tools, calculators and generators",
+        "Firebase integration and Google authentication (experimental project work)",
+        "Node.js and npm workflows",
+        "Git and GitHub deployment basics",
+        "AI-assisted coding, debugging and refinement"
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Analytics & Reporting",
+      "icon": "bar-chart",
+      "level": "working",
+      "levelLabel": "Working knowledge",
+      "summary": "Turning campaign and operational data into readable, decision-ready reporting.",
+      "skills": [
+        "Google Analytics basics",
+        "Google Search Console basics",
+        "Meta Ads Manager reporting",
+        "Custom dashboards in Google Sheets",
+        "Sales, lead and order analysis",
+        "Product performance analysis",
+        "Data organisation and structuring",
+        "Plain-language insight summaries"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business Operations",
+      "icon": "briefcase",
+      "level": "core",
+      "levelLabel": "Real-world experience",
+      "summary": "Practical operational experience in an industrial fabrication business.",
+      "skills": [
+        "B2B customer communication",
+        "Product specification explanation",
+        "Enquiry to order conversion",
+        "Order and dispatch coordination",
+        "Logistics and transportation coordination",
+        "Packaging and shipment information",
+        "Export documentation support",
+        "Inventory and stock tracking",
+        "E-commerce operations: Amazon, Flipkart, Meesho",
+        "Business process improvement"
+      ]
+    }
+  ],
+  "toolGroups": [
+    {
+      "title": "Advertising & Analytics",
+      "items": ["Meta Ads Manager", "Meta Business Suite", "Google Ads", "Google Analytics", "Google Search Console", "Google Business Profile", "Meta Pixel"]
+    },
+    {
+      "title": "AI & Automation",
+      "items": ["ChatGPT", "Gemini", "Claude", "Midjourney", "Stable Diffusion", "Runway", "Google Colab", "Hugging Face", "Zapier", "Make", "Python", "Google Apps Script"]
+    },
+    {
+      "title": "Content & Creative",
+      "items": ["CapCut", "Alight Motion", "VN", "InShot", "Canva", "Figma", "Photoshop basics", "WordPress", "Blogger"]
+    },
+    {
+      "title": "Workspace & Data",
+      "items": ["Google Sheets", "Google Docs", "Google Drive", "Microsoft Office", "Excel", "JSON", "Markdown"]
+    },
+    {
+      "title": "Commerce & Marketplaces",
+      "items": ["Amazon India", "Flipkart", "Meesho", "IndiaMART", "TradeIndia", "Etsy", "Gumroad"]
+    },
+    {
+      "title": "Web & Development",
+      "items": ["HTML", "CSS", "JavaScript", "Node.js", "Astro", "Tailwind CSS", "Git", "GitHub", "Firebase", "Tampermonkey", "Linux", "Termux"]
+    }
+  ]
+}

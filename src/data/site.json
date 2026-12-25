@@ -1,0 +1,109 @@
+{
+  "fullName": "Sadam Husen Joban",
+  "shortName": "Sadam Joban",
+  "firstName": "Sadam",
+  "alias": "Mr. Capital",
+  "tagline": "Meta Ads Specialist · Performance Marketer · AI Specialist",
+  "heroHeadline": "Performance marketing built on data. Creative built with AI.",
+  "heroIntro": "I am Sadam Husen Joban, a performance-focused digital marketing professional from Gondal, Gujarat. I run Meta advertising campaigns, build digital growth strategies and apply practical AI and automation to the daily work of growing a business.",
+  "roles": [
+    "Meta Ads Specialist",
+    "Performance Marketer",
+    "Digital Marketer",
+    "AI Specialist",
+    "AI Tools Researcher",
+    "Digital Growth Strategist"
+  ],
+  "primaryRole": "Meta Ads Specialist & Performance Marketer",
+  "positioning": "A performance-focused digital marketing professional combining Meta advertising, performance marketing, digital growth strategy and practical AI expertise.",
+  "shortBio": "Sadam Husen Joban is a digital marketing professional and AI specialist from Gondal, Gujarat, working across Meta Ads, performance marketing, social media growth, AI-assisted creative production and business automation.",
+  "location": {
+    "city": "Gondal",
+    "district": "Rajkot",
+    "region": "Gujarat",
+    "country": "India",
+    "countryCode": "IN"
+  },
+  "email": "sadamjoban786@gmail.com",
+  "phone": "+918238258024",
+  "phoneDisplay": "+91 82382 58024",
+  "whatsapp": "918238258024",
+  "languages": [
+    {
+      "name": "English",
+      "level": "Professional working proficiency"
+    },
+    {
+      "name": "Hindi",
+      "level": "Fluent"
+    },
+    {
+      "name": "Gujarati",
+      "level": "Native"
+    }
+  ],
+  "availability": {
+    "status": "Open to freelance projects and collaboration",
+    "workingStyle": "Remote-friendly, based in India (IST / UTC+5:30)",
+    "engagementTypes": [
+      "Meta Ads campaign management",
+      "Performance marketing support",
+      "AI creative production",
+      "Business automation and CRM builds"
+    ]
+  },
+  "currentRole": {
+    "company": "Super Fabrication",
+    "location": "Gondal, Gujarat",
+    "title": "Digital Marketing, AI Content, CRM & Online Business Operations",
+    "start": "2025-11",
+    "startLabel": "November 2025",
+    "endLabel": "Present"
+  },
+  "identity": {
+    "brandName": "Sadam Husen Joban",
+    "markMonogram": "SHJ",
+    "signature": "Mr. Capital",
+    "palette": {
+      "ink": "#041A31",
+      "inkDeep": "#02101F",
+      "inkSoft": "#0A2947",
+      "gold": "#C08A3E",
+      "goldBright": "#E8B268",
+      "goldPale": "#F3D9AE",
+      "paper": "#F7F4EE",
+      "paperWarm": "#EFE9DD",
+      "slate": "#5D6B7A"
+    },
+    "typography": {
+      "display": "Instrument Serif",
+      "sans": "Plus Jakarta Sans"
+    }
+  },
+  "urls": {
+    "canonicalBase": "https://sadamjoban.github.io",
+    "github": "https://github.com/SadamJoban",
+    "linkedin": "https://www.linkedin.com/in/sadam-joban/",
+    "email": "mailto:sadamjoban786@gmail.com"
+  },
+  "seo": {
+    "siteName": "Sadam Husen Joban",
+    "titleTemplate": "%s | Sadam Husen Joban",
+    "defaultTitle": "Sadam Husen Joban — Meta Ads Specialist, Performance Marketer & AI Specialist",
+    "defaultDescription": "Official website of Sadam Husen Joban — Meta Ads specialist, performance marketer and AI specialist in Gondal, Gujarat, India. Campaigns, projects and profiles.",
+    "keywords": [
+      "Sadam Husen Joban",
+      "Sadam Joban",
+      "Sadam Husen",
+      "Sadam Joban Meta Ads",
+      "Sadam Joban Digital Marketer",
+      "Sadam Joban Performance Marketing",
+      "Sadam Joban AI Specialist",
+      "Meta Ads specialist India",
+      "performance marketer Gujarat"
+    ],
+    "ogImage": "og",
+    "twitterHandle": ""
+  },
+  "whatsappMessage": "Hi Sadam, I found your website and I'd like to talk about a project."
+}

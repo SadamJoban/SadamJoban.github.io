@@ -1,0 +1,110 @@
+{
+  "services": [
+    {
+      "id": "meta-ads",
+      "number": "01",
+      "title": "Meta Ads Management",
+      "shortTitle": "Meta Ads",
+      "href": "/meta-ads/",
+      "kicker": "Facebook · Instagram · WhatsApp",
+      "tagline": "Campaign structure, audiences and creatives that produce enquiries, not just impressions.",
+      "summary": "End-to-end setup and day-to-day management of Meta advertising: account and pixel setup, campaign structure, audience definition, creative production, budget and schedule control, lead capture and performance review.",
+      "outcomes": [
+        "Campaign architecture built around one clear objective",
+        "Audience research across location, demographics, interests and behaviour",
+        "Creative testing with image and video variations",
+        "Lead forms and WhatsApp click-to-message campaigns",
+        "Conversion tracking through Meta Pixel and Events",
+        "Readable reporting with plain-language next steps"
+      ],
+      "deliverables": ["Campaign setup", "Audience plan", "Creative set", "Tracking plan", "Performance review"],
+      "icon": "target",
+      "featured": true,
+      "image": "social-ads"
+    },
+    {
+      "id": "performance-marketing",
+      "number": "02",
+      "title": "Performance Marketing & Growth Planning",
+      "shortTitle": "Performance Marketing",
+      "href": "/performance-marketing/",
+      "kicker": "Funnels · Measurement · Optimisation",
+      "tagline": "A measurable path from first click to confirmed enquiry.",
+      "summary": "Structured performance work that connects channel activity to business outcomes: funnel design, conversion tracking, testing schedules, reporting rhythm and a documented optimisation method.",
+      "outcomes": [
+        "Funnel mapping from awareness to enquiry",
+        "Metric definitions your team agrees on",
+        "Test-and-learn schedule with clear hypotheses",
+        "Weekly and monthly reporting rhythm",
+        "Optimisation decisions based on evidence"
+      ],
+      "deliverables": ["Growth plan", "Funnel map", "Measurement framework", "Reporting template"],
+      "icon": "trending-up",
+      "featured": true,
+      "image": "performance-analytics"
+    },
+    {
+      "id": "digital-marketing",
+      "number": "03",
+      "title": "Digital Marketing & Social Media Growth",
+      "shortTitle": "Digital Marketing",
+      "href": "/digital-marketing/",
+      "kicker": "Strategy · Content · Lead Generation",
+      "tagline": "The broader marketing system around your campaigns.",
+      "summary": "Marketing strategy, social account management, content publishing, business listings, Google Business Profile optimisation and lead handling that supports paid and organic growth together.",
+      "outcomes": [
+        "Content calendar and publishing routine",
+        "Consistent brand presence across platforms",
+        "Business listings on relevant directories and marketplaces",
+        "Local visibility through Google Business Profile optimisation",
+        "Lead capture and organised follow-up"
+      ],
+      "deliverables": ["Marketing plan", "Content calendar", "Profile optimisation", "Lead workflow"],
+      "icon": "megaphone",
+      "featured": true,
+      "image": "digital-marketing"
+    },
+    {
+      "id": "ai-specialist",
+      "number": "04",
+      "title": "Applied AI & AI Content Production",
+      "shortTitle": "AI Specialist",
+      "href": "/ai-specialist/",
+      "kicker": "Prompt Engineering · Creative AI · Workflows",
+      "tagline": "AI used for measurable production work, not novelty.",
+      "summary": "AI-assisted creative and document production: product visuals, ad creatives, video edits, AI voice, copywriting and structured master prompts that make repeated work faster and more consistent.",
+      "outcomes": [
+        "Reusable master prompts for repeatable output",
+        "AI image generation and editing for product and brand visuals",
+        "AI-assisted video and audio workflows",
+        "AI copywriting for captions, ads and product descriptions",
+        "Practical tool selection with clear cost and limitation notes"
+      ],
+      "deliverables": ["Prompt library", "Creative set", "Content workflow", "Tool recommendations"],
+      "icon": "sparkles",
+      "featured": true,
+      "image": "ai-network"
+    },
+    {
+      "id": "automation-crm",
+      "number": "05",
+      "title": "Business Automation & Custom CRM Systems",
+      "shortTitle": "Automation & CRM",
+      "href": "/skills/",
+      "kicker": "Google Sheets · Apps Script · Browser Automation",
+      "tagline": "Custom working systems built around your actual process.",
+      "summary": "Google Sheets CRM and ERP-style systems, Apps Script automation, lead capture workflows, browser automation userscripts and reporting dashboards built for real operational use.",
+      "outcomes": [
+        "Custom CRM covering leads, orders, dispatch and stock",
+        "Automated data entry, duplicate removal and reporting",
+        "Lead capture from platforms such as IndiaMART into structured sheets",
+        "Browser userscripts for repetitive tracking and data tasks",
+        "Dashboards that turn raw records into decisions"
+      ],
+      "deliverables": ["CRM system", "Automation scripts", "Reporting dashboard", "Documentation"],
+      "icon": "workflow",
+      "featured": false,
+      "image": "automation-code"
+    }
+  ]
+}

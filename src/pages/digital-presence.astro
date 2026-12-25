@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { personSchema, breadcrumbSchema, collectionPageSchema } from '../lib/schema';
+import social from '../data/social-links.json';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Digital Presence', path: '/digital-presence/' },
+];
+const allLinks = social.groups.flatMap((g) => g.links as any[]);
+const liveLinks = allLinks.filter((l) => l.url);
+
+const schema = [
+  personSchema(base),
+  collectionPageSchema({
+    name: `Digital Presence — Verified Profiles of ${site.fullName}`,
+    description: 'A complete directory of professional, freelance, social, creative, coding and publishing profiles of Sadam Husen Joban.',
+    path: '/digital-presence/',
+    base,
+    items: liveLinks.map((l) => ({ name: l.name, url: l.url })),
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+const totalProfiles = liveLinks.length + 1; // + email
+---
+
+<BaseLayout
+  title="Digital Presence — All Verified Profiles of Sadam Husen Joban"
+  description="Every verified profile of Sadam Husen Joban — LinkedIn, GitHub, Upwork, Fiverr, Instagram, Behance, Medium, Kaggle and more — organised by category."
+  schema={schema}
+  breadcrumbs={crumbs}
+  image="insights-network"
+  imageAlt="Abstract network of light trails representing a connected digital presence"
+  keywords={['Sadam Joban LinkedIn', 'Sadam Joban GitHub', 'Sadam Joban Fiverr', 'Sadam Joban Upwork', 'Sadam Joban profiles', 'Sadam Joban Instagram']}
+>
+  <PageHero
+    kicker="Digital Presence"
+    title="One identity,"
+    accent="every verified profile."
+    lede="Every professional, freelance, social, creative, coding and publishing profile in one directory. The same name, the same person — whether you are a recruiter, a client or a collaborator, this is where to find the right channel."
+    image="insights-network"
+    imageAlt="Abstract network of light trails representing a connected digital presence"
+    meta={[
+      { label: 'Verified profiles', value: `${totalProfiles}` },
+      { label: 'Categories', value: `${social.groups.length}` },
+      { label: 'Primary channel', value: 'LinkedIn' },
+      { label: 'Direct contact', value: site.email },
+    ]}
+    actions={[
+      { label: 'Email me directly', href: `mailto:${site.email}` },
+      { label: 'Back to home', href: '/', style: 'outline' },
+    ]}
+  />
+
+  <!-- Quick jump index -->
+  <section class="section-tight" aria-label="Directory categories">
+    <div class="shell">
+      <div class="jump" data-reveal="fade">
+        {social.groups.map((group) => (
+          <a href={`#${group.id}`} class="jump__item">
+            <span class="jump__count num">{String(group.links.length).padStart(2, '0')}</span>
+            {group.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory groups -->
+  <section class="section" style="padding-top:0;" aria-labelledby="directory-heading">
+    <div class="shell">
+      <h2 id="directory-heading" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Profile directory</h2>
+
+      {social.groups.map((group, gi) => (
+        <section class="group" id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <header class="group__head" data-reveal="up">
+            <div>
+              <p class="kicker">Category {String(gi + 1).padStart(2, '0')}</p>
+              <h2 id={`${group.id}-heading`} class="display-sm" style="margin-top:0.75rem;">{group.title}</h2>
+              <p class="group__desc">{group.description}</p>
+            </div>
+            <span class="group__count num">{String(group.links.length).padStart(2, '0')}</span>
+          </header>
+
+          <div class="group__grid">
+            {group.links.map((link, i) => (
+              <article class="pcard card-lift" data-reveal="up" style={`--reveal-delay:${(i % 4) * 55}ms;`}>
+                <div class="pcard__top">
+                  <span class="pcard__icon"><Icon name={link.icon} size={22} /></span>
+                  <span class="pcard__cat">{link.category}</span>
+                </div>
+                <h3 class="pcard__name">{link.name}</h3>
+                {link.handle && <p class="pcard__handle">{link.handle}</p>}
+                <p class="pcard__desc">{link.description}</p>
+                {link.url ? (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    class="pcard__link"
+                    aria-label={`Visit ${link.name} profile of ${site.fullName} (opens in a new tab)`}
+                  >
+                    Visit profile
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+                  </a>
+                ) : (
+                  <p class="pcard__note">{link.note}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <!-- Direct contact -->
+  <section class="section section--dark grain" aria-labelledby="direct-heading">
+    <div class="shell" style="position:relative;">
+      <div class="direct">
+        <div data-reveal="up">
+          <p class="kicker" style="color:var(--color-gold-bright);">Direct contact</p>
+          <h2 id="direct-heading" class="display-md" style="margin-top:1.1rem;color:#f7f4ee;">
+            The shortest route is <em class="serif-italic" style="color:var(--color-gold-bright);">email.</em>
+          </h2>
+          <p class="direct__text">
+            For project enquiries, collaboration or a quick question, email reaches me directly. If you prefer a
+            scheduled call, use the Calendly link in the freelance section above.
+          </p>
+        </div>
+        <div class="direct__cards ruled" data-reveal="up" style="--reveal-delay:120ms;">
+          <a href={`mailto:${site.email}`} class="direct-card">
+            <span class="direct-card__icon"><Icon name="gmail" size={20} /></span>
+            <span>
+              <strong>Email</strong>
+              <small>{site.email}</small>
+            </span>
+            <svg class="direct-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+          <a href={`tel:${site.phone}`} class="direct-card">
+            <span class="direct-card__icon"><Icon name="whatsapp" size={20} /></span>
+            <span>
+              <strong>Phone / WhatsApp</strong>
+              <small>{site.phoneDisplay}</small>
+            </span>
+            <svg class="direct-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Digital presence"
+    title="Found the right channel?"
+    accent="Let's talk."
+    text="Whether it is a campaign, an automation build or a creative project, a short message describing what you need is the best place to start."
+    primaryLabel="Go to contact page"
+    secondaryLabel="See the portfolio"
+    secondaryHref="/portfolio/"
+  />
+</BaseLayout>
+
+<style>
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .jump__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .jump__item:hover { border-color: var(--color-gold); color: var(--gold-ink); transform: translateY(-1px); }
+  .jump__count { font-size: 0.6875rem; color: var(--gold-ink); }
+
+  .group { padding-block: clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .group:last-child { border-bottom: 0; }
+  .group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .group__desc { margin-top: 0.85rem; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+  .group__count {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1;
+    color: var(--gold-ink);
+    opacity: 0.5;
+  }
+
+  .group__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+    gap: 1.25rem;
+  }
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--surface);
+    padding: 1.35rem 1.4rem 1.45rem;
+  }
+  .pcard__top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.1rem; }
+  .pcard__icon {
+    width: 2.65rem; height: 2.65rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--page-fg);
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.45s var(--ease-out-expo);
+  }
+  .pcard:hover .pcard__icon { color: var(--gold-ink); border-color: var(--color-gold); transform: translateY(-2px); }
+  .pcard__cat {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    text-align: right;
+  }
+  .pcard__name {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    line-height: 1.14;
+    margin-bottom: 0.25rem;
+  }
+  .pcard__handle { font-size: 0.6875rem; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.6rem; }
+  .pcard__desc { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); margin-bottom: 1.15rem; flex: 1; }
+  .pcard__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    align-self: flex-start;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    transition: gap 0.3s var(--ease-out-expo), color 0.25s ease;
+  }
+  .pcard__link svg { width: 0.9rem; height: 0.9rem; transition: transform 0.3s var(--ease-out-expo); }
+  .pcard__link:hover { gap: 0.7rem; color: var(--color-gold); }
+  .pcard__link:hover svg { transform: translate(2px, -2px); }
+  .pcard__note { font-size: 0.6875rem; color: var(--muted); opacity: 0.85; }
+
+  .direct {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .direct__text {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgb(244 241 234 / 0.72);
+    max-width: 48ch;
+  }
+  .direct__cards {
+    --cols: 1;
+    --ruled-bg: #041a31;
+    --ruled-line: rgb(232 178 104 / 0.22);
+  }
+  @media (min-width: 620px) { .direct__cards { --cols: 2; } }
+  @media (min-width: 1000px) { .direct__cards { --cols: 3; } }
+  .direct-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 1.4rem;
+    background: #041a31;
+    transition: background-color 0.35s ease;
+  }
+  .direct-card:hover { background: #0a2947; }
+  .direct-card__icon {
+    width: 2.65rem; height: 2.65rem;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    border: 1px solid rgb(232 178 104 / 0.3);
+    color: var(--color-gold-bright);
+  }
+  .direct-card strong { display: block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold-bright); margin-bottom: 0.15rem; }
+  .direct-card small { font-size: 0.9375rem; color: #f7f4ee; }
+  .direct-card__arrow { margin-left: auto; width: 1.1rem; height: 1.1rem; color: var(--color-gold-bright); transition: transform 0.3s var(--ease-out-expo); }
+  .direct-card:hover .direct-card__arrow { transform: translateX(4px); }
+  .direct-card > span:nth-child(2) { min-width: 0; }
+
+  @media (max-width: 900px) {
+    .direct { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .group__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

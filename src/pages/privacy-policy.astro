@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
+import site from '../data/site.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy-policy/' },
+];
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base)];
+const updated = '19 December 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description={`Privacy policy for ${site.fullName}'s website: what information is collected, how it is used, third-party links and how to request changes or removal.`}
+  schema={schema}
+  breadcrumbs={crumbs}
+>
+  <LegalPage
+    kicker="Legal"
+    title="Privacy Policy"
+    lede="This policy explains what information this website collects, how it is used, and the choices available to you."
+    updated={updated}
+  >
+    <h2>Overview</h2>
+    <p>
+      This website is the personal and professional site of {site.fullName}, operated from Gondal, Gujarat, India. It is
+      a static informational website. There is no user account system, no login, no comment system and no database.
+    </p>
+
+    <h2>Information you provide voluntarily</h2>
+    <p>
+      If you contact me by email, phone, WhatsApp or through a third-party platform linked from this site, you choose
+      what information to share. That information is used only to respond to your enquiry and, where relevant, to
+      deliver the work you asked about. It is not sold, rented or shared for marketing purposes.
+    </p>
+
+    <h2>Information collected automatically</h2>
+    <p>
+      This website does not run analytics, advertising pixels or tracking scripts of its own. If the site is later
+      deployed on a platform that records standard server logs — IP address, browser type, referring page and time of
+      request — those logs are used only for security and aggregate performance monitoring.
+    </p>
+
+    <h2>Cookies and local storage</h2>
+    <p>
+      The only client-side storage used is a single preference value that remembers whether you selected light or dark
+      mode. It is stored in your browser's local storage and contains no personal information. No advertising or
+      analytics cookies are set.
+    </p>
+
+    <h2>Third-party links</h2>
+    <p>
+      This site links to external profiles and platforms including LinkedIn, GitHub, Upwork, Fiverr, Instagram, Behance,
+      Medium and others. Each of those platforms operates under its own privacy policy. Once you leave this site, the
+      handling of your information is governed by the destination site's terms.
+    </p>
+
+    <h2>Embedded content and fonts</h2>
+    <p>
+      All fonts, icons, styles and images are served from this website's own domain. No third-party font, icon or
+      script services are loaded when you browse this site.
+    </p>
+
+    <h2>Children's privacy</h2>
+    <p>
+      This website is intended for professional audiences and is not directed at children. No information is knowingly
+      collected from anyone under the age of 13.
+    </p>
+
+    <h2>Your choices</h2>
+    <p>
+      You may request confirmation of, correction of, or deletion of any information you have sent me by email. Requests
+      are handled within a reasonable period and without charge.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      This policy may be updated to reflect changes in how the site operates. The date at the top of this page records
+      the most recent revision.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For any privacy question, email <a href={`mailto:${site.email}`}>{site.email}</a> or use the
+      <a href="/contact/">contact page</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>

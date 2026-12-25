@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { url } from '../lib/url';
+import { personSchema, breadcrumbSchema, faqSchema } from '../lib/schema';
+import faq from '../data/faq.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Professional FAQ', path: '/faq/' },
+];
+const allFaq = [...faq.general, ...faq.metaAds, ...faq.ai, ...faq.working];
+
+const sections = [
+  { id: 'general', title: 'General', items: faq.general },
+  { id: 'meta', title: 'Meta Ads', items: faq.metaAds },
+  { id: 'ai', title: 'AI and automation', items: faq.ai },
+  { id: 'working', title: 'Working together', items: faq.working },
+];
+
+const schema = [personSchema(base), breadcrumbSchema(crumbs, base), faqSchema(allFaq)];
+---
+
+<BaseLayout
+  title="FAQ — Working with Sadam Husen Joban"
+  description="Answers about Sadam Husen Joban: background, Meta Ads services, AI workflows, working process, timelines and how engagements begin."
+  schema={schema}
+  breadcrumbs={crumbs}
+  keywords={['Sadam Joban FAQ', 'Meta Ads questions', 'how to work with a digital marketer', 'AI marketing questions']}
+>
+  <PageHero
+    kicker="Professional FAQ"
+    title="Straight answers,"
+    accent="no sales padding."
+    lede="The questions clients, recruiters and collaborators actually ask — answered in plain language, including the ones where the honest answer is no."
+  />
+
+  <section class="section" aria-label="Frequently asked questions">
+    <div class="shell">
+      <div class="faq-layout">
+        <nav class="faq-nav" aria-label="FAQ sections">
+          <p class="faq-nav__title">Sections</p>
+          {sections.map((s) => (
+            <a href={`#${s.id}`} class="faq-nav__link">
+              {s.title}
+              <span class="num">{String(s.items.length).padStart(2, '0')}</span>
+            </a>
+          ))}
+          <a href={url('/contact/')} class="btn btn-outline" style="margin-top:1.5rem;width:100%;">Ask your own question</a>
+        </nav>
+
+        <div class="faq-sections">
+          {sections.map((section) => (
+            <section id={section.id} class="faq-section" aria-labelledby={`faq-${section.id}`}>
+              <h2 id={`faq-${section.id}`} class="display-sm" data-reveal="up">{section.title}</h2>
+              <div data-reveal="up">
+                {section.items.map((item) => (
+                  <details class="faq">
+                    <summary>
+                      <span>{item.q}</span>
+                      <span class="faq-icon" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" /></svg>
+                      </span>
+                    </summary>
+                    <div class="faq-body"><p>{item.a}</p></div>
+                  </details>
+                ))}
+                <div style="border-top:1px solid var(--rule);"></div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Still have a question?"
+    title="Ask directly —"
+    accent="it is usually faster."
+    text="If your question is not covered here, a short email will get you a specific answer rather than a brochure."
+    primaryLabel="Email me"
+    primaryHref="/contact/"
+    secondaryLabel="See digital presence"
+    secondaryHref="/digital-presence/"
+  />
+</BaseLayout>
+
+<style>
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .faq-nav {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .faq-nav__title {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.85rem;
+  }
+  .faq-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule-soft);
+    transition: color 0.25s ease, padding-left 0.3s var(--ease-out-expo);
+  }
+  .faq-nav__link:hover { color: var(--gold-ink); padding-left: 0.3rem; }
+  .faq-nav__link .num { font-size: 0.6875rem; opacity: 0.7; }
+
+  .faq-sections { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .faq-section { scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .faq-section h2 { margin-bottom: 1.25rem; }
+
+  @media (max-width: 900px) {
+    .faq-layout { grid-template-columns: minmax(0, 1fr); }
+    .faq-nav { position: static; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .faq-nav__title { width: 100%; }
+    .faq-nav__link { border: 1px solid var(--rule); border-radius: 999px; padding: 0.45rem 0.85rem; }
+    .faq-nav__link:hover { padding-left: 0.85rem; }
+  }
+</style>

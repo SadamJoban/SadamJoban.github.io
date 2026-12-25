@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { personSchema, breadcrumbSchema, serviceSchema } from '../lib/schema';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Expertise', path: '/performance-marketing/' },
+  { name: 'Performance Marketing', path: '/performance-marketing/' },
+];
+const schema = [
+  personSchema(base),
+  serviceSchema({
+    name: 'Performance Marketing & Growth Planning',
+    description: 'Growth planning, funnel design, conversion optimisation, campaign measurement and a documented optimisation methodology.',
+    path: '/performance-marketing/',
+    base,
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+
+const pillars = [
+  { icon: 'compass', title: 'Performance strategy', text: 'Where the growth will come from, which channel deserves the budget and what a success looks like in numbers the business already understands.' },
+  { icon: 'map', title: 'Growth planning', text: 'A written plan: objectives, channel roles, budget allocation, testing schedule and reporting rhythm. Reviewed monthly rather than reinvented weekly.' },
+  { icon: 'funnel', title: 'Advertising funnels', text: 'The path from first impression to confirmed enquiry mapped stage by stage, with the drop-off points identified rather than guessed.' },
+  { icon: 'gauge', title: 'Conversion optimisation', text: 'Improving what happens between click and enquiry: the landing experience, the form, the offer clarity and the reply speed.' },
+  { icon: 'ruler', title: 'Campaign measurement', text: 'Metric definitions agreed before launch, tracking verified, and reporting that distinguishes diagnostic signals from noise.' },
+  { icon: 'line-chart', title: 'Performance analysis', text: 'Reading the account over time: cost trends, creative fatigue, audience limits and whether the offer still matches the market.' },
+];
+
+const funnel = [
+  { stage: '01', title: 'Attention', text: 'Creative stops the scroll: a product, a problem or an offer shown clearly in the first seconds.', metric: 'Measured by: CTR, hook rate, frequency' },
+  { stage: '02', title: 'Interest', text: 'The ad copy and landing experience answer the obvious question — what is it, and is it for me?', metric: 'Measured by: landing view rate, time on page, scroll depth' },
+  { stage: '03', title: 'Action', text: 'The enquiry itself: form, WhatsApp message, call or direct message. This step must be tested on a real phone.', metric: 'Measured by: cost per enquiry, form completion rate' },
+  { stage: '04', title: 'Qualification', text: 'The sales conversation that turns an enquiry into a real opportunity. Reply speed matters more than most marketers admit.', metric: 'Measured by: qualified lead rate, response time' },
+  { stage: '05', title: 'Outcome', text: 'The order. This is the only number that ultimately validates the campaign.', metric: 'Measured by: cost per order, return on ad spend' },
+];
+
+const method = [
+  { step: '01', title: 'Define the outcome and the ceiling', text: 'One outcome per engagement, plus the arithmetic ceiling: what the business can afford to pay per enquiry or per order.', detail: 'Example: if one in ten enquiries becomes an order and the margin is known, the maximum cost per lead is a calculation, not an opinion.' },
+  { step: '02', title: 'Verify measurement first', text: 'Before touching a campaign, confirm that tracking works, that leads land somewhere someone reads, and that the numbers in the report are real.' },
+  { step: '03', title: 'Diagnose before prescribing', text: 'Read the account backwards — from result to cost to click to creative. Identify the single biggest constraint rather than listing ten improvements.' },
+  { step: '04', title: 'Change one variable', text: 'One change per week, logged with the date and the reasoning. Compounding small tests produces a campaign that is understood.' },
+  { step: '05', title: 'Report plainly', text: 'What ran, what it produced, what changed, what is next. Four questions, answered in a paragraph a business owner can act on.' },
+  { step: '06', title: 'Review the plan monthly', text: 'Channels, budget split and offers get reconsidered at a monthly cadence — not changed in a panic when a single week looks poor.' },
+];
+
+const metrics = [
+  { name: 'Cost per qualified enquiry', role: 'Primary metric', note: 'Spend divided by enquiries the sales side considers real. The number the engagement is judged on.' },
+  { name: 'Lead-to-order rate', role: 'Business metric', note: 'How many enquiries become orders. Bridges marketing and sales performance.' },
+  { name: 'Cost per order', role: 'Economic metric', note: 'The true test of viability once sales data is available.' },
+  { name: 'Click-through rate', role: 'Diagnostic', note: 'Indicates whether the creative interests the audience. A drop usually means creative fatigue.' },
+  { name: 'Frequency', role: 'Diagnostic', note: 'Signals audience saturation, especially on local campaigns with a defined radius.' },
+  { name: 'CPM', role: 'Context', note: 'Explains cost movements caused by market competition or audience size, not a result in itself.' },
+];
+---
+
+<BaseLayout
+  title="Performance Marketing — Growth Planning, Funnels & Measurement"
+  description="Performance marketing by Sadam Husen Joban: growth planning, advertising funnels, conversion optimisation, campaign measurement and a documented method."
+  schema={schema}
+  breadcrumbs={crumbs}
+  image="performance-analytics"
+  imageAlt="Printed marketing performance charts and analytics reports on a desk"
+  keywords={['performance marketing', 'growth planning', 'conversion optimisation', 'campaign measurement', 'marketing funnel', 'performance analysis']}
+>
+  <PageHero
+    kicker="Expertise · Performance Marketing"
+    title="A measurable path from"
+    accent="first click to confirmed order."
+    lede="Performance marketing is the discipline of connecting spending to outcomes. It is less about tactics and more about a method: define the result, verify the measurement, diagnose the constraint, change one thing, report honestly."
+    image="performance-analytics"
+    imageAlt="Printed marketing performance charts and analytics reports on a desk"
+    meta={[
+      { label: 'Primary metric', value: 'Cost per enquiry' },
+      { label: 'Cadence', value: 'Weekly review' },
+      { label: 'Channels', value: 'Meta · Google' },
+      { label: 'Output', value: 'Written plan' },
+    ]}
+    actions={[
+      { label: 'Plan a growth engagement', href: '/contact/' },
+      { label: 'See Meta Ads work', href: '/meta-ads/', style: 'outline' },
+    ]}
+  />
+
+  <section class="section" aria-labelledby="pillars-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Capabilities"
+        number="01"
+        title="Six pillars of"
+        accent="performance work."
+        lede="Each pillar exists to answer one question — and together they form the loop that a marketing account runs on."
+      />
+      <FeatureGrid items={pillars} columns={3} numbered />
+    </div>
+  </section>
+
+  <section class="section section--dark grain" aria-labelledby="funnel-heading">
+    <div class="shell" style="position:relative;">
+      <SectionHead
+        kicker="Advertising funnels"
+        number="02"
+        title="Where the enquiry"
+        accent="is actually won or lost."
+        lede="Every funnel has a weakest stage. Diagnosing which one — rather than improving everything slightly — is what moves cost per enquiry."
+        tone="dark"
+      />
+      <div class="funnel ruled">
+        {funnel.map((stage, i) => (
+          <article class="funnel__stage" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <div class="funnel__head">
+              <span class="funnel__num num">{stage.stage}</span>
+              <h3>{stage.title}</h3>
+            </div>
+            <p>{stage.text}</p>
+            <p class="funnel__metric">{stage.metric}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="method-heading">
+    <div class="shell">
+      <div class="method-grid">
+        <div data-reveal="up">
+          <p class="kicker">Optimisation methodology</p>
+          <h2 id="method-heading" class="display-md" style="margin-top:1.1rem;">
+            How the work is <em class="serif-italic" style="color:var(--gold-ink);">actually run.</em>
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            The method is intentionally unglamorous. Its value is that it can be repeated, explained and audited — and it
+            prevents the most common failure in performance marketing: changing everything at once.
+          </p>
+          <p class="prose-body" style="margin-top:1.1rem;">
+            It also protects against the second most common failure: trusting a dashboard without checking whether the
+            measurement behind it is real.
+          </p>
+        </div>
+        <div data-reveal="up" style="--reveal-delay:100ms;">
+          <ProcessSteps steps={method} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="metrics-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Campaign measurement"
+        number="03"
+        title="Which numbers matter,"
+        accent="and which are noise."
+        lede="A short metric map. Not every number in a dashboard deserves a decision — and some numbers explain others."
+      />
+      <div class="table-wrap" data-reveal="up">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Role</th>
+              <th scope="col">How it is used</th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((m) => (
+              <tr>
+                <td>{m.name}</td>
+                <td><span class="role-pill">{m.role}</span></td>
+                <td>{m.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="prose-body" style="margin-top:1.75rem;max-width:66ch;">
+        One rule above all others: if the salesperson handling enquiries says the leads are poor, the campaign is not
+        working — whatever the dashboard reports. Lead quality is the metric that cannot be optimised away.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="analysis-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Performance analysis"
+        number="04"
+        title="What gets reviewed,"
+        accent="and how often."
+        lede="Three clocks keep a campaign managed: daily checks, a weekly decision, and a monthly re-think of the plan."
+      />
+      <div class="cadence">
+        {[
+          { title: 'Daily', time: '5 minutes', items: ['Spend is delivering as expected', 'No disapproved or rejected ads', 'Tracking not broken', 'Enquiries are being answered'] },
+          { title: 'Weekly', time: '30 minutes', items: ['Cost per qualified enquiry', 'Creative performance by idea', 'Audience overlap and frequency', 'One change to test next week'] },
+          { title: 'Monthly', time: '1 hour', items: ['Cost trend across weeks', 'Lead quality feedback from sales', 'Offer competitiveness', 'Budget and channel reallocation'] },
+        ].map((c, i) => (
+          <article class="cadence__card" data-reveal="up" style={`--reveal-delay:${i * 80}ms;`}>
+            <div class="cadence__head">
+              <h3>{c.title}</h3>
+              <span class="cadence__time">{c.time}</span>
+            </div>
+            <ul>
+              {c.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Performance marketing"
+    title="Let's find the one constraint"
+    accent="worth fixing first."
+    text="Share your current numbers — spend, enquiries, orders — and I will tell you where I think the biggest constraint sits and what I would test first."
+    primaryLabel="Request a growth review"
+    secondaryLabel="Read the insights"
+    secondaryHref="/insights/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+
+  .funnel {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    --cols: 1;
+    --ruled-bg: #041a31;
+    --ruled-line: rgb(232 178 104 / 0.22);
+  }
+  @media (min-width: 560px) { .funnel { --cols: 2; } }
+  @media (min-width: 1020px) { .funnel { --cols: 5; } }
+  .funnel__stage {
+    background: #041a31;
+    padding: clamp(1.4rem, 2.4vw, 1.9rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .funnel__head { display: flex; align-items: baseline; gap: 0.75rem; }
+  .funnel__num { font-size: 0.9375rem; color: var(--color-gold-bright); }
+  .funnel__stage h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: #f7f4ee;
+  }
+  .funnel__stage p { font-size: 0.875rem; line-height: 1.62; color: rgb(244 241 234 / 0.68); }
+  .funnel__metric {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgb(232 178 104 / 0.18);
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-bright) !important;
+  }
+
+  .method-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .table-wrap { overflow-x: auto; margin-top: clamp(2rem, 4vw, 3rem); }
+  .role-pill {
+    display: inline-block;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgb(192 138 62 / 0.35);
+    color: var(--gold-ink);
+    white-space: nowrap;
+  }
+
+  .cadence {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+  }
+  .cadence__card {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.6rem;
+    background: var(--surface);
+  }
+  .cadence__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cadence__head h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .cadence__time {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .cadence__card ul { display: grid; gap: 0.55rem; }
+  .cadence__card li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .cadence__card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 4px; height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  @media (max-width: 900px) {
+    .method-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

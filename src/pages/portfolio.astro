@@ -1,0 +1,501 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveImage } from '../lib/images';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { personSchema, breadcrumbSchema, collectionPageSchema } from '../lib/schema';
+import site from '../data/site.json';
+import projects from '../data/projects.json';
+
+const base = import.meta.env.BASE_URL || '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Portfolio', path: '/portfolio/' },
+];
+const schema = [
+  personSchema(base),
+  collectionPageSchema({
+    name: 'Portfolio — Projects and Systems by Sadam Husen Joban',
+    description: 'Selected projects across Meta advertising, performance marketing, automation, CRM systems, AI creative production and web development.',
+    path: '/portfolio/',
+    base,
+    items: projects.projects.map((p) => ({
+      name: p.title,
+      url: `${site.urls.canonicalBase.replace(/\/+$/, '')}${base}portfolio/#${p.id}`,
+    })),
+  }),
+  breadcrumbSchema(crumbs, base),
+];
+
+const featured = projects.projects.filter((p) => p.featured);
+const cats = projects.categories;
+---
+
+<BaseLayout
+  title="Portfolio — Meta Ads, Automation, CRM & AI Projects"
+  description="Selected work by Sadam Husen Joban: Meta lead campaigns, a Google Sheets CRM, lead automation, AI creative pipelines and browser automation tools."
+  schema={schema}
+  breadcrumbs={crumbs}
+  image="automation-code"
+  imageAlt="Code editor on a screen representing workflow automation scripts"
+  keywords={['Sadam Joban portfolio', 'Meta Ads projects', 'automation projects', 'Google Sheets CRM', 'AI creative portfolio']}
+>
+  <PageHero
+    kicker="Portfolio"
+    title="Work that solved"
+    accent="a specific problem."
+    lede="Every project here started as something concrete: a repetitive task, a manual process, a marketing gap or an enquiry flow that lost leads. Each entry documents the objective, the approach and what the outcome actually was."
+    meta={[
+      { label: 'Projects', value: `${projects.projects.length} documented` },
+      { label: 'Categories', value: `${cats.length - 1} areas` },
+      { label: 'Focus', value: 'Practical outcomes' },
+    ]}
+    actions={[
+      { label: 'Discuss a project', href: '/contact/' },
+      { label: 'See the skills behind it', href: '/skills/', style: 'outline' },
+    ]}
+  />
+
+  <!-- Featured work -->
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Featured"
+        number="01"
+        title="Projects that"
+        accent="carry the most weight."
+        lede="These are the builds in active use or with a clearly documented outcome."
+      />
+      <div class="feat-grid">
+        {featured.map((p, i) => (
+          <article class="feat-card" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+            <div class="feat-card__media">
+              <img src={resolveImage(p.image, p.title).small} alt={p.title} width="800" height="500" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="feat-card__tag">{p.categoryLabel}</span>
+            </div>
+            <div class="feat-card__body">
+              <div class="feat-card__meta">
+                <span>{p.year}</span>
+                <span aria-hidden="true">·</span>
+                <span>{p.role}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.summary}</p>
+              {p.metric && (
+                <p class="feat-card__metric">
+                  <strong class="num">{p.metric.value}</strong>
+                  <span>{p.metric.label}</span>
+                </p>
+              )}
+              <a href={`#${p.id}`} class="link-arrow">
+                Read the case study
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7" /></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Project gallery with filter -->
+  <section class="section section--alt" aria-labelledby="gallery-heading">
+    <div class="shell">
+      <div class="split-head">
+        <SectionHead
+          kicker="Project gallery"
+          number="02"
+          title="Every documented project,"
+          accent="filterable."
+          lede="Filter by category to see the work most relevant to you."
+        />
+        <p class="result-count" data-result-count aria-live="polite">{projects.projects.length} projects</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        {cats.map((cat, i) => (
+          <button type="button" class="filter" data-filter={cat.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="gallery">
+        {projects.projects.map((p, i) => (
+          <article
+            class="g-card card-lift"
+            data-project-card
+            data-project-category={p.category}
+            data-reveal="up"
+            style={`--reveal-delay:${(i % 3) * 60}ms;`}
+          >
+            <a href={`#${p.id}`} class="g-card__link">
+              <div class="g-card__media">
+                <img src={resolveImage(p.image, p.title).small} alt={p.title} width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="g-card__body">
+                <p class="g-card__cat">{p.categoryLabel}</p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <div class="g-card__tags">
+                  {p.tags.slice(0, 3).map((t) => <span>{t}</span>)}
+                </div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies -->
+  <section class="section" aria-labelledby="cases-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Case studies"
+        number="03"
+        title="Objective, method,"
+        accent="outcome."
+        lede="The full detail behind each project — what the problem was, how it was approached, and what changed."
+      />
+      <div class="cases">
+        {projects.projects.map((p) => (
+          <article class="case" id={p.id} data-reveal="up">
+            <header class="case__head">
+              <div>
+                <p class="case__cat">{p.categoryLabel} · {p.year}</p>
+                <h3 class="case__title">{p.title}</h3>
+                <p class="case__summary">{p.summary}</p>
+              </div>
+              <div class="case__status">
+                <span class="case__status-dot" aria-hidden="true"></span>
+                {p.status}
+              </div>
+            </header>
+
+            <div class="case__grid">
+              <div class="case__block">
+                <p class="case__label">Objective</p>
+                <p class="case__text">{p.objective}</p>
+              </div>
+              <div class="case__block">
+                <p class="case__label">Execution methodology</p>
+                <ol class="case__steps">
+                  {p.approach.map((step) => <li>{step}</li>)}
+                </ol>
+              </div>
+              <div class="case__block">
+                <p class="case__label">Documented outcome</p>
+                <p class="case__text">{p.outcome}</p>
+                {p.highlights && (
+                  <ul class="case__highlights">
+                    {p.highlights.map((h) => (
+                      <li><Icon name="check" size={13} /> {h}</li>
+                    ))}
+                  </ul>
+                )}
+                <p class="case__role">Role: {p.role}</p>
+              </div>
+            </div>
+
+            <div class="case__media">
+              <img src={resolveImage(p.image, p.title).small} alt={p.title} width="800" height="500" loading="lazy" decoding="async" />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    kicker="Portfolio"
+    title="Have a process that"
+    accent="should work better?"
+    text="Most of these projects started with someone describing a task they were tired of repeating. If that sounds familiar, it is a good place to begin."
+    primaryLabel="Describe your project"
+    secondaryLabel="See digital presence"
+    secondaryHref="/digital-presence/"
+  />
+</BaseLayout>
+
+<style>
+  .section--alt { background: var(--surface-2); }
+
+  .feat-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .feat-card {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.4s ease;
+  }
+  .feat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lift-lg);
+    border-color: rgb(192 138 62 / 0.45);
+  }
+  .feat-card__media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+  .feat-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out-expo); }
+  .feat-card:hover .feat-card__media img { transform: scale(1.05); }
+  .feat-card__tag {
+    position: absolute;
+    left: 0.9rem;
+    top: 0.9rem;
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(4 26 49 / 0.82);
+    color: var(--color-gold-pale);
+    backdrop-filter: blur(6px);
+  }
+  .feat-card__body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .feat-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.7rem;
+  }
+  .feat-card__meta span[aria-hidden] { opacity: 0.5; }
+  .feat-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+    line-height: 1.14;
+    margin-bottom: 0.6rem;
+  }
+  .feat-card p { font-size: 0.9rem; line-height: 1.62; color: var(--muted); }
+  .feat-card__metric {
+    margin-top: 1.1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  .feat-card__metric strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--gold-ink);
+    line-height: 1;
+  }
+  .feat-card__metric span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .feat-card .link-arrow { margin-top: 1.2rem; align-self: flex-start; }
+
+  .split-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .result-count {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .filters {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .filter:hover { border-color: var(--color-gold); color: var(--gold-ink); }
+  .filter[aria-pressed='true'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #f7f4ee;
+  }
+  [data-theme='dark'] .filter[aria-pressed='true'] {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: #1a1206;
+  }
+
+  .gallery {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.25rem;
+  }
+  .g-card {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--page-bg);
+  }
+  .g-card__link { display: block; height: 100%; }
+  .g-card__media { aspect-ratio: 16 / 10; overflow: hidden; }
+  .g-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out-expo); }
+  .g-card:hover .g-card__media img { transform: scale(1.05); }
+  .g-card__body { padding: 1.25rem 1.3rem 1.4rem; }
+  .g-card__cat {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.5rem;
+  }
+  .g-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.16;
+    margin-bottom: 0.5rem;
+  }
+  .g-card p { font-size: 0.8125rem; line-height: 1.6; color: var(--muted); }
+  .g-card__tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .g-card__tags span {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  .cases { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .case {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+  .case:last-child { border-bottom: 1px solid var(--rule); }
+  .case__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .case__cat {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.7rem;
+  }
+  .case__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.08;
+    margin-bottom: 0.7rem;
+    max-width: 26ch;
+  }
+  .case__summary { font-size: 1rem; line-height: 1.65; color: var(--muted); max-width: 60ch; }
+  .case__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .case__status-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--color-gold);
+    box-shadow: 0 0 0 3px rgb(192 138 62 / 0.18);
+  }
+  .case__grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+  .case__label {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .case__text { font-size: 0.9rem; line-height: 1.68; color: var(--muted); }
+  .case__steps { list-style: none; padding: 0; display: grid; gap: 0.65rem; counter-reset: step; }
+  .case__steps li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: 0.875rem;
+    line-height: 1.62;
+    color: var(--muted);
+    counter-increment: step;
+  }
+  .case__steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    color: var(--gold-ink);
+  }
+  .case__highlights { margin-top: 1.1rem; display: grid; gap: 0.45rem; }
+  .case__highlights li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.8125rem;
+    color: var(--page-fg);
+    line-height: 1.5;
+  }
+  .case__highlights :global(.icon) { color: var(--color-gold); margin-top: 0.15rem; }
+  .case__role {
+    margin-top: 1.1rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .case__media {
+    margin-top: 2rem;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 21 / 7;
+  }
+  .case__media img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) {
+    .case__media { aspect-ratio: 16 / 9; }
+  }
+</style>

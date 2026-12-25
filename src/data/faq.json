@@ -1,0 +1,78 @@
+{
+  "general": [
+    {
+      "q": "Who is Sadam Husen Joban?",
+      "a": "Sadam Husen Joban is a digital marketing professional and AI specialist from Gondal, Gujarat, India. He works as a Meta Ads specialist and performance marketer, and applies AI tools and automation to creative production, lead management and business operations. He is currently responsible for digital marketing, AI content, CRM and online business operations at Super Fabrication."
+    },
+    {
+      "q": "What does Sadam Husen Joban specialise in?",
+      "a": "The primary specialisations are Meta advertising (Facebook and Instagram campaigns), performance marketing and digital growth strategy. Applied AI is a second strong area: prompt engineering, AI visual production and AI-assisted workflows for marketing."
+    },
+    {
+      "q": "Where is Sadam Husen Joban based, and does he work remotely?",
+      "a": "He is based in Gondal, Gujarat, India (IST, UTC+5:30) and works remotely with clients in India and internationally. Communication is available in English, Hindi and Gujarati."
+    },
+    {
+      "q": "Is Sadam Husen Joban available for freelance projects?",
+      "a": "Yes. He takes on freelance campaign management, performance marketing support, AI creative production and automation or CRM builds. The fastest way to start is an email to sadamjoban786@gmail.com with a short description of the business and the goal."
+    },
+    {
+      "q": "What is the difference between the Meta Ads, Performance Marketing and Digital Marketing pages?",
+      "a": "The Meta Ads page covers Facebook and Instagram campaign work in detail. Performance Marketing covers the measurement and optimisation method across channels. Digital Marketing covers the wider system around campaigns: strategy, social media, listings, local visibility and lead handling."
+    },
+    {
+      "q": "Does Sadam Husen Joban build websites as well?",
+      "a": "Yes, through AI-assisted development. He builds business sites, portfolio sites, landing pages and small web tools using HTML, CSS, JavaScript and modern static frameworks. This website itself is an example of that workflow."
+    }
+  ],
+  "metaAds": [
+    {
+      "q": "Which Meta campaign objectives do you work with?",
+      "a": "Lead generation, traffic, engagement, messages (including WhatsApp click-to-message) and sales-oriented campaigns where a working e-commerce or enquiry flow exists. The objective is chosen from the business goal, not from habit."
+    },
+    {
+      "q": "Do you create the ad creatives as well?",
+      "a": "Yes. Creative is usually the biggest variable in a Meta campaign, so image and video production is part of the work: AI-generated product visuals, edited short-form video and written ad copy with a clear offer."
+    },
+    {
+      "q": "How is campaign performance tracked?",
+      "a": "Meta Pixel and conversion events are configured for the relevant actions, and results are reviewed in Ads Manager against the campaign objective. Reporting is written in plain language: what happened, why it likely happened and what to change next."
+    },
+    {
+      "q": "How long before a Meta campaign produces results?",
+      "a": "Lead campaigns often produce their first enquiries within days of going live, but reliable comparisons need enough delivery data to leave the learning phase. Judgements are made on accumulated data, not on the first day's numbers."
+    }
+  ],
+  "ai": [
+    {
+      "q": "How do you use AI in marketing work?",
+      "a": "For production: ad creatives, product visuals, image editing, video editing support, AI voice, copywriting and prompt systems that make repeatable output faster. AI is used where it saves time or improves quality — not as a substitute for strategy."
+    },
+    {
+      "q": "What is prompt engineering in your workflow?",
+      "a": "It is the practice of writing detailed, structured instructions so an AI tool produces consistent and usable output. Reusable master prompts are maintained for text, image, video, document and web development tasks."
+    },
+    {
+      "q": "Do you work with open-source AI projects?",
+      "a": "Yes. Google Colab is used to run open-source projects and custom scripts for image upscaling, video processing, audio generation and related experiments."
+    }
+  ],
+  "working": [
+    {
+      "q": "How do you start working with a new client?",
+      "a": "With a short discovery conversation: what the business sells, who buys it, what the current enquiry flow looks like and what result matters. From there a plan is written covering campaign structure, creative, tracking and reporting."
+    },
+    {
+      "q": "What do you need from a client to begin?",
+      "a": "Access to the relevant ad account or business profile, product details and images, pricing or offer details, and clarity on the target location and customer. If an ad account does not exist yet, setup is part of the engagement."
+    },
+    {
+      "q": "How do you report progress?",
+      "a": "With a simple reporting rhythm — a written summary of what ran, what it produced and what changes are recommended next. Reports are designed to be read by a business owner, not only by a marketer."
+    },
+    {
+      "q": "Do you guarantee specific results?",
+      "a": "No. Advertising performance depends on product, market, pricing, offer and budget as well as campaign quality. What can be promised is a disciplined process: clear objectives, honest measurement and continuous improvement based on evidence."
+    }
+  ]
+}

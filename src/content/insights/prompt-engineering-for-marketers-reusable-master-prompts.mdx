@@ -1,0 +1,87 @@
+---
+title: 'Prompt Engineering for Marketers: Building Reusable Master Prompts'
+seoTitle: 'Prompt Engineering for Marketers: Master Prompts'
+description: 'Why short AI prompts give inconsistent marketing output, and how structured master prompts for images, video, copy and docs hold quality across a campaign.'
+publishDate: 2026-10-06
+category: 'AI Tools'
+tags: ['Prompt Engineering', 'AI Marketing', 'Generative AI', 'Creative Production']
+readingTime: '8 min read'
+featured: true
+image: 'ai-network'
+imageAlt: 'Abstract network of connected nodes representing applied AI workflows'
+---
+
+Most marketers using AI tools are typing requests, not designing instructions. A one-line prompt like "make an ad creative for an industrial product" produces something different every time, and rarely something usable. The output is not the tool's fault — the brief was three words long.
+
+The fix is a master prompt: a structured instruction set that can be reused across a campaign and still produce consistent output. This is how I build them.
+
+## What a master prompt actually contains
+
+A master prompt is not a longer sentence. It is a set of defined fields, each of which removes one source of randomness.
+
+| Section | What it fixes | Example field |
+| --- | --- | --- |
+| Role | Who the AI is acting as | "Act as a senior performance creative director" |
+| Objective | The single purpose of the output | "Produce one square ad visual for a lead campaign" |
+| Context | Product, audience, platform | "Industrial fabrication, B2B buyers, Instagram feed" |
+| Constraints | What must and must not happen | "No text overlays, product dimensions preserved exactly" |
+| Format | Output shape and dimensions | "1080×1080, 4:5 optional, PNG" |
+| Quality bar | What makes it acceptable | "Realistic metal texture, even lighting, no artificial sheen" |
+| Rejection rules | What to avoid | "No fantasy lighting, no changed product shape" |
+
+Once these fields exist, the prompt can be reused with different context for every product, every campaign and every platform. The structure carries the quality; the variable fields carry the work.
+
+## Three examples of what changes between prompt types
+
+**Image prompts** need material realism and composition control. For industrial product photography I specify the material, the lighting direction, the camera angle and a strict instruction to preserve structure. I also state what the image must *not* look like — it is easier to reject "airbrushed plastic sheen" than to describe the correct metal finish in words.
+
+**Video prompts** need motion and duration discipline. A useful prompt defines the scene, the camera movement, the subject action, the duration and the purpose (hook, product demo, offer). Without a duration constraint the model will improvise, and the result will not cut cleanly into an edit.
+
+**Copy prompts** need voice, structure and length instructions in that order. Audience awareness comes next — the same offer reads differently to an industrial buyer and a retail customer. Then the format: caption, ad headline, product description, email subject. The output improves dramatically when the prompt defines the skeleton instead of asking for "good copy".
+
+## Iterate the prompt, not the output
+
+The most common mistake is regenerating the output repeatedly and hoping for a better one. The productive move is to look at what went wrong in the output, then change the prompt so that mistake becomes impossible.
+
+- Output drifts off-brand → add a voice definition and two acceptable/rejected examples.
+- Output is too long → specify a hard word count or structure.
+- Output invents details → add an explicit prohibition and a "state uncertainty" instruction.
+- Output varies between runs → reduce the number of goals per prompt; split it into two prompts.
+
+A prompt that has been improved three times is an asset. The same prompt saved in a folder with a name like `product-visual-industrial-v3` saves hours across the life of a business.
+
+## Keep a prompt library
+
+This is the part that separates casual AI use from a workflow. I keep prompts organised by output type:
+
+- **Product visuals** — clean, realistic, specification-preserving.
+- **Campaign creatives** — promotional, text-safe space reserved.
+- **Video scripts and scene briefs** — hook, product, offer, CTA.
+- **Business documents** — quotations, brochures, product catalogues.
+- **Web and landing page briefs** — structure, sections, metadata.
+
+Each entry records what the prompt is for, the recommended tool, and a note on what it does badly. The last field is the one people skip and it matters most: a prompt that fails predictably is still useful if you know where the failure is.
+
+## Where prompts should not be used
+
+AI output that has not been checked is a liability. Prompt quality does not remove the need for judgement in three places:
+
+1. **Anything factual about your product.** Dimensions, tolerances, materials and technical claims must come from the business, not from a model.
+2. **Anything a buyer will rely on.** Prices, delivery promises and certifications. Verify.
+3. **Anything representing the brand to a customer.** A generated image that misrepresents the product will damage trust faster than a plain photo would have built it.
+
+For product photography this is particularly important. If a customer orders based on an image that changed the product's actual structure, the problem is no longer aesthetic. My rule is simple: AI may improve presentation, never the product.
+
+## A small example structure
+
+Here is the skeleton I reuse for product visuals, stripped of the specific context:
+
+> Act as a product photographer for an industrial manufacturer. Create one clean studio image of the specified product. Preserve the product's shape, proportions, mechanical details and surface finish exactly. Improve lighting to even, soft studio light. Remove background clutter. Do not add text. Do not change colour, add sheen, or smooth the metal texture into plastic. Output square, 1080×1080.
+
+Everything after the first sentence is a constraint that prevents a specific failure. That is what a master prompt is: a list of hard-won constraints, reusable across every product.
+
+## Where this fits into the wider workflow
+
+Prompt engineering is a production skill, not a strategy. It makes creative output faster and more consistent once the strategy exists. In my work that means AI covers the asset production layer of a campaign — visuals, edits, captions, scripts — while campaign structure and measurement stay with a human making judgement calls.
+
+The [AI specialist page](/ai-specialist/) covers the wider practice, and the [portfolio](/portfolio/) has examples of the production work this produces.

@@ -1,0 +1,1345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveImage } from '../lib/images';
+import PortraitStage from '../components/PortraitStage.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import InsightCard from '../components/InsightCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+import { personSchema, websiteSchema, profilePageSchema } from '../lib/schema';
+import site from '../data/site.json';
+import services from '../data/services.json';
+import projects from '../data/projects.json';
+import experience from '../data/experience.json';
+import skills from '../data/skills.json';
+import social from '../data/social-links.json';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL || '/';
+const articles = (await getCollection('insights', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3);
+
+const featuredProjects = projects.projects.filter((p) => p.featured).slice(0, 4);
+const allLinks = social.groups.flatMap((g) => g.links);
+const profileCount = allLinks.filter((l) => l.url).length + 1; // + email
+
+const facts = [
+  { value: '6', label: 'Core professional roles', detail: 'Meta Ads, performance, digital marketing, AI, research, growth strategy' },
+  { value: '50+', label: 'Platforms worked across', detail: 'Advertising, marketplaces, AI tools, workspace and creative software' },
+  { value: '3', label: 'Languages', detail: 'English, Hindi and Gujarati' },
+  { value: String(profileCount), label: 'Verified profiles', detail: 'Listed on the Digital Presence directory' },
+];
+
+const schema = [personSchema(base), websiteSchema(base), profilePageSchema('/', base)];
+---
+
+<BaseLayout
+  title={`${site.fullName} — Meta Ads & Performance Marketing`}
+  description={site.seo.defaultDescription}
+  type="profile"
+  schema={schema}
+  imageAlt={`${site.fullName} — Meta Ads specialist, performance marketer and AI specialist`}
+>
+  <!-- ===================================================================
+       HERO
+       =================================================================== -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid-lines"></div>
+      <div class="hero__spot hero__spot--gold"></div>
+      <div class="hero__spot hero__spot--navy"></div>
+    </div>
+
+    <div class="shell" style="position:relative;">
+      <div class="hero__layout">
+        <div class="hero__copy">
+          <p class="kicker hero__kicker" data-reveal="fade">
+            <span class="hero__dot" aria-hidden="true"></span>
+            Gondal, Gujarat, India · Available for select projects
+          </p>
+
+          <h1 id="hero-heading" class="display-xl hero__title">
+            <span class="line-mask" style="--line-delay:80ms;"><span>Sadam Husen</span></span>
+            <span class="line-mask" style="--line-delay:200ms;"><span><em class="serif-italic hero__name-accent">Joban.</em></span></span>
+          </h1>
+
+          <div class="hero__role-strip" data-reveal="up" style="--reveal-delay:420ms;">
+            <span class="hero__role-main">Meta Ads Specialist</span>
+            <span aria-hidden="true">·</span>
+            <span>Performance Marketer</span>
+            <span aria-hidden="true">·</span>
+            <span>AI Specialist</span>
+          </div>
+
+          <p class="hero__intro" data-reveal="up" style="--reveal-delay:520ms;">
+            {site.heroIntro}
+          </p>
+
+          <div class="hero__actions" data-reveal="up" style="--reveal-delay:620ms;">
+            <a href={url('/contact/')} class="btn btn-primary">
+              Work with me
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </a>
+            <a href={url('/portfolio/')} class="btn btn-outline">See selected work</a>
+          </div>
+
+          <ul class="hero__proof" data-reveal="up" style="--reveal-delay:720ms;">
+            <li><Icon name="target" size={16} /> <span>Campaigns built around objectives, not vanity metrics</span></li>
+            <li><Icon name="sparkles" size={16} /> <span>AI used for production speed, not shortcuts</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__figure" data-reveal="scale" style="--reveal-delay:220ms;">
+          <PortraitStage size="hero" priority />
+          <div class="hero__badge hero__badge--tl" aria-hidden="true">
+            <span class="num">Meta Ads</span>
+            <small>Facebook · Instagram</small>
+          </div>
+          <div class="hero__badge hero__badge--br" aria-hidden="true">
+            <span class="num">AI Workflows</span>
+            <small>Prompt · Creative · Automation</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fact strip -->
+      <dl class="hero__facts ruled" data-reveal="up" style="--reveal-delay:820ms;">
+        {facts.map((f) => (
+          <div>
+            <dt class="num">{f.value}</dt>
+            <dd>
+              <strong>{f.label}</strong>
+              <span>{f.detail}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MARQUEE — capability strip
+       =================================================================== -->
+  <div class="strip" aria-hidden="true">
+    <div class="marquee">
+      {[0, 1].map(() => (
+        <div class="marquee__track">
+          {['Meta Ads', 'Facebook & Instagram Campaigns', 'Performance Marketing', 'Conversion Tracking', 'AI Prompt Engineering', 'Google Sheets CRM', 'Browser Automation', 'Lead Generation', 'Creative Production', 'Growth Strategy'].map((item) => (
+            <span class="strip__item">
+              <span class="strip__dot"></span>
+              {item}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       POSITIONING / ABOUT INTRO
+       =================================================================== -->
+  <section class="section" aria-labelledby="positioning-heading">
+    <div class="shell">
+      <div class="pos-grid">
+        <div data-reveal="up">
+          <p class="kicker">Positioning</p>
+          <h2 id="positioning-heading" class="display-md" style="margin-top:1.1rem;">
+            A marketer who reads the data <em class="serif-italic" style="color:var(--gold-ink);">and</em> builds the creative.
+          </h2>
+        </div>
+        <div data-reveal="up" style="--reveal-delay:120ms;">
+          <p class="pos-lede">
+            Most campaigns fail in the gap between strategy and production. I work in both: planning Meta advertising and
+            performance marketing, then producing the creative, copy and tracking that make the plan executable.
+          </p>
+          <p class="prose-body" style="margin-top:1.2rem;">
+            My work sits inside a real operating business — an industrial fabrication company where leads arrive by
+            phone, WhatsApp and marketplace, orders move through production and dispatch, and every enquiry has to be
+            tracked. That context shapes how I approach marketing: clear objectives, honest measurement, and systems
+            that survive a busy week.
+          </p>
+          <div class="pos-points">
+            <div class="pos-point">
+              <span class="pos-point__mark" aria-hidden="true"></span>
+              <div>
+                <h3>Performance first</h3>
+                <p>Campaign structure, audiences, budget and creative decisions are tied to one measurable business outcome.</p>
+              </div>
+            </div>
+            <div class="pos-point">
+              <span class="pos-point__mark" aria-hidden="true"></span>
+              <div>
+                <h3>AI as a production layer</h3>
+                <p>Prompt systems, AI visuals and assisted video compress the time between an idea and a finished asset.</p>
+              </div>
+            </div>
+            <div class="pos-point">
+              <span class="pos-point__mark" aria-hidden="true"></span>
+              <div>
+                <h3>Systems that hold</h3>
+                <p>Leads, orders and reporting live in structured sheets and automation, so nothing depends on memory.</p>
+              </div>
+            </div>
+          </div>
+          <a href={url('/about/')} class="link-arrow" style="margin-top:2rem;">
+            Read the full profile
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       EXPERTISE OVERVIEW — sticky scrollytelling
+       =================================================================== -->
+  <section class="section expertise" aria-labelledby="expertise-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Core expertise"
+        number="01"
+        title="Four disciplines,"
+        accent="one working system."
+        lede="Meta advertising and performance marketing lead the work. Digital marketing is the wider craft around it, and applied AI is the production advantage inside it."
+      />
+
+      <div class="exp-grid">
+        <div class="exp-sticky" data-reveal="up">
+          <div class="exp-panel panel-dark grain">
+            <div class="exp-panel__glow" aria-hidden="true"></div>
+            <p class="kicker" style="color:var(--color-gold-bright);">Working principle</p>
+            <blockquote class="exp-quote">
+              “A campaign is a hypothesis. The account structure, the audience, the creative and the
+              <em class="serif-italic" style="color:var(--color-gold-bright);">offer</em> are all variables — and only one of them should change at a time.”
+            </blockquote>
+            <p class="exp-attrib">— {site.fullName}</p>
+            <div class="exp-panel__tags">
+              {['Objective-led structure', 'Creative testing', 'Clean tracking', 'Plain reporting'].map((t) => (
+                <span>{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-list">
+          {services.services.map((service, i) => (
+            <article class="exp-row" data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+              <div class="exp-row__head">
+                <span class="exp-row__num num">{service.number}</span>
+                <div>
+                  <p class="exp-row__kicker">{service.kicker}</p>
+                  <h3 class="exp-row__title">{service.title}</h3>
+                </div>
+                <span class="exp-row__icon"><Icon name={service.icon} size={24} /></span>
+              </div>
+              <p class="exp-row__text">{service.summary}</p>
+              <ul class="exp-row__outcomes">
+                {service.outcomes.slice(0, 4).map((o) => (
+                  <li><Icon name="check" size={13} /> {o}</li>
+                ))}
+              </ul>
+              {service.href && (
+                <a href={url(service.href)} class="link-arrow" aria-label={`More about ${service.title}`}>
+                  Explore {service.shortTitle}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       FEATURED SERVICES
+       =================================================================== -->
+  <section class="section section--alt" aria-labelledby="services-heading">
+    <div class="shell">
+      <div class="split-head">
+        <SectionHead
+          kicker="Services"
+          number="02"
+          title="What I can take on"
+          accent="for your business."
+          lede="Engagements are structured around a specific outcome — more qualified enquiries, a working campaign, a cleaner lead system, or creative that is ready to run."
+        />
+        <a href={url('/contact/')} class="link-arrow split-head__link">
+          Discuss a project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="svc-grid">
+        {services.services.map((service, i) => (
+          <ServiceCard
+            number={service.number}
+            title={service.title}
+            kicker={service.kicker}
+            tagline={service.tagline}
+            href={service.href ?? '/contact/'}
+            icon={service.icon}
+            index={i}
+          />
+        ))}
+        <article class="svc-cta" data-reveal="up" style="--reveal-delay:420ms;">
+          <p class="kicker">Not sure where to start?</p>
+          <h3>Tell me the problem,<br /><em class="serif-italic" style="color:var(--color-gold-bright);">not the service.</em></h3>
+          <p>
+            Most clients arrive with a symptom — leads are slow, creative is stale, nothing is tracked. A short
+            conversation is usually enough to work out which of the five areas above is the real starting point.
+          </p>
+          <a href={url('/contact/')} class="btn btn-gold">
+            Describe your situation
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PROFESSIONAL JOURNEY — timeline
+       =================================================================== -->
+  <section class="section" aria-labelledby="journey-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Professional journey"
+        number="03"
+        title="Practical work,"
+        accent="documented honestly."
+        lede="A short timeline of where the experience comes from — a live business role, independent project work and a long self-directed learning track."
+      />
+
+      <div class="timeline" data-timeline>
+        <div class="timeline-rail" aria-hidden="true"><div class="timeline-rail__fill"></div></div>
+        {experience.timeline.map((item, i) => (
+          <article class="timeline-item" data-reveal="up" style={`--reveal-delay:${i * 80}ms;`}>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-item__body">
+              <p class="timeline-item__period">{item.period}</p>
+              <h3 class="timeline-item__role">{item.role}</h3>
+              <p class="timeline-item__org">{item.company} · {item.location}</p>
+              <p class="timeline-item__summary">{item.summary}</p>
+              <ul class="timeline-item__tags">
+                {item.skills.slice(0, 5).map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <a href={url('/experience/')} class="link-arrow">
+          Full experience and education
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       SELECTED WORK — project showcase
+       =================================================================== -->
+  <section class="section section--dark grain" aria-labelledby="work-heading">
+    <div class="shell" style="position:relative;">
+      <div class="split-head">
+        <SectionHead
+          kicker="Selected work"
+          number="04"
+          title="Projects and systems"
+          accent="built for real use."
+          lede="Each project below started as a repetitive task, a manual process or a marketing gap. The work was to replace it with something structured and repeatable."
+          tone="dark"
+        />
+        <a href={url('/portfolio/')} class="link-arrow split-head__link" style="color:var(--color-gold-bright);">
+          View the full portfolio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="work-grid">
+        {featuredProjects.map((p, i) => (
+          <article class="work-card" data-reveal="up" style={`--reveal-delay:${i * 80}ms;`}>
+            <a href={url('/portfolio/')} class="work-card__link">
+              <div class="work-card__media">
+                <img src={resolveImage(p.image, p.title).small} alt={p.title} width="800" height="500" loading="lazy" decoding="async" />
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__meta">
+                  <span>{p.categoryLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{p.year}</span>
+                </div>
+                <h3 class="work-card__title">{p.title}</h3>
+                <p class="work-card__text">{p.summary}</p>
+                {p.metric && (
+                  <p class="work-card__metric">
+                    <strong class="num">{p.metric.value}</strong>
+                    <span>{p.metric.label}</span>
+                  </p>
+                )}
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       MARKETING CAPABILITIES
+       =================================================================== -->
+  <section class="section" aria-labelledby="capabilities-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Marketing capabilities"
+        number="05"
+        title="The full campaign stack,"
+        accent="from audience to report."
+        lede="Everything below is working knowledge gained from doing the task, not from a course outline."
+      />
+
+      <div class="cap-grid">
+        {skills.categories.slice(0, 6).map((cat, i) => (
+          <article class="cap-card panel card-lift" data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+            <div class="cap-card__head">
+              <span class="cap-card__icon"><Icon name={cat.icon} size={20} /></span>
+              <span class="cap-card__level">{cat.levelLabel}</span>
+            </div>
+            <h3 class="cap-card__title">{cat.name}</h3>
+            <p class="cap-card__summary">{cat.summary}</p>
+            <ul class="cap-card__list">
+              {cat.skills.slice(0, 6).map((s) => <li>{s}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top:2.75rem;">
+        <a href={url('/skills/')} class="link-arrow">
+          See every skill and tool
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       AI SPECIALISATION
+       =================================================================== -->
+  <section class="section section--alt" aria-labelledby="ai-heading">
+    <div class="shell">
+      <div class="ai-grid">
+        <div class="ai-copy" data-reveal="up">
+          <p class="kicker">AI specialisation</p>
+          <h2 id="ai-heading" class="display-md" style="margin-top:1.1rem;">
+            AI that ships work, <em class="serif-italic" style="color:var(--gold-ink);">not demos.</em>
+          </h2>
+          <p class="lede" style="margin-top:1.25rem;">
+            Since 2019 I have tested generative AI tools against real marketing tasks and kept the ones that
+            consistently produce usable output. The result is a practical AI layer inside campaign work.
+          </p>
+          <div class="ai-steps">
+            {[
+              { t: 'Master prompts', d: 'Reusable, detailed prompt systems for text, image, video, documents and code — so output is consistent instead of lucky.' },
+              { t: 'Creative production', d: 'Product visuals, ad creatives, backgrounds and restoration, including careful enhancement of industrial product photography.' },
+              { t: 'Video and voice', d: 'AI voice, text-to-video and assisted editing workflows for reels, shorts and business explainer content.' },
+              { t: 'Applied research', d: 'Testing new tools and open-source projects in Google Colab, and keeping only what earns its place in a workflow.' },
+            ].map((step, i) => (
+              <div class="ai-step" data-reveal="up" style={`--reveal-delay:${i * 70}ms;`}>
+                <span class="num ai-step__num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{step.t}</h3>
+                  <p>{step.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a href={url('/ai-specialist/')} class="link-arrow" style="margin-top:2rem;">
+            Explore the AI practice
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </a>
+        </div>
+
+        <div class="ai-visual" data-reveal="scale" style="--reveal-delay:120ms;">
+          <figure class="ai-figure">
+            <img src={resolveImage('ai-network').small} alt="Abstract network of connected nodes representing applied AI workflows" width="800" height="500" loading="lazy" decoding="async" />
+            <figcaption>Applied AI: connected tools, prompts and production steps.</figcaption>
+          </figure>
+          <div class="ai-tools panel">
+            {skills.toolGroups.slice(0, 2).map((group) => (
+              <div>
+                <p class="ai-tools__title">{group.title}</p>
+                <ul>
+                  {group.items.slice(0, 8).map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       ACHIEVEMENTS / FACTS
+       =================================================================== -->
+  <section class="section" aria-labelledby="facts-heading">
+    <div class="shell">
+      <SectionHead
+        kicker="Recorded facts"
+        number="06"
+        title="What the record"
+        accent="actually shows."
+        lede="No inflated numbers. These are the measurable, verifiable facts from the work so far."
+      />
+      <div class="fact-grid ruled">
+        {[
+          { v: '2025', l: 'Joined Super Fabrication', d: 'Digital marketing, AI content, CRM and online business operations.' },
+          { v: '98.01', l: 'SSC percentile rank', d: 'Gujarat Board, March 2023 · 87.50% · Grade A2.' },
+          { v: '20+', l: 'Records per tracking pass', d: 'VRL Logistics automation userscript, tested at roughly five seconds per batch.' },
+          { v: '50+', l: 'Platforms in active use', d: 'Advertising, marketplaces, AI tools, workspace and creative software.' },
+          { v: String(profileCount), l: 'Verified profiles', d: 'Professional, freelance, social, creative and coding platforms.' },
+          { v: '4', l: 'Operational layers in CRM', d: 'Production, orders, dispatch and stock in one structured system.' },
+        ].map((fact, i) => (
+          <div class="fact" data-reveal="up" style={`--reveal-delay:${i * 60}ms;`}>
+            <p class="fact__value num">{fact.v}</p>
+            <p class="fact__label">{fact.l}</p>
+            <p class="fact__detail">{fact.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PLATFORM PRESENCE
+       =================================================================== -->
+  <section class="section section--alt" aria-labelledby="presence-heading">
+    <div class="shell">
+      <div class="split-head">
+        <SectionHead
+          kicker="Platform presence"
+          number="07"
+          title="One identity,"
+          accent="many verified profiles."
+          lede="Every professional, freelance, creative and social profile is listed in one directory, so the same name points to the same person everywhere."
+        />
+        <a href={url('/digital-presence/')} class="link-arrow split-head__link">
+          Open the full directory
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="presence-grid ruled">
+        {allLinks.filter((l) => l.featured && l.url).slice(0, 6).map((link, i) => (
+          <a
+            href={link.url as string}
+            target="_blank"
+            rel="noopener noreferrer me"
+            class="presence-card card-lift"
+            data-reveal="up"
+            style={`--reveal-delay:${i * 60}ms;`}
+          >
+            <span class="presence-card__icon"><Icon name={link.icon} size={24} /></span>
+            <span class="presence-card__body">
+              <strong>{link.name}</strong>
+              <small>{link.category}</small>
+            </span>
+            <svg class="presence-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9" /></svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       INSIGHTS
+       =================================================================== -->
+  <section class="section" aria-labelledby="insights-heading">
+    <div class="shell">
+      <div class="split-head">
+        <SectionHead
+          kicker="Insights"
+          number="08"
+          title="Notes from"
+          accent="the work."
+          lede="Practical writing on Meta advertising, performance marketing and AI workflows — the explanations I would give a client in a strategy call."
+        />
+        <a href={url('/insights/')} class="link-arrow split-head__link">
+          All articles
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="insights-grid">
+        {articles.length === 0 && (
+          <p class="prose-body">Articles are being prepared. Check back shortly.</p>
+        )}
+        {articles.map((article, i) => (
+          <InsightCard
+            title={article.data.title}
+            description={article.data.description}
+            category={article.data.category}
+            href={url(`/insights/${article.id}/`)}
+            publishDate={article.data.publishDate}
+            index={i}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  /* Hero -------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero__grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--rule-soft) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--rule-soft) 1px, transparent 1px);
+    background-size: clamp(4rem, 9vw, 7.5rem) clamp(4rem, 9vw, 7.5rem);
+    -webkit-mask-image: radial-gradient(90% 70% at 50% 30%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(90% 70% at 50% 30%, #000 10%, transparent 75%);
+  }
+  .hero__spot {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(8px);
+  }
+  .hero__spot--gold {
+    width: 34rem;
+    height: 34rem;
+    right: -8rem;
+    top: -10rem;
+    background: radial-gradient(circle, rgb(192 138 62 / 0.22), transparent 66%);
+  }
+  .hero__spot--navy {
+    width: 30rem;
+    height: 30rem;
+    left: -12rem;
+    bottom: -14rem;
+    background: radial-gradient(circle, rgb(10 41 71 / 0.14), transparent 66%);
+  }
+
+  .hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold-ink);
+  }
+  .hero__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(192 138 62 / 0.18);
+    animation: pulse-dot 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgb(192 138 62 / 0.14); }
+    50% { box-shadow: 0 0 0 6px rgb(192 138 62 / 0.06); }
+  }
+  .hero__title { margin-top: 1.5rem; }
+  .hero__name-accent { color: var(--gold-ink); }
+  .hero__role-strip {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero__role-strip span[aria-hidden] { opacity: 0.5; }
+  .hero__role-main { color: var(--gold-ink); }
+  .hero__intro {
+    margin-top: 1.4rem;
+    font-size: clamp(1rem, 1.35vw, 1.1875rem);
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .hero__actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__proof {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .hero__proof li { display: flex; align-items: flex-start; gap: 0.55rem; }
+  .hero__proof :global(.icon) { color: var(--gold-ink); margin-top: 0.15rem; }
+
+  .hero__figure {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 3vw, 2rem) 0;
+  }
+  .hero__badge {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-lift);
+    backdrop-filter: blur(8px);
+    animation: float-soft 7s ease-in-out infinite;
+  }
+  .hero__badge .num { font-size: 0.95rem; line-height: 1.1; }
+  .hero__badge small {
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero__badge--tl { top: 7%; left: 2%; animation-delay: -1.2s; }
+  .hero__badge--br { bottom: 9%; right: 2%; animation-delay: -3.4s; }
+
+  .hero__facts {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    --cols: 2;
+    --ruled-line: var(--rule-soft);
+  }
+  @media (min-width: 720px) { .hero__facts { --cols: 5; } }
+  .hero__facts > div {
+    background: var(--page-bg);
+    padding: 1.35rem 1.25rem;
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+  }
+  .hero__facts dt {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    line-height: 1;
+    color: var(--gold-ink);
+  }
+  .hero__facts dd { display: grid; gap: 0.15rem; }
+  .hero__facts strong {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .hero__facts span {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Strip -------------------------------------------------------------- */
+  .strip {
+    border-block: 1px solid var(--rule);
+    background: var(--surface-2);
+    padding-block: 1.05rem;
+  }
+  .strip__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .strip__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  /* Positioning --------------------------------------------------------- */
+  .pos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .pos-lede {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--page-fg);
+    max-width: 50ch;
+  }
+  .pos-points {
+    margin-top: 2.25rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .pos-point { display: flex; gap: 1rem; align-items: flex-start; }
+  .pos-point__mark {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold));
+    box-shadow: 0 0 0 4px rgb(192 138 62 / 0.12);
+  }
+  .pos-point h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  .pos-point p { color: var(--muted); font-size: 0.9375rem; line-height: 1.65; max-width: 52ch; }
+
+  /* Expertise ----------------------------------------------------------- */
+  .section--alt { background: var(--surface-2); }
+  .exp-grid {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .exp-sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .exp-panel {
+    position: relative;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .exp-panel__glow {
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+    right: -8rem;
+    bottom: -10rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgb(232 178 104 / 0.22), transparent 66%);
+    z-index: -1;
+  }
+  .exp-quote {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.28;
+    color: #f7f4ee;
+  }
+  .exp-attrib {
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold-bright);
+  }
+  .exp-panel__tags {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .exp-panel__tags span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgb(232 178 104 / 0.28);
+    border-radius: 999px;
+    color: rgb(244 241 234 / 0.72);
+  }
+  .exp-list { display: grid; gap: 0; }
+  .exp-row {
+    padding-block: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-top: 1px solid var(--rule);
+  }
+  .exp-row:last-child { border-bottom: 1px solid var(--rule); }
+  .exp-row__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .exp-row__num {
+    font-size: 1.125rem;
+    color: var(--gold-ink);
+    padding-top: 0.35rem;
+    flex: none;
+  }
+  .exp-row__head > div { flex: 1; min-width: 0; }
+  .exp-row__kicker {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .exp-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    line-height: 1.1;
+  }
+  .exp-row__icon {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+    transition: transform 0.5s var(--ease-out-expo), border-color 0.4s ease;
+  }
+  .exp-row:hover .exp-row__icon { transform: rotate(-8deg) scale(1.05); border-color: var(--color-gold); }
+  .exp-row__text {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+    max-width: 60ch;
+  }
+  .exp-row__outcomes {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--page-fg);
+  }
+  .exp-row__outcomes li { display: flex; gap: 0.5rem; align-items: flex-start; line-height: 1.45; }
+  .exp-row__outcomes :global(.icon) { color: var(--color-gold); margin-top: 0.15rem; }
+  .exp-row .link-arrow { margin-top: 1.35rem; }
+
+  /* Split head ---------------------------------------------------------- */
+  .split-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .split-head__link { margin-bottom: 0.35rem; }
+  .section--dark { background: linear-gradient(160deg, #06203a 0%, #041a31 50%, #02101f 100%); color: #f7f4ee; }
+  .section--dark :global(.lede) { color: rgb(244 241 234 / 0.7); }
+  .section--dark :global(.kicker) { color: var(--color-gold-bright); }
+  .section--dark :global(em.serif-italic) { color: var(--color-gold-bright) !important; }
+
+  /* Services grid ------------------------------------------------------- */
+  .svc-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  /* Three columns on wide screens; at that width the call-to-action becomes
+     the sixth cell of the grid. (Equal specificity → declared last to win.) */
+  .svc-grid > .svc-cta { grid-column: 1 / -1; }
+  @media (min-width: 1180px) {
+    .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .svc-grid > .svc-cta { grid-column: auto; }
+  }
+  .svc-grid > * { border-radius: 0; border: 0; background: var(--page-bg); }
+  .svc-grid > .svc-cta {
+    position: relative;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    background: linear-gradient(150deg, #0a2947 0%, #041a31 52%, #02101f 100%);
+    color: #f7f4ee;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-content: center;
+  }
+  .svc-cta .kicker { color: var(--color-gold-bright); }
+  .svc-cta h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1.05;
+    color: #f7f4ee;
+    max-width: 22ch;
+  }
+  .svc-cta p {
+    color: rgb(244 241 234 / 0.7);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    max-width: 56ch;
+  }
+  .svc-cta .btn { margin-top: 0.5rem; }
+
+  /* Timeline ------------------------------------------------------------ */
+  .timeline {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-left: 2rem;
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .timeline-rail { left: 0.4rem; }
+  .timeline-item { position: relative; }
+  .timeline-dot { left: 0.4rem; top: 0.45rem; }
+  .timeline-item__period {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.6rem;
+  }
+  .timeline-item__role {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.1vw, 1.7rem);
+    line-height: 1.12;
+  }
+  .timeline-item__org {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .timeline-item__summary {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+    max-width: 62ch;
+  }
+  .timeline-item__tags {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .timeline-item__tags li {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  /* Work grid ----------------------------------------------------------- */
+  .work-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .work-card {
+    position: relative;
+    border: 1px solid rgb(232 178 104 / 0.16);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgb(6 29 51 / 0.55);
+    transition: transform 0.55s var(--ease-out-expo), border-color 0.4s ease, background-color 0.4s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-5px);
+    border-color: rgb(232 178 104 / 0.45);
+    background: rgb(10 41 71 / 0.7);
+  }
+  .work-card__media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+  .work-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  .work-card:hover .work-card__media img { transform: scale(1.06); }
+  .work-card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(2 16 31 / 0.72), rgb(2 16 31 / 0.05) 60%);
+  }
+  .work-card__body { padding: 1.35rem 1.4rem 1.6rem; }
+  .work-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-bright);
+    margin-bottom: 0.7rem;
+  }
+  .work-card__meta span[aria-hidden] { opacity: 0.5; }
+  .work-card__title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.14;
+    color: #f7f4ee;
+    margin-bottom: 0.6rem;
+  }
+  .work-card__text {
+    font-size: 0.875rem;
+    line-height: 1.62;
+    color: rgb(244 241 234 / 0.68);
+    max-width: 44ch;
+  }
+  .work-card__metric {
+    margin-top: 1.1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgb(232 178 104 / 0.2);
+  }
+  .work-card__metric strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-gold-bright);
+    line-height: 1;
+  }
+  .work-card__metric span {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(244 241 234 / 0.55);
+  }
+
+  /* Capability cards ---------------------------------------------------- */
+  .cap-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem;
+  }
+  @media (min-width: 1040px) {
+    .cap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .cap-card { padding: 1.6rem; display: flex; flex-direction: column; }
+  .cap-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+  }
+  .cap-card__icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--gold-ink);
+  }
+  .cap-card__level {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    border: 1px solid rgb(192 138 62 / 0.3);
+    border-radius: 999px;
+    padding: 0.25rem 0.55rem;
+  }
+  .cap-card__title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.14;
+    margin-bottom: 0.55rem;
+  }
+  .cap-card__summary {
+    font-size: 0.875rem;
+    line-height: 1.62;
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+  }
+  .cap-card__list {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--page-fg);
+    margin-top: auto;
+  }
+  .cap-card__list li {
+    position: relative;
+    padding-left: 0.9rem;
+    line-height: 1.5;
+  }
+  .cap-card__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  /* AI section ---------------------------------------------------------- */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .ai-steps { margin-top: 2.25rem; display: grid; gap: 1.35rem; }
+  .ai-step { display: flex; gap: 1rem; align-items: flex-start; }
+  .ai-step__num {
+    flex: none;
+    font-size: 0.9375rem;
+    color: var(--gold-ink);
+    padding-top: 0.3rem;
+  }
+  .ai-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+  .ai-step p { font-size: 0.9375rem; line-height: 1.65; color: var(--muted); max-width: 54ch; }
+  .ai-visual { display: grid; gap: 1.25rem; }
+  .ai-figure { position: relative; border-radius: 4px; overflow: hidden; }
+  .ai-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .ai-figure figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.5rem 1.1rem 0.9rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(244 241 234 / 0.85);
+    background: linear-gradient(to top, rgb(2 16 31 / 0.85), transparent);
+  }
+  .ai-tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .ai-tools__title {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.7rem;
+  }
+  .ai-tools ul { display: grid; gap: 0.35rem; font-size: 0.8125rem; color: var(--muted); }
+
+  /* Facts --------------------------------------------------------------- */
+  .fact-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.75rem);
+    --cols: 1;
+  }
+  @media (min-width: 560px) { .fact-grid { --cols: 2; } }
+  @media (min-width: 1040px) { .fact-grid { --cols: 3; } }
+  .fact {
+    background: var(--page-bg);
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+  }
+  .fact__value {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--gold-ink);
+  }
+  .fact__label {
+    margin-top: 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .fact__detail {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Presence ------------------------------------------------------------ */
+  .presence-grid {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    --cols: 1;
+  }
+  @media (min-width: 640px) { .presence-grid { --cols: 2; } }
+  @media (min-width: 1040px) { .presence-grid { --cols: 5; } }
+  .presence-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem 1.4rem;
+    background: var(--page-bg);
+    transition: background-color 0.35s ease;
+  }
+  .presence-card:hover { background: var(--surface); }
+  .presence-card__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    color: var(--page-fg);
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.4s var(--ease-out-expo);
+  }
+  .presence-card:hover .presence-card__icon { color: var(--gold-ink); border-color: var(--color-gold); transform: translateY(-2px); }
+  .presence-card__body { flex: 1; min-width: 0; display: grid; gap: 0.1rem; }
+  .presence-card__body strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 400; }
+  .presence-card__body small { font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .presence-card__arrow { width: 1.1rem; height: 1.1rem; color: var(--muted); transition: transform 0.35s var(--ease-out-expo), color 0.3s ease; }
+  .presence-card:hover .presence-card__arrow { transform: translate(3px, -3px); color: var(--gold-ink); }
+
+  /* Insights ------------------------------------------------------------ */
+  .insights-grid {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  /* Responsive ---------------------------------------------------------- */
+  @media (max-width: 1024px) {
+    .hero__layout { grid-template-columns: minmax(0, 1fr); }
+    .hero__figure { order: -1; }
+    .hero__figure { padding-top: 0.5rem; }
+    .exp-grid { grid-template-columns: minmax(0, 1fr); }
+    .exp-sticky { position: static; }
+    .pos-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .ai-grid { grid-template-columns: minmax(0, 1fr); }
+    .ai-visual { order: 2; }
+  }
+  @media (max-width: 640px) {
+    .hero__badge { display: none; }
+    .hero__facts { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+    .hero__facts > div { flex-direction: column; gap: 0.35rem; padding: 1.1rem 1rem; }
+    .timeline { padding-left: 1.6rem; }
+    .timeline-rail, .timeline-dot { left: 0.15rem; }
+  }
+</style>
